@@ -22,7 +22,7 @@ const CRITICAL_ASSETS = [
 ];
 
 // Single in-memory flag: executes once per full document load/refresh and
-// never replays on ordinary navigation or scrolling.
+// never replays on client navigation or scrolling.
 let loaderCompletedThisLoad = false;
 
 export function markPreloaderFinished(): void {
@@ -32,7 +32,7 @@ export function markPreloaderFinished(): void {
 function preloadImage(src: string): Promise<boolean> {
   return new Promise((resolve) => {
     const img = new Image();
-    const timer = window.setTimeout(() => resolve(false), 6000);
+    const timer = window.setTimeout(() => resolve(false), 7000);
     img.onload = () => {
       window.clearTimeout(timer);
       if (typeof img.decode === "function") {
@@ -52,13 +52,24 @@ function preloadImage(src: string): Promise<boolean> {
   });
 }
 
+function waitForInitialLayout(): Promise<boolean> {
+  return new Promise((resolve) => {
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => resolve(true));
+    });
+  });
+}
+
 /**
- * Authoritative asset-readiness hook tracking webfonts + critical hero imagery.
- * Safe under React Strict Mode and handles network errors without hanging.
+ * Authoritative asset-readiness hook checking critical fonts, hero imagery,
+ * textures, and initial layout mount. Never relies on arbitrary fixed delays
+ * to decide readiness; includes a safety timeout only to prevent hanging when
+ * an upstream asset fails or stalls.
  */
 export function usePreloader(): PreloaderState {
   const [skipped] = useState(() => loaderCompletedThisLoad);
-  const totalCount = CRITICAL_ASSETS.length + 1; // +1 for document.fonts
+  // +2: document.fonts.ready + initial layout paint confirmation
+  const totalCount = CRITICAL_ASSETS.length + 2;
   const [loadedCount, setLoadedCount] = useState(() =>
     loaderCompletedThisLoad ? totalCount : 0
   );
@@ -75,17 +86,16 @@ export function usePreloader(): PreloaderState {
     const bump = () => {
       if (cancelled) return;
       completed += 1;
-      setLoadedCount((prev) => Math.max(prev, completed));
+      setLoadedCount((prev) => Math.max(prev, Math.min(completed, totalCount)));
     };
 
     const run = async () => {
       const fontPromise =
         "fonts" in document
-          ? Promise.race([
-              document.fonts.ready.then(() => true),
-              new Promise<boolean>((r) => window.setTimeout(() => r(true), 2800)),
-            ])
+          ? document.fonts.ready.then(() => true).catch(() => true)
           : Promise.resolve(true);
+
+      const layoutPromise = waitForInitialLayout();
 
       const assetPromises = CRITICAL_ASSETS.map(async (src) => {
         const ok = await preloadImage(src);
@@ -94,6 +104,8 @@ export function usePreloader(): PreloaderState {
       });
 
       await fontPromise;
+      bump();
+      await layoutPromise;
       bump();
       await Promise.all(assetPromises);
 
@@ -105,13 +117,13 @@ export function usePreloader(): PreloaderState {
 
     void run();
 
-    // Failsafe timeout so a broken CDN/font never traps the user behind curtains
+    // Error failsafe only: prevents infinite lock if a font/CDN hangs indefinitely
     const safety = window.setTimeout(() => {
       if (!cancelled) {
         setLoadedCount(totalCount);
         setAssetsReady(true);
       }
-    }, 6500);
+    }, 8500);
 
     return () => {
       cancelled = true;

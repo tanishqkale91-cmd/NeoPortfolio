@@ -22,14 +22,13 @@ const AMBIENT_SPECKS = [
 /**
  * Authoritative single-instance Traditional Japanese Theatre Curtain loader.
  *
- * Choreography (GSAP, Strict-Mode guarded via refs + gsap.context cleanup):
- * - Scene 1: Warm ivory backing behind two enormous deep-crimson layered fabric
- *   curtains with ornamental Japanese textile weave & antique gold border frame.
- * - Scene 2: Central 影 seal scales in, brushstroke draws beneath KAGE, real
- *   font/image readiness bar progresses alongside Japanese loading caption.
- * - Scene 3: Warm light emerges along the seam as both curtains part outward
- *   with layered fold depth until completely outside the viewport.
- * - Scene 4: Coordinates hero -> typography -> navbar -> ambient leaf reveal.
+ * Frame 0 safety:
+ * - Renders solid inline crimson curtain backing synchronously in SSR HTML at
+ *   z-[9999] with 51% overlapping panels so zero homepage pixels can ever flash.
+ * - Releases the homepage (`onRevealStart`) only AFTER the curtains have opened
+ *   sufficiently (~40%), so the hero entrance unfolds as a single continuous
+ *   reveal rather than firing prematurely behind a closed curtain.
+ * - Unmounts completely (`return null`) once finished.
  */
 export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
   const { progress, loadedCount, totalCount, assetsReady, skipped } =
@@ -65,7 +64,7 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
     }
   }, [skipped, onRevealStart, onComplete]);
 
-  // Lock body scroll only while curtains are mounted & closed (release immediately when opening starts)
+  // Lock body scroll strictly while curtains are closed; unlock immediately when opening
   useEffect(() => {
     if (done || opening) {
       document.body.style.overflow = "";
@@ -77,7 +76,7 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
     };
   }, [done, opening]);
 
-  // Scene 1 -> Scene 2 entrance timeline (runs once, Strict-Mode safe via ctx.revert)
+  // Anti-flicker minimum visual beat for the closed emblem entrance (Strict-Mode safe)
   useEffect(() => {
     if (skipped || done || !rootRef.current) return;
 
@@ -93,34 +92,34 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
 
       tl.fromTo(
         ".kage-tc-seal",
-        { scale: 1.24, opacity: 0.9 },
-        { scale: 1, opacity: 1, duration: 0.55, ease: "power3.out" },
+        { scale: 1.18, opacity: 1 },
+        { scale: 1, opacity: 1, duration: 0.45, ease: "power3.out" },
         0
       )
         .fromTo(
           ".kage-tc-title",
-          { y: 14, opacity: 0.9 },
-          { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" },
-          0.12
+          { y: 10, opacity: 1 },
+          { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
+          0.08
         )
         .fromTo(
           brushRef.current,
           { strokeDashoffset: 100 },
-          { strokeDashoffset: 0, duration: 0.72, ease: "power3.inOut" },
-          0.22
+          { strokeDashoffset: 0, duration: 0.62, ease: "power3.inOut" },
+          0.16
         )
         .fromTo(
           ".kage-tc-sub",
-          { y: 10, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" },
-          0.42
+          { y: 8, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.36, ease: "power2.out" },
+          0.3
         );
     }, rootRef);
 
     return () => ctx.revert();
   }, [skipped, done, reduced]);
 
-  // Scene 3: Part curtains outward once real assets AND intro beat are ready
+  // Curtain opening choreography once real assets AND brief intro beat are ready
   useEffect(() => {
     if (skipped || done || !assetsReady || !introSettled) return;
     if (openStartedRef.current || !rootRef.current) return;
@@ -136,6 +135,7 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
     const finish = () => {
       if (completeFiredRef.current) return;
       completeFiredRef.current = true;
+      triggerReveal();
       markPreloaderFinished();
       setDone(true);
       onComplete?.();
@@ -160,67 +160,68 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ onComplete: finish });
 
-      // Fade central seal & ornamental frame softly while light emerges along center seam
+      // Brief hold on fully closed curtain, then emblem dissolves cleanly
       tl.to(
         centerGroupRef.current,
         {
-          scale: 1.05,
+          scale: 1.06,
           opacity: 0,
-          duration: 0.34,
+          duration: 0.32,
           ease: "power2.in",
         },
-        0
+        0.16
       )
         .to(
           frameRef.current,
           {
             opacity: 0,
-            duration: 0.36,
+            duration: 0.32,
             ease: "power2.out",
           },
-          0.08
+          0.2
         )
         .fromTo(
           lightSeamRef.current,
           { opacity: 0, scaleX: 0.08 },
           {
-            opacity: 0.92,
-            scaleX: 2.2,
-            duration: 0.45,
+            opacity: 0.9,
+            scaleX: 2.3,
+            duration: 0.42,
             ease: "power2.out",
-            onStart: triggerReveal,
           },
-          0.14
+          0.24
         )
-        // Massive left & right curtains part smoothly outward with layered fabric feel
+        // Part left & right curtains with layered physical weight
         .to(
           leftCurtainRef.current,
           {
-            xPercent: -103,
+            xPercent: -104,
             skewY: -1.4,
-            duration: 1.08,
+            duration: 1.06,
             ease: "power3.inOut",
           },
-          0.2
+          0.32
         )
         .to(
           rightCurtainRef.current,
           {
-            xPercent: 103,
+            xPercent: 104,
             skewY: 1.4,
-            duration: 1.08,
+            duration: 1.06,
             ease: "power3.inOut",
           },
-          0.2
+          0.32
         )
+        // Synchronize Hero entrance once curtain has opened sufficiently (~40%)
+        .call(triggerReveal, undefined, 0.72)
         .to(
           lightSeamRef.current,
           {
             opacity: 0,
-            duration: 0.55,
+            duration: 0.5,
             ease: "power2.out",
           },
-          0.62
+          0.74
         );
     }, rootRef);
 
@@ -238,10 +239,15 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
       role="status"
       aria-live="polite"
       aria-label="Opening KAGE Japanese theatre curtains"
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 9999,
+      }}
       className={
         opening
-          ? "pointer-events-none fixed inset-0 z-[200] overflow-hidden bg-transparent"
-          : "fixed inset-0 z-[200] overflow-hidden bg-transparent"
+          ? "pointer-events-none fixed inset-0 z-[9999] overflow-hidden bg-transparent"
+          : "fixed inset-0 z-[9999] overflow-hidden bg-transparent"
       }
     >
       {/* Subtle warm ivory light emerging behind the parting curtain seam */}
@@ -255,14 +261,14 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
         }}
       />
 
-      {/* LEFT ENORMOUS DEEP-CRIMSON FABRIC CURTAIN */}
+      {/* LEFT DEEP-CRIMSON FABRIC CURTAIN (51% guarantees zero center seam gap) */}
       <div
         ref={leftCurtainRef}
         aria-hidden="true"
-        className="kage-theatre-fabric absolute inset-y-0 left-0 z-10 w-[50.8%] overflow-hidden border-r-[2px] border-[#B99A62]/28 shadow-[18px_0_42px_rgba(23,21,18,0.52)] will-change-transform"
+        style={{ backgroundColor: "#7c1f1c" }}
+        className="kage-theatre-fabric absolute inset-y-0 left-0 z-10 w-[51%] overflow-hidden border-r-[2px] border-[#B99A62]/30 shadow-[18px_0_42px_rgba(23,21,18,0.52)] will-change-transform"
       >
         <div className="kage-theatre-breathe-left absolute inset-0">
-          {/* Traditional Japanese Seigaiha woven textile pattern */}
           <svg className="absolute inset-0 h-full w-full opacity-[0.11]">
             <defs>
               <pattern
@@ -285,7 +291,15 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
             <rect width="100%" height="100%" fill="url(#kage-curtain-left-seigaiha)" />
           </svg>
 
-          {/* Secondary darker edge drape fold shadow for physical weight */}
+          {/* Restrained warm light sweep across fabric folds */}
+          <div
+            className="kage-curtain-sheen absolute inset-y-0 left-0 w-44"
+            style={{
+              background:
+                "linear-gradient(90deg, transparent, rgba(242,232,213,0.22), transparent)",
+            }}
+          />
+
           <div
             className="absolute inset-y-0 right-0 w-24"
             style={{
@@ -303,11 +317,12 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
         </div>
       </div>
 
-      {/* RIGHT ENORMOUS DEEP-CRIMSON FABRIC CURTAIN */}
+      {/* RIGHT DEEP-CRIMSON FABRIC CURTAIN */}
       <div
         ref={rightCurtainRef}
         aria-hidden="true"
-        className="kage-theatre-fabric absolute inset-y-0 right-0 z-10 w-[50.8%] overflow-hidden border-l-[2px] border-[#B99A62]/28 shadow-[-18px_0_42px_rgba(23,21,18,0.52)] will-change-transform"
+        style={{ backgroundColor: "#7c1f1c" }}
+        className="kage-theatre-fabric absolute inset-y-0 right-0 z-10 w-[51%] overflow-hidden border-l-[2px] border-[#B99A62]/30 shadow-[-18px_0_42px_rgba(23,21,18,0.52)] will-change-transform"
       >
         <div className="kage-theatre-breathe-right absolute inset-0">
           <svg className="absolute inset-0 h-full w-full opacity-[0.11]">
@@ -333,6 +348,15 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
           </svg>
 
           <div
+            className="kage-curtain-sheen absolute inset-y-0 left-0 w-44"
+            style={{
+              background:
+                "linear-gradient(90deg, transparent, rgba(242,232,213,0.22), transparent)",
+              animationDelay: "1.4s",
+            }}
+          />
+
+          <div
             className="absolute inset-y-0 left-0 w-24"
             style={{
               background:
@@ -349,13 +373,12 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
         </div>
       </div>
 
-      {/* Ornamental Japanese Border Frame + Top Proscenium Valence + Ambient Ink */}
+      {/* Ornamental Japanese Border Frame & Ambient Maple Accents */}
       <div
         ref={frameRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-20"
       >
-        {/* Inner fine antique-gold ornamental border */}
         <div className="absolute inset-4 border border-[#B99A62]/50 sm:inset-7">
           <span className="absolute -left-px -top-px h-5 w-5 border-l-[2.5px] border-t-[2.5px] border-[#F2E8D5]" />
           <span className="absolute -right-px -top-px h-5 w-5 border-r-[2.5px] border-t-[2.5px] border-[#F2E8D5]" />
@@ -363,7 +386,6 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
           <span className="absolute -bottom-px -right-px h-5 w-5 border-b-[2.5px] border-r-[2.5px] border-[#F2E8D5]" />
         </div>
 
-        {/* Floating ink particles */}
         {AMBIENT_SPECKS.map((s) => (
           <span
             key={`${s.left}-${s.top}`}
@@ -377,7 +399,6 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
           />
         ))}
 
-        {/* Restrained floating autumn maple leaf accents */}
         <Image
           src="/images/hero/maple-leaf-single.webp"
           alt=""
@@ -393,12 +414,11 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
           className="kage-float-slow absolute bottom-[18%] right-[11%] hidden h-auto w-10 rotate-[32deg] opacity-70 drop-shadow-[2px_4px_0_rgba(23,21,18,0.45)] sm:block"
         />
 
-        {/* Top subtle caption */}
         <div className="absolute inset-x-0 top-7 flex items-center justify-between px-8 sm:top-10 sm:px-12">
-          <span className="font-condensed text-sm tracking-[0.22em] text-[#B99A62]">
+          <span className="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-[#B99A62]">
             ACT I {"//"} CURTAIN
           </span>
-          <span className="font-jp text-xs font-bold tracking-[0.3em] text-[#F2E8D5]/80">
+          <span className="font-jp text-xs font-bold tracking-[0.3em] text-[#F2E8D5]/85">
             影の幕
           </span>
         </div>
@@ -423,7 +443,6 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
           KAGE
         </p>
 
-        {/* Traditional Japanese brushstroke drawing beneath logo */}
         <svg
           viewBox="0 0 360 18"
           fill="none"
@@ -443,15 +462,14 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
         </svg>
 
         <div className="kage-tc-sub mt-3 space-y-1.5">
-          <p className="font-condensed text-lg tracking-[0.42em] pl-[0.42em] text-[#F2E8D5] sm:text-2xl">
+          <p className="font-ui text-base font-bold uppercase tracking-[0.34em] pl-[0.34em] text-[#F2E8D5] sm:text-lg">
             TANISHQ KALE
           </p>
-          <p className="font-condensed text-sm tracking-[0.22em] text-[#B99A62] sm:text-base">
+          <p className="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-[#B99A62]">
             A JOURNEY IN CODE &amp; CREATIVITY
           </p>
         </div>
 
-        {/* Real asset progress indicator anchored cleanly beneath identity */}
         <div className="mt-8 w-full max-w-[300px] sm:max-w-[360px]">
           <div className="h-[3px] w-full overflow-hidden bg-[#F2E8D5]/22">
             <div
@@ -459,7 +477,7 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
               style={{ transform: `scaleX(${progress / 100})` }}
             />
           </div>
-          <div className="mt-2.5 flex items-center justify-between font-condensed text-sm tracking-[0.16em] text-[#F2E8D5]/88 kage-tabular">
+          <div className="mt-2.5 flex items-center justify-between font-ui text-xs font-semibold tracking-[0.14em] text-[#F2E8D5]/88 kage-tabular">
             <span className="font-jp text-xs tracking-[0.24em]">
               {assetsReady ? "開演" : "読み込み中"}
             </span>

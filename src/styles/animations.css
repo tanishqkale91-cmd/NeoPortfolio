@@ -29,30 +29,53 @@
 
 /* Layered Japanese theatre curtain fabric folds + silk weave texture */
 .kage-theatre-fabric {
+  background-color: #7c1f1c;
   background-image:
     repeating-linear-gradient(
       90deg,
-      rgba(23, 21, 18, 0.28) 0%,
-      rgba(200, 50, 43, 0.08) 4%,
-      rgba(242, 232, 213, 0.07) 9%,
-      rgba(143, 40, 37, 0.14) 14%,
-      rgba(23, 21, 18, 0.24) 20%
+      rgba(23, 21, 18, 0.34) 0%,
+      rgba(200, 50, 43, 0.1) 4.5%,
+      rgba(242, 232, 213, 0.08) 9.5%,
+      rgba(143, 40, 37, 0.18) 14.5%,
+      rgba(23, 21, 18, 0.28) 20%
     ),
     repeating-linear-gradient(
       0deg,
-      rgba(242, 232, 213, 0.03) 0px,
-      rgba(242, 232, 213, 0.03) 1px,
+      rgba(242, 232, 213, 0.032) 0px,
+      rgba(242, 232, 213, 0.032) 1px,
       transparent 1px,
       transparent 4px
     ),
     linear-gradient(
       180deg,
-      #7c1f1c 0%,
-      #8f2825 20%,
-      #b62a24 52%,
-      #8f2825 84%,
-      #681a18 100%
+      #6a1917 0%,
+      #8b2421 18%,
+      #b62a24 50%,
+      #86211e 82%,
+      #591412 100%
     );
+}
+
+/* Subtle restrained warm light sweep across closed theatre curtain */
+@keyframes kage-curtain-sheen {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.24;
+  }
+  65% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.kage-curtain-sheen {
+  animation: kage-curtain-sheen 4.4s ease-in-out infinite;
 }
 
 /* Traditional woven texture for hanging section fabric banners */
@@ -534,7 +557,8 @@
   .kage-blade-glint,
   .kage-canopy-dapple,
   .kage-scene-leaf,
-  .kage-scene-mote {
+  .kage-scene-mote,
+  .kage-curtain-sheen {
     animation: none !important;
   }
 
