@@ -66,7 +66,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
   const reduced = useReducedMotion();
 
   const handleOpenProject = (project: ProjectItem) => {
-    soundManager.play("sword-swish");
+    soundManager.play("shamisen-pluck");
     setActiveProject(project);
   };
 

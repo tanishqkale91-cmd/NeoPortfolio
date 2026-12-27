@@ -1,41 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { gsap } from "@/lib/animations";
 import { soundManager } from "@/lib/audio/SoundManager";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-export type JourneyStatus = "idle" | "playing" | "paused";
+export type AutoScrollStatus = "off" | "on" | "paused";
+export type AutoScrollSpeed = "slow" | "normal" | "fast";
 
-interface JourneyStop {
-  id: string;
-  label: string;
-  index: string;
-  dwellMs: number;
-  scrollDuration: number;
-  ease: string;
-}
+export const AUTO_SCROLL_SPEEDS: Record<AutoScrollSpeed, { label: string; pxPerSec: number }> = {
+  slow: { label: "SLOW", pxPerSec: 25 },
+  normal: { label: "NORMAL", pxPerSec: 45 },
+  fast: { label: "FAST", pxPerSec: 70 },
+};
 
-const JOURNEY_STOPS: readonly JourneyStop[] = [
-  { id: "top", label: "THE WANDERING SAMURAI", index: "01", dwellMs: 2600, scrollDuration: 1.0, ease: "power2.inOut" },
-  { id: "about", label: "THE PHILOSOPHY", index: "02", dwellMs: 3200, scrollDuration: 1.5, ease: "power2.inOut" },
-  { id: "arsenal", label: "THE ARSENAL", index: "03", dwellMs: 3200, scrollDuration: 1.6, ease: "power2.inOut" },
-  { id: "projects", label: "THE FORGE", index: "04", dwellMs: 3600, scrollDuration: 1.7, ease: "power2.inOut" },
-  { id: "activity", label: "KEIKO · 稽古", index: "05", dwellMs: 2800, scrollDuration: 1.5, ease: "power2.inOut" },
-  { id: "experience", label: "THE JOURNEY", index: "06", dwellMs: 3200, scrollDuration: 1.6, ease: "power2.inOut" },
-  { id: "contact", label: "THE FINAL LETTER", index: "07", dwellMs: 1400, scrollDuration: 1.5, ease: "power2.inOut" },
-] as const;
-
-export interface AutoJourneyController {
-  status: JourneyStatus;
-  currentIndex: string;
-  currentLabel: string;
-  start: () => void;
-  pause: () => void;
-  resume: () => void;
-  exit: () => void;
-}
-
+const SPEED_STORAGE_KEY = "kage-autoscroll-speed";
 const CANCEL_KEYS = new Set([
   "ArrowUp",
   "ArrowDown",
@@ -47,184 +25,198 @@ const CANCEL_KEYS = new Set([
   "Escape",
 ]);
 
+export interface AutoJourneyController {
+  status: AutoScrollStatus;
+  speed: AutoScrollSpeed;
+  speedPxPerSec: number;
+  start: () => void;
+  pause: () => void;
+  resume: () => void;
+  toggle: () => void;
+  stop: () => void;
+  setSpeed: (speed: AutoScrollSpeed) => void;
+}
+
 /**
- * Optional guided portfolio tour driving native `window.scrollTo` through one
- * cancelable GSAP tween (zero competing smooth-scroll library or lock-in).
- * Stops immediately on any manual scroll, wheel, touch, or keyboard action.
+ * Single authoritative continuous auto-scroll controller.
+ * - Uses one elapsed-time requestAnimationFrame loop with floating-point
+ *   accumulation so Slow (25 px/s), Normal (45 px/s), and Fast (70 px/s) all
+ *   glide smoothly across every section boundary without pauses or jumps.
+ * - Persists preferred speed in localStorage; NEVER auto-starts on refresh.
+ * - Immediately PAUSES on any manual wheel, trackpad, touch, keyboard, or nav
+ *   input so clicking resume continues naturally from the current position.
  */
 export function useAutoJourney(): AutoJourneyController {
   const reduced = useReducedMotion();
-  const [status, setStatus] = useState<JourneyStatus>("idle");
-  const [stepIdx, setStepIdx] = useState(0);
+  const [status, setStatus] = useState<AutoScrollStatus>("off");
+  const [speed, setSpeedState] = useState<AutoScrollSpeed>(() => {
+    if (typeof window === "undefined") return "normal";
+    try {
+      const saved = window.localStorage.getItem(SPEED_STORAGE_KEY);
+      if (saved === "slow" || saved === "normal" || saved === "fast") {
+        return saved;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return "normal";
+  });
 
-  const statusRef = useRef<JourneyStatus>("idle");
-  const stepIdxRef = useRef(0);
-  const tweenRef = useRef<gsap.core.Tween | null>(null);
-  const dwellTimerRef = useRef<number | null>(null);
-  const runStepRef = useRef<(index: number) => void>(() => undefined);
+  const statusRef = useRef<AutoScrollStatus>("off");
+  const targetSpeedRef = useRef<number>(AUTO_SCROLL_SPEEDS[speed].pxPerSec);
+  const currentSpeedRef = useRef<number>(0);
+  const posRef = useRef<number>(0);
+  const rafRef = useRef<number | null>(null);
+  const lastTsRef = useRef<number>(0);
 
-  const setSyncedStatus = useCallback((next: JourneyStatus) => {
+  useEffect(() => {
+    targetSpeedRef.current = AUTO_SCROLL_SPEEDS[speed].pxPerSec;
+  }, [speed]);
+
+  const stopRaf = useCallback(() => {
+    if (rafRef.current !== null) {
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  }, []);
+
+  const setSyncedStatus = useCallback((next: AutoScrollStatus) => {
     statusRef.current = next;
     setStatus(next);
   }, []);
 
-  const clearTimers = useCallback(() => {
-    if (tweenRef.current) {
-      tweenRef.current.kill();
-      tweenRef.current = null;
-    }
-    if (dwellTimerRef.current !== null) {
-      window.clearTimeout(dwellTimerRef.current);
-      dwellTimerRef.current = null;
+  const setSpeed = useCallback((next: AutoScrollSpeed) => {
+    setSpeedState(next);
+    targetSpeedRef.current = AUTO_SCROLL_SPEEDS[next].pxPerSec;
+    try {
+      window.localStorage.setItem(SPEED_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage errors
     }
   }, []);
 
-  const exit = useCallback(() => {
-    clearTimers();
-    setSyncedStatus("idle");
-  }, [clearTimers, setSyncedStatus]);
+  const startLoop = useCallback(() => {
+    stopRaf();
+    posRef.current = window.scrollY;
+    lastTsRef.current = performance.now();
 
-  const computeTargetY = (stop: JourneyStop): number => {
-    const navOffset = window.innerWidth >= 1024 ? 68 : 60;
-    const maxY = Math.max(
-      0,
-      document.documentElement.scrollHeight - window.innerHeight
-    );
-
-    if (stop.id === "top") {
-      return 0;
-    }
-
-    const el = document.getElementById(stop.id);
-    if (!el) return window.scrollY;
-    const rect = el.getBoundingClientRect();
-    return Math.max(0, Math.min(maxY, Math.round(window.scrollY + rect.top - navOffset)));
-  };
-
-  useEffect(() => {
-    runStepRef.current = (index: number) => {
-      if (statusRef.current !== "playing") return;
-      if (index >= JOURNEY_STOPS.length) {
-        clearTimers();
-        setSyncedStatus("idle");
-        soundManager.play("temple-bell");
+    const tick = (now: number) => {
+      if (statusRef.current !== "on") {
+        rafRef.current = null;
         return;
       }
 
-      const stop = JOURNEY_STOPS[index];
-      stepIdxRef.current = index;
-      setStepIdx(index);
-
-      const isMobile = window.innerWidth < 768;
-      const targetY = computeTargetY(stop);
-      const proxy = { y: window.scrollY };
-      const dist = Math.abs(targetY - proxy.y);
-
-      if (reduced || dist < 12) {
-        window.scrollTo({ top: targetY, behavior: "auto" });
-        if (index > 0) soundManager.play("wind-chime");
-        dwellTimerRef.current = window.setTimeout(
-          () => runStepRef.current(index + 1),
-          reduced ? 900 : isMobile ? Math.round(stop.dwellMs * 0.65) : stop.dwellMs
-        );
+      if (document.hidden) {
+        lastTsRef.current = now;
+        rafRef.current = window.requestAnimationFrame(tick);
         return;
       }
 
-      const duration = isMobile
-        ? Math.max(0.85, stop.scrollDuration * 0.72)
-        : stop.scrollDuration;
+      const dt = Math.min((now - lastTsRef.current) / 1000, 0.05);
+      lastTsRef.current = now;
 
-      tweenRef.current = gsap.to(proxy, {
-        y: targetY,
-        duration,
-        ease: stop.ease,
-        onUpdate: () => {
-          window.scrollTo(0, proxy.y);
-        },
-        onComplete: () => {
-          tweenRef.current = null;
-          if (statusRef.current !== "playing") return;
-          if (index > 0) soundManager.play("wind-chime");
-          dwellTimerRef.current = window.setTimeout(
-            () => runStepRef.current(index + 1),
-            isMobile ? Math.round(stop.dwellMs * 0.65) : stop.dwellMs
-          );
-        },
-      });
+      // Smoothly ramp velocity toward target speed without resetting position
+      const target = targetSpeedRef.current;
+      const lerpAlpha = Math.min(1, dt * 6.5);
+      currentSpeedRef.current += (target - currentSpeedRef.current) * lerpAlpha;
+
+      const maxY = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+
+      posRef.current += currentSpeedRef.current * dt;
+
+      if (posRef.current >= maxY - 0.5) {
+        window.scrollTo({ top: maxY, behavior: "instant" as ScrollBehavior });
+        currentSpeedRef.current = 0;
+        rafRef.current = null;
+        setSyncedStatus("off");
+        return;
+      }
+
+      window.scrollTo({ top: posRef.current, behavior: "instant" as ScrollBehavior });
+      rafRef.current = window.requestAnimationFrame(tick);
     };
-  }, [clearTimers, reduced, setSyncedStatus]);
+
+    rafRef.current = window.requestAnimationFrame(tick);
+  }, [stopRaf, setSyncedStatus]);
 
   const start = useCallback(() => {
-    clearTimers();
-    soundManager.play("temple-bell");
-    setSyncedStatus("playing");
-    window.scrollTo({ top: 0, behavior: "auto" });
-    stepIdxRef.current = 0;
-    setStepIdx(0);
-    // Start smoothly on next frame after snapping cleanly to hero frame 0
-    window.requestAnimationFrame(() => {
-      if (statusRef.current === "playing") {
-        runStepRef.current(0);
-      }
-    });
-  }, [clearTimers, setSyncedStatus]);
-
-  const pause = useCallback(() => {
-    if (statusRef.current !== "playing") return;
-    clearTimers();
-    setSyncedStatus("paused");
-  }, [clearTimers, setSyncedStatus]);
+    if (reduced) return;
+    soundManager.play("koto-note");
+    currentSpeedRef.current = 0;
+    setSyncedStatus("on");
+    startLoop();
+  }, [reduced, setSyncedStatus, startLoop]);
 
   const resume = useCallback(() => {
-    if (statusRef.current !== "paused") return;
-    setSyncedStatus("playing");
-    runStepRef.current(stepIdxRef.current);
-  }, [setSyncedStatus]);
+    if (reduced) return;
+    soundManager.play("koto-note");
+    setSyncedStatus("on");
+    startLoop();
+  }, [reduced, setSyncedStatus, startLoop]);
 
-  // Cancel immediately on any manual scroll input, keyboard nav, or tab switch
+  const pause = useCallback(() => {
+    if (statusRef.current !== "on") return;
+    stopRaf();
+    currentSpeedRef.current = 0;
+    setSyncedStatus("paused");
+  }, [stopRaf, setSyncedStatus]);
+
+  const stop = useCallback(() => {
+    stopRaf();
+    currentSpeedRef.current = 0;
+    setSyncedStatus("off");
+  }, [stopRaf, setSyncedStatus]);
+
+  const toggle = useCallback(() => {
+    if (statusRef.current === "on") pause();
+    else if (statusRef.current === "paused") resume();
+    else start();
+  }, [pause, resume, start]);
+
+  // Immediately pause auto-scroll on any manual scroll, touch, or keyboard input
   useEffect(() => {
-    if (status !== "playing") return;
+    if (status !== "on") return;
 
-    const cancelOnInput = () => {
-      clearTimers();
-      setSyncedStatus("idle");
+    const onManualInput = () => {
+      pause();
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (CANCEL_KEYS.has(e.key)) cancelOnInput();
+      if (CANCEL_KEYS.has(e.key)) pause();
     };
 
     const onVisibility = () => {
-      if (document.hidden) {
-        clearTimers();
-        setSyncedStatus("paused");
-      }
+      if (document.hidden) pause();
     };
 
-    window.addEventListener("wheel", cancelOnInput, { passive: true });
-    window.addEventListener("touchstart", cancelOnInput, { passive: true });
+    window.addEventListener("wheel", onManualInput, { passive: true });
+    window.addEventListener("touchstart", onManualInput, { passive: true });
     window.addEventListener("keydown", onKeyDown, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
-      window.removeEventListener("wheel", cancelOnInput);
-      window.removeEventListener("touchstart", cancelOnInput);
+      window.removeEventListener("wheel", onManualInput);
+      window.removeEventListener("touchstart", onManualInput);
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [status, clearTimers, setSyncedStatus]);
+  }, [status, pause]);
 
-  // Cleanup on unmount
-  useEffect(() => clearTimers, [clearTimers]);
+  // Cleanup rAF on unmount
+  useEffect(() => stopRaf, [stopRaf]);
 
-  const activeStop = JOURNEY_STOPS[stepIdx] ?? JOURNEY_STOPS[0];
   return {
     status,
-    currentIndex: activeStop.index,
-    currentLabel: activeStop.label,
+    speed,
+    speedPxPerSec: AUTO_SCROLL_SPEEDS[speed].pxPerSec,
     start,
     pause,
     resume,
-    exit,
+    toggle,
+    stop,
+    setSpeed,
   };
 }

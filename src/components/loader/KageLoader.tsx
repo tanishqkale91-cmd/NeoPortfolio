@@ -218,7 +218,7 @@ export function KageLoader({
           0.16
         )
         .call(triggerReveal, undefined, 0.22)
-        .call(() => soundManager.play("temple-bell"), undefined, 0.34)
+        .call(() => soundManager.playLoadingBellOnce(), undefined, 0.34)
         .set(backingRef.current, { opacity: 0, visibility: "hidden" }, 0.32)
         .fromTo(
           lightSeamRef.current,

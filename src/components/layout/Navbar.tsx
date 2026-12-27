@@ -96,8 +96,8 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
         <a
           href="#top"
           onClick={() => {
-            journey?.exit();
-            soundManager.play("wooden-click");
+            journey?.pause();
+            soundManager.play("wood-click");
           }}
           className="group inline-flex shrink-0 items-center gap-3 focus-visible:outline-offset-4"
           aria-label="KAGE Home"
@@ -169,10 +169,9 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
               <motion.a
                 key={chapter.id}
                 href={chapter.href}
-                onMouseEnter={() => soundManager.play("wooden-click")}
                 onClick={() => {
-                  journey?.exit();
-                  soundManager.play("wind-chime");
+                  journey?.pause();
+                  soundManager.play("wood-click");
                 }}
                 aria-current={isActive ? "location" : undefined}
                 initial={reduced ? { opacity: 1 } : { y: -8, opacity: 0 }}
@@ -226,29 +225,29 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
           })}
         </nav>
 
-        {/* RIGHT: Journey Control, Sound Toggle, CONTACT CTA + Mobile Menu */}
+        {/* RIGHT: Auto-Scroll Control, Audio Controller, CONTACT CTA + Mobile Menu */}
         <div className="flex shrink-0 items-center gap-2 xl:gap-2.5">
           {journey && (
             <button
               type="button"
-              onClick={() => {
-                if (journey.status === "idle") {
-                  journey.start();
-                } else {
-                  journey.exit();
-                }
-              }}
-              aria-pressed={journey.status !== "idle"}
+              onClick={journey.toggle}
+              aria-pressed={journey.status === "on"}
               className={cn(
-                "hidden h-[38px] items-center gap-1.5 border-[2px] border-[#211C26] px-3 type-meta-micro shadow-[2.5px_2.5px_0_#211C26] transition-[transform,background-color,color,box-shadow] active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-[1px_1px_0_#211C26] xl:inline-flex",
-                journey.status !== "idle"
-                  ? "bg-[#211C26] text-[#E8A0B5]"
-                  : "bg-[#EFE5DB] text-[#211C26] hover:bg-[#E8A0B5]"
+                "hidden h-[38px] items-center gap-1.5 border-[2px] border-[#302630] px-3 type-meta-micro shadow-[2.5px_2.5px_0_#302630] transition-[transform,background-color,color,box-shadow] active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-[1px_1px_0_#302630] xl:inline-flex",
+                journey.status === "on"
+                  ? "bg-[#7654A8] text-[#F7F0E8]"
+                  : journey.status === "paused"
+                    ? "bg-[#E8A0B5] text-[#211C26]"
+                    : "bg-[#EFE5DB] text-[#211C26] hover:bg-[#C8B5E2]"
               )}
             >
               <Compass className="h-3.5 w-3.5 stroke-[2.2]" aria-hidden="true" />
               <span className="whitespace-nowrap">
-                {journey.status === "idle" ? "BEGIN JOURNEY" : "END JOURNEY"}
+                {journey.status === "on"
+                  ? "SCROLLING"
+                  : journey.status === "paused"
+                    ? "RESUME"
+                    : "AUTO-SCROLL"}
               </span>
             </button>
           )}
@@ -259,10 +258,9 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
 
           <a
             href="#contact"
-            onMouseEnter={() => soundManager.play("wooden-click")}
             onClick={() => {
-              journey?.exit();
-              soundManager.play("wooden-click");
+              journey?.pause();
+              soundManager.play("wood-click");
             }}
             aria-current={contactActive ? "location" : undefined}
             className={cn(
@@ -348,8 +346,8 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
                       key={chapter.id}
                       href={chapter.href}
                       onClick={() => {
-                        journey?.exit();
-                        soundManager.play("wooden-click");
+                        journey?.pause();
+                        soundManager.play("wood-click");
                         setMenuOpen(false);
                       }}
                       aria-current={isActive ? "location" : undefined}
@@ -383,18 +381,31 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
             </div>
 
             <div className="relative z-10 mt-8 space-y-4">
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col gap-3">
                 {journey && (
                   <button
                     type="button"
                     onClick={() => {
                       setMenuOpen(false);
-                      journey.start();
+                      journey.toggle();
                     }}
-                    className="inline-flex h-[42px] flex-1 items-center justify-center gap-2 border-[2px] border-[#211C26] bg-[#EFE5DB] px-4 type-meta-micro text-[#211C26] shadow-[3px_3px_0_#211C26]"
+                    className={cn(
+                      "inline-flex h-[42px] w-full items-center justify-center gap-2 border-[2px] border-[#302630] px-4 type-meta-micro shadow-[3px_3px_0_#302630]",
+                      journey.status === "on"
+                        ? "bg-[#7654A8] text-[#F7F0E8]"
+                        : journey.status === "paused"
+                          ? "bg-[#E8A0B5] text-[#211C26]"
+                          : "bg-[#EFE5DB] text-[#211C26]"
+                    )}
                   >
                     <Compass className="h-4 w-4" aria-hidden="true" />
-                    <span>BEGIN JOURNEY</span>
+                    <span>
+                      {journey.status === "on"
+                        ? "PAUSE AUTO-SCROLL"
+                        : journey.status === "paused"
+                          ? "RESUME AUTO-SCROLL"
+                          : "AUTO-SCROLL"}
+                    </span>
                   </button>
                 )}
                 <AudioControl compact />
@@ -403,8 +414,8 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
               <a
                 href="#contact"
                 onClick={() => {
-                  journey?.exit();
-                  soundManager.play("temple-bell");
+                  journey?.pause();
+                  soundManager.play("wood-click");
                   setMenuOpen(false);
                 }}
                 className="kage-btn kage-btn-primary h-13 w-full gap-3 text-[0.9rem]"

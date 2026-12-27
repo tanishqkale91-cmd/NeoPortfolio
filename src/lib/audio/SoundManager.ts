@@ -1,76 +1,71 @@
 "use client";
 
 export type KageSoundId =
-  | "wooden-click"
   | "temple-bell"
-  | "wind-chime"
-  | "bamboo-chime"
-  | "sword-swish"
+  | "wood-click"
+  | "shamisen-pluck"
   | "paper-unfold"
-  | "curtain-open"
-  | "section-transition";
+  | "koto-note";
 
-export interface OptionalAudioAsset {
-  id: KageSoundId;
-  path: string;
-  available: boolean;
-}
-
-/**
- * Expected optional MP3 asset slots under `public/audio/`.
- * All entries remain `available: false` until real recorded files are placed
- * in `public/audio/`, preventing broken 404 requests while using refined Web
- * Audio API interactive SFX synthesis as the active fallback.
- */
-export const OPTIONAL_AUDIO_ASSETS: readonly OptionalAudioAsset[] = [
-  { id: "wooden-click", path: "/audio/interactions/wooden-click.mp3", available: false },
-  { id: "temple-bell", path: "/audio/interactions/temple-bell.mp3", available: false },
-  { id: "wind-chime", path: "/audio/interactions/wind-chime.mp3", available: false },
-  { id: "bamboo-chime", path: "/audio/interactions/bamboo-chime.mp3", available: false },
-  { id: "sword-swish", path: "/audio/interactions/sword-swish.mp3", available: false },
-  { id: "paper-unfold", path: "/audio/interactions/paper-unfold.mp3", available: false },
-  { id: "curtain-open", path: "/audio/transitions/curtain-open.mp3", available: false },
-  { id: "section-transition", path: "/audio/transitions/section-transition.mp3", available: false },
-] as const;
-
-export interface SoundState {
-  enabled: boolean;
+export interface AudioState {
+  musicEnabled: boolean;
+  sfxEnabled: boolean;
   volume: number;
-  usingFallbackSynth: boolean;
+  musicPlaying: boolean;
 }
 
-const STORAGE_KEY = "kage-audio-pref";
-const DEBOUNCE_MS = 120;
+const MUSIC_SRC = "/audio/music/kage-garden.mp3";
+const SFX_SRCS: Record<KageSoundId, string> = {
+  "temple-bell": "/audio/sfx/temple-bell.mp3",
+  "wood-click": "/audio/sfx/wood-click.mp3",
+  "shamisen-pluck": "/audio/sfx/shamisen-pluck.mp3",
+  "paper-unfold": "/audio/sfx/paper-unfold.mp3",
+  "koto-note": "/audio/sfx/koto-note.mp3",
+};
+
+const STORAGE_KEY = "kage-audio-pref-v2";
+const COOLDOWN_MS: Record<KageSoundId, number> = {
+  "temple-bell": 800,
+  "wood-click": 110,
+  "shamisen-pluck": 180,
+  "paper-unfold": 350,
+  "koto-note": 250,
+};
 
 /**
- * Refined interactive Japanese sound system (NO background music or drone loop).
- * - Strictly OFF until the visitor enables sound explicitly.
- * - Persists user preference in localStorage while safely waiting for a gesture
- *   to unlock the Web Audio API context.
- * - Ducking / voice cap prevents overlapping effects.
+ * Authoritative traditional Japanese audio controller.
+ * - Plays original rendered koto + shakuhachi seamless loop (`kage-garden.mp3`)
+ *   through ONE persistent HTMLAudioElement with smooth fade-in / fade-out.
+ * - Plays acoustic-modeled MP3 SFX with zero oscillator beeps and zero overlap.
+ * - Respects browser autoplay policies: audio starts only after explicit user gesture.
  */
 class KageSoundManager {
-  private ctx: AudioContext | null = null;
-  private masterGain: GainNode | null = null;
-  private sfxBus: GainNode | null = null;
-  private bufferCache = new Map<string, AudioBuffer>();
-  private lastPlayed = new Map<string, number>();
-  private lastAnyPlayed = 0;
+  private musicEl: HTMLAudioElement | null = null;
+  private sfxPool = new Map<KageSoundId, HTMLAudioElement>();
+  private lastPlayed = new Map<KageSoundId, number>();
   private listeners = new Set<() => void>();
-  private enabled = false;
-  private volume = 0.35;
+  private fadeRaf: number | null = null;
+  private visibilityBound = false;
+  private bellPlayedThisLoad = false;
+
+  private musicEnabled = false;
+  private sfxEnabled = false;
+  private volume = 0.42;
+  private musicPlaying = false;
 
   constructor() {
     if (typeof window === "undefined") return;
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved) as Partial<SoundState>;
+        const parsed = JSON.parse(saved) as Partial<AudioState>;
         if (typeof parsed.volume === "number") {
           this.volume = Math.max(0, Math.min(1, parsed.volume));
         }
-        // Keep AudioContext locked OFF on fresh page load until a user gesture.
-        this.enabled = false;
+        // Keep playback strictly OFF until user gesture unlocks autoplay.
+        // Saved volume is restored immediately.
+        this.musicEnabled = false;
+        this.sfxEnabled = false;
       }
     } catch {
       // Ignore storage errors
@@ -82,7 +77,11 @@ class KageSoundManager {
     try {
       window.localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ enabled: this.enabled, volume: this.volume })
+        JSON.stringify({
+          musicEnabled: this.musicEnabled,
+          sfxEnabled: this.sfxEnabled,
+          volume: this.volume,
+        })
       );
     } catch {
       // Ignore storage errors
@@ -100,260 +99,158 @@ class KageSoundManager {
     };
   }
 
-  public getState(): SoundState {
+  public getState(): AudioState {
     return {
-      enabled: this.enabled,
+      musicEnabled: this.musicEnabled,
+      sfxEnabled: this.sfxEnabled,
       volume: this.volume,
-      usingFallbackSynth: !OPTIONAL_AUDIO_ASSETS.some((a) => a.available),
+      musicPlaying: this.musicPlaying,
     };
   }
 
-  private ensureContext(): AudioContext | null {
+  private bindVisibility(): void {
+    if (this.visibilityBound || typeof document === "undefined") return;
+    this.visibilityBound = true;
+    document.addEventListener("visibilitychange", () => {
+      if (!this.musicEl || !this.musicEnabled) return;
+      if (document.hidden) {
+        this.fadeMusicTo(0, 320, () => {
+          this.musicEl?.pause();
+          this.musicPlaying = false;
+          this.emit();
+        });
+      } else {
+        void this.startMusicElement();
+      }
+    });
+  }
+
+  private ensureMusicEl(): HTMLAudioElement | null {
     if (typeof window === "undefined") return null;
-    if (!this.ctx) {
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext?: typeof AudioContext })
-          .webkitAudioContext;
-      if (!AudioCtx) return null;
-      this.ctx = new AudioCtx();
-      this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = this.volume;
-      this.sfxBus = this.ctx.createGain();
-      this.sfxBus.gain.value = 1;
-      this.sfxBus.connect(this.masterGain);
-      this.masterGain.connect(this.ctx.destination);
+    if (!this.musicEl) {
+      const el = new Audio(MUSIC_SRC);
+      el.loop = true;
+      el.preload = "none";
+      el.volume = 0;
+      this.musicEl = el;
+      this.bindVisibility();
     }
-    if (this.ctx.state === "suspended") {
-      void this.ctx.resume().catch(() => undefined);
-    }
-    return this.ctx;
+    return this.musicEl;
   }
 
-  private createNoiseBuffer(ctx: AudioContext, seconds = 0.5): AudioBuffer {
-    const length = Math.floor(ctx.sampleRate * seconds);
-    const buf = ctx.createBuffer(1, length, ctx.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i = 0; i < length; i += 1) {
-      data[i] = Math.random() * 2 - 1;
+  private fadeMusicTo(target: number, durationMs: number, onDone?: () => void): void {
+    const el = this.musicEl;
+    if (!el) {
+      onDone?.();
+      return;
     }
-    return buf;
+    if (this.fadeRaf !== null) {
+      window.cancelAnimationFrame(this.fadeRaf);
+      this.fadeRaf = null;
+    }
+    const startVol = el.volume;
+    const clampedTarget = Math.max(0, Math.min(1, target));
+    const startTs = performance.now();
+
+    const step = (now: number) => {
+      const u = Math.min(1, (now - startTs) / Math.max(durationMs, 16));
+      const eased = 1 - Math.pow(1 - u, 2.2);
+      el.volume = Math.max(0, Math.min(1, startVol + (clampedTarget - startVol) * eased));
+      if (u < 1) {
+        this.fadeRaf = window.requestAnimationFrame(step);
+      } else {
+        this.fadeRaf = null;
+        onDone?.();
+      }
+    };
+    this.fadeRaf = window.requestAnimationFrame(step);
   }
 
-  public setEnabled(next: boolean): void {
-    if (this.enabled === next) return;
-    this.enabled = next;
+  private async startMusicElement(): Promise<void> {
+    const el = this.ensureMusicEl();
+    if (!el || document.hidden) return;
+    try {
+      el.volume = Math.min(el.volume, this.volume * 0.65);
+      await el.play();
+      this.musicPlaying = true;
+      this.emit();
+      this.fadeMusicTo(this.volume * 0.72, 1100);
+    } catch {
+      this.musicPlaying = false;
+      this.emit();
+    }
+  }
+
+  public setMusicEnabled(next: boolean): void {
+    if (this.musicEnabled === next) return;
+    this.musicEnabled = next;
     this.persist();
 
     if (next) {
-      const ctx = this.ensureContext();
-      if (ctx && this.masterGain) {
-        this.masterGain.gain.setTargetAtTime(this.volume, ctx.currentTime, 0.04);
-      }
-      this.play("wind-chime", true);
-    } else if (this.ctx && this.masterGain) {
-      this.masterGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.03);
+      void this.startMusicElement();
+    } else if (this.musicEl) {
+      this.fadeMusicTo(0, 420, () => {
+        this.musicEl?.pause();
+        this.musicPlaying = false;
+        this.emit();
+      });
     }
     this.emit();
   }
 
-  public toggle(): void {
-    this.setEnabled(!this.enabled);
+  public setSfxEnabled(next: boolean): void {
+    if (this.sfxEnabled === next) return;
+    this.sfxEnabled = next;
+    this.persist();
+    if (next) {
+      this.play("koto-note");
+    }
+    this.emit();
   }
 
   public setVolume(next: number): void {
     const clamped = Math.max(0, Math.min(1, next));
     this.volume = clamped;
     this.persist();
-    if (this.ctx && this.masterGain && this.enabled) {
-      this.masterGain.gain.setTargetAtTime(clamped, this.ctx.currentTime, 0.04);
+    if (this.musicEl && this.musicEnabled && !document.hidden) {
+      this.fadeMusicTo(clamped * 0.72, 160);
     }
+    this.sfxPool.forEach((el) => {
+      el.volume = Math.min(1, clamped * 0.85);
+    });
     this.emit();
   }
 
-  private async tryPlayAsset(id: KageSoundId, ctx: AudioContext): Promise<boolean> {
-    const entry = OPTIONAL_AUDIO_ASSETS.find((a) => a.id === id);
-    if (!entry || !entry.available || !this.sfxBus) return false;
-    try {
-      let buffer = this.bufferCache.get(entry.path);
-      if (!buffer) {
-        const res = await fetch(entry.path);
-        if (!res.ok) return false;
-        const arr = await res.arrayBuffer();
-        buffer = await ctx.decodeAudioData(arr);
-        this.bufferCache.set(entry.path, buffer);
-      }
-      const src = ctx.createBufferSource();
-      src.buffer = buffer;
-      src.connect(this.sfxBus);
-      src.start();
-      return true;
-    } catch {
-      return false;
-    }
+  public playLoadingBellOnce(): void {
+    if (this.bellPlayedThisLoad) return;
+    this.bellPlayedThisLoad = true;
+    this.play("temple-bell");
   }
 
-  public play(id: KageSoundId, force = false): void {
-    if (!this.enabled || typeof window === "undefined" || document.hidden) {
+  public play(id: KageSoundId): void {
+    if (!this.sfxEnabled || typeof window === "undefined" || document.hidden) {
       return;
     }
 
     const nowMs = performance.now();
     const prev = this.lastPlayed.get(id) ?? 0;
-    const minCooldown = id === "wooden-click" ? 150 : DEBOUNCE_MS;
-    if (!force && (nowMs - prev < minCooldown || nowMs - this.lastAnyPlayed < 75)) {
-      return;
-    }
+    if (nowMs - prev < COOLDOWN_MS[id]) return;
     this.lastPlayed.set(id, nowMs);
-    this.lastAnyPlayed = nowMs;
 
-    const ctx = this.ensureContext();
-    if (!ctx || !this.sfxBus) return;
-
-    const entry = OPTIONAL_AUDIO_ASSETS.find((a) => a.id === id);
-    if (entry?.available) {
-      void this.tryPlayAsset(id, ctx).then((ok) => {
-        if (!ok) this.synthesize(id, ctx);
-      });
-      return;
+    let el = this.sfxPool.get(id);
+    if (!el) {
+      el = new Audio(SFX_SRCS[id]);
+      el.preload = "auto";
+      this.sfxPool.set(id, el);
     }
 
-    this.synthesize(id, ctx);
-  }
-
-  private synthesize(id: KageSoundId, ctx: AudioContext): void {
-    if (!this.sfxBus) return;
-    const t = ctx.currentTime;
-
-    switch (id) {
-      case "wooden-click": {
-        // Subtle traditional hyoshigi / hinoki wood tap
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const filter = ctx.createBiquadFilter();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(920, t);
-        osc.frequency.exponentialRampToValueAtTime(380, t + 0.036);
-        filter.type = "bandpass";
-        filter.frequency.value = 1100;
-        filter.Q.value = 3.6;
-        gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(0.18, t + 0.003);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.sfxBus);
-        osc.start(t);
-        osc.stop(t + 0.06);
-        break;
-      }
-
-      case "temple-bell": {
-        // Soft orin singing-bowl harmonics on loading / journey accent
-        const partials = [
-          { freq: 396, amp: 0.19, dur: 1.9 },
-          { freq: 798, amp: 0.085, dur: 1.3 },
-          { freq: 1196, amp: 0.045, dur: 0.9 },
-        ];
-        partials.forEach((p) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(p.freq, t);
-          gain.gain.setValueAtTime(0.001, t);
-          gain.gain.linearRampToValueAtTime(p.amp, t + 0.012);
-          gain.gain.exponentialRampToValueAtTime(0.001, t + p.dur);
-          osc.connect(gain);
-          gain.connect(this.sfxBus!);
-          osc.start(t);
-          osc.stop(t + p.dur + 0.03);
-        });
-        break;
-      }
-
-      case "wind-chime":
-      case "bamboo-chime":
-      case "section-transition": {
-        // Delicate Japanese glass furin wind-chime harmonic shimmer
-        const notes = id === "bamboo-chime" ? [587.33] : [1174.66, 1567.98];
-        notes.forEach((freq, i) => {
-          const start = t + i * 0.07;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, start);
-          gain.gain.setValueAtTime(0.001, start);
-          gain.gain.linearRampToValueAtTime(0.11 / (i + 1), start + 0.008);
-          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.72);
-          osc.connect(gain);
-          gain.connect(this.sfxBus!);
-          osc.start(start);
-          osc.stop(start + 0.75);
-        });
-        break;
-      }
-
-      case "sword-swish": {
-        // Restrained metallic katana whisper
-        const noise = ctx.createBufferSource();
-        noise.buffer = this.createNoiseBuffer(ctx, 0.3);
-        const filter = ctx.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.frequency.setValueAtTime(900, t);
-        filter.frequency.exponentialRampToValueAtTime(4800, t + 0.12);
-        filter.frequency.exponentialRampToValueAtTime(1600, t + 0.25);
-        filter.Q.value = 3.2;
-        const nGain = ctx.createGain();
-        nGain.gain.setValueAtTime(0.001, t);
-        nGain.gain.linearRampToValueAtTime(0.16, t + 0.04);
-        nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
-        noise.connect(filter);
-        filter.connect(nGain);
-        nGain.connect(this.sfxBus);
-        noise.start(t);
-        noise.stop(t + 0.28);
-
-        const ring = ctx.createOscillator();
-        const rGain = ctx.createGain();
-        ring.type = "sine";
-        ring.frequency.setValueAtTime(2640, t + 0.025);
-        ring.frequency.exponentialRampToValueAtTime(1920, t + 0.3);
-        rGain.gain.setValueAtTime(0.001, t + 0.025);
-        rGain.gain.linearRampToValueAtTime(0.032, t + 0.05);
-        rGain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
-        ring.connect(rGain);
-        rGain.connect(this.sfxBus);
-        ring.start(t + 0.025);
-        ring.stop(t + 0.34);
-        break;
-      }
-
-      case "paper-unfold":
-      case "curtain-open": {
-        // Crisp washi-paper unfolding rustle (filtered high-mid noise bursts)
-        const noise = ctx.createBufferSource();
-        noise.buffer = this.createNoiseBuffer(ctx, 0.45);
-        const filter = ctx.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.frequency.setValueAtTime(1850, t);
-        filter.frequency.exponentialRampToValueAtTime(3200, t + 0.16);
-        filter.frequency.exponentialRampToValueAtTime(1250, t + 0.36);
-        filter.Q.value = 1.4;
-        const nGain = ctx.createGain();
-        nGain.gain.setValueAtTime(0.001, t);
-        nGain.gain.linearRampToValueAtTime(0.14, t + 0.05);
-        nGain.gain.exponentialRampToValueAtTime(0.03, t + 0.18);
-        nGain.gain.linearRampToValueAtTime(0.12, t + 0.24);
-        nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
-        noise.connect(filter);
-        filter.connect(nGain);
-        nGain.connect(this.sfxBus);
-        noise.start(t);
-        noise.stop(t + 0.42);
-        if (id === "curtain-open") this.synthesize("temple-bell", ctx);
-        break;
-      }
+    el.volume = Math.max(0, Math.min(1, this.volume * 0.82));
+    try {
+      el.currentTime = 0;
+    } catch {
+      // Ignore seek before buffer initializes
     }
+    void el.play().catch(() => undefined);
   }
 }
 
