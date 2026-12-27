@@ -280,6 +280,191 @@
   transform: scaleX(1);
 }
 
+/* ─── Living 2.5D Samurai Character Idle & Wind Animations ─── */
+@keyframes kage-samurai-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  46% {
+    transform: translate3d(0, -1.8px, 0) scaleY(1.011);
+  }
+  54% {
+    transform: translate3d(0, -1.6px, 0) scaleY(1.01);
+  }
+}
+
+@keyframes kage-samurai-head {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  38% {
+    transform: translate3d(0.4px, -1px, 0) rotate(0.55deg);
+  }
+  72% {
+    transform: translate3d(-0.3px, -0.4px, 0) rotate(-0.45deg);
+  }
+}
+
+@keyframes kage-samurai-cloak {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+  }
+  34% {
+    transform: translate3d(1.6px, 0, 0) skewX(-0.95deg);
+  }
+  68% {
+    transform: translate3d(-0.9px, 0.2px, 0) skewX(0.55deg);
+  }
+}
+
+@keyframes kage-samurai-canopy {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2px, -0.6px, 0) rotate(0.22deg);
+  }
+}
+
+@keyframes kage-sun-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 0.44;
+  }
+}
+
+@keyframes kage-blade-glint {
+  0%,
+  72%,
+  100% {
+    transform: translate3d(-60%, -25%, 0) rotate(18deg);
+    opacity: 0;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  92% {
+    transform: translate3d(160%, 35%, 0) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes kage-canopy-dapple {
+  0%,
+  100% {
+    transform: translate3d(-4%, 0, 0) skewX(-12deg);
+    opacity: 0.08;
+  }
+  50% {
+    transform: translate3d(6%, 1.5%, 0) skewX(-8deg);
+    opacity: 0.16;
+  }
+}
+
+@keyframes kage-scene-leaf-drift {
+  0% {
+    transform: translate3d(-12%, -16%, 0) rotate(-14deg) scale(0.92);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(48%, 38%, 0) rotate(56deg) scale(1.04);
+    opacity: 0.86;
+  }
+  88% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(108%, 92%, 0) rotate(138deg) scale(0.84);
+    opacity: 0;
+  }
+}
+
+@keyframes kage-scene-mote {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.1;
+  }
+  50% {
+    transform: translate3d(10px, -14px, 0);
+    opacity: 0.36;
+  }
+  100% {
+    transform: translate3d(-4px, -28px, 0);
+    opacity: 0.08;
+  }
+}
+
+.kage-samurai-breathe {
+  animation: kage-samurai-breathe 5.2s ease-in-out infinite;
+}
+
+.kage-samurai-breathe-slow {
+  animation: kage-samurai-breathe 6.4s ease-in-out infinite;
+}
+
+.kage-samurai-head {
+  animation: kage-samurai-head 7.6s ease-in-out infinite;
+}
+
+.kage-samurai-head-slow {
+  animation: kage-samurai-head 8.8s ease-in-out infinite;
+}
+
+.kage-samurai-cloak {
+  animation: kage-samurai-cloak 6.1s ease-in-out infinite;
+}
+
+.kage-samurai-canopy {
+  animation: kage-samurai-canopy 9.4s ease-in-out infinite;
+}
+
+.kage-sun-pulse {
+  animation: kage-sun-pulse 6.6s ease-in-out infinite;
+}
+
+.kage-blade-glint {
+  animation: kage-blade-glint 8.4s ease-in-out infinite;
+}
+
+.kage-canopy-dapple {
+  animation: kage-canopy-dapple 10.5s ease-in-out infinite;
+}
+
+.kage-scene-leaf {
+  animation: kage-scene-leaf-drift linear infinite;
+}
+
+.kage-scene-mote {
+  animation: kage-scene-mote ease-in-out infinite;
+}
+
+/* Pause all living samurai scene loops automatically when outside viewport */
+[data-scene-active="false"] .kage-samurai-breathe,
+[data-scene-active="false"] .kage-samurai-breathe-slow,
+[data-scene-active="false"] .kage-samurai-head,
+[data-scene-active="false"] .kage-samurai-head-slow,
+[data-scene-active="false"] .kage-samurai-cloak,
+[data-scene-active="false"] .kage-samurai-canopy,
+[data-scene-active="false"] .kage-sun-pulse,
+[data-scene-active="false"] .kage-blade-glint,
+[data-scene-active="false"] .kage-canopy-dapple,
+[data-scene-active="false"] .kage-scene-leaf,
+[data-scene-active="false"] .kage-scene-mote {
+  animation-play-state: paused;
+}
+
 .kage-fabric-sway {
   transform-origin: top center;
   animation: kage-fabric-sway 7.5s ease-in-out infinite;
@@ -338,7 +523,18 @@
   .kage-ink-spread,
   .kage-armory-marquee,
   .kage-leaf-breeze,
-  .kage-leaf-breeze-alt {
+  .kage-leaf-breeze-alt,
+  .kage-samurai-breathe,
+  .kage-samurai-breathe-slow,
+  .kage-samurai-head,
+  .kage-samurai-head-slow,
+  .kage-samurai-cloak,
+  .kage-samurai-canopy,
+  .kage-sun-pulse,
+  .kage-blade-glint,
+  .kage-canopy-dapple,
+  .kage-scene-leaf,
+  .kage-scene-mote {
     animation: none !important;
   }
 

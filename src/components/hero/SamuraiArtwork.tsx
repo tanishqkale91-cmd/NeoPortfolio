@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { PORTFOLIO } from "@/data/portfolio";
+import { LivingSamuraiScene } from "@/components/effects/LivingSamuraiScene";
 
 export function SamuraiArtwork() {
   return (
@@ -165,16 +166,20 @@ export function SamuraiArtwork() {
             className="kage-hero-shadow pointer-events-none absolute -bottom-3.5 -right-3.5 h-full w-full border-[2.5px] border-[#171512] bg-[#B99A62] md:-bottom-4 md:-right-4"
           />
 
-          {/* Samurai Illustration Frame */}
-          <div className="kage-hero-art kage-deckle-shadow relative aspect-[1400/980] w-full overflow-hidden border-[3px] border-[#171512] bg-[#E6DAC4]">
-            <Image
-              src="/images/hero/samurai-hero.webp"
-              alt="Japanese neo-samurai ink illustration standing on a weathered bridge under crimson autumn maple trees overlooking a turquoise river and red sun"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 60vw"
-              className="kage-hero-art-img object-cover object-[22%_center] scale-[1.04]"
-            />
+          {/* Samurai Illustration Frame with 2.5D Living Character Layers */}
+          <div className="kage-hero-art kage-deckle-shadow relative aspect-[1400/1010] w-full overflow-hidden border-[3px] border-[#171512] bg-[#E6DAC4]">
+            <div
+              data-hero-parallax="4"
+              className="kage-hero-art-img relative h-full w-full scale-[1.03]"
+            >
+              <LivingSamuraiScene
+                src="/images/hero/samurai-hero.webp"
+                alt="Japanese neo-samurai ink illustration standing on a weathered bridge under crimson autumn maple trees overlooking a turquoise river and red sun"
+                variant="hero"
+                priority
+                sizes="(max-width: 1024px) 100vw, 60vw"
+              />
+            </div>
 
             {/* Subtle woodblock ink texture glaze */}
             <div

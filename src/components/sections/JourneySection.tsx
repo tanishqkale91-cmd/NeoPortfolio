@@ -171,7 +171,7 @@ export function JourneySection() {
   return (
     <SectionWrapper
       id="experience"
-      ariaLabel="Chapter 05 — The Journey"
+      ariaLabel="Chapter 06 — The Journey"
       inkVariant="experience"
       className="bg-[#E6DAC4]/65 py-20 md:py-28 lg:py-32"
     >
@@ -194,7 +194,7 @@ export function JourneySection() {
         {/* Swaying traditional banner anchoring chapter right edge */}
         <FabricSway
           kanji="修練・道"
-          sublabel="CH.05"
+          sublabel="CH.06"
           tone="ink"
           className="absolute right-8 top-0 z-10"
         />
@@ -204,7 +204,7 @@ export function JourneySection() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <EditorialHeading
-                chapterIndex="05"
+                chapterIndex="06"
                 chapterName="THE JOURNEY · 修練の道"
                 kanji="道"
                 lines={["THE JOURNEY", "FORGED THROUGH DISCIPLINE."]}
@@ -217,7 +217,7 @@ export function JourneySection() {
                 aria-hidden="true"
                 className="select-none font-display text-[7.6rem] leading-[0.78] tracking-[-0.02em] text-[#A89B87]/38 kage-tabular"
               >
-                05
+                06
               </span>
             </ParallaxLayer>
           </div>

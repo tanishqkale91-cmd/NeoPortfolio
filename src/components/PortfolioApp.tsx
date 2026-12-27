@@ -12,6 +12,7 @@ import { HeroSection } from "@/components/hero/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ArsenalSection } from "@/components/sections/ArsenalSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { CodingActivity } from "@/components/sections/CodingActivity/CodingActivity";
 import { JourneySection } from "@/components/sections/JourneySection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { CustomCursor } from "@/components/ui/CustomCursor";
@@ -89,13 +90,20 @@ export function PortfolioApp() {
           <MangaTransition label="CHAPTER 04 // THE FORGE" kanji="鍛" />
           <ProjectsSection />
           <MangaTransition
-            label="CHAPTER 05 // THE JOURNEY"
+            label="CHAPTER 05 // KEIKO · 稽古"
+            kanji="稽"
+            showAccumulatedLeaves
+            leafSide="left"
+          />
+          <CodingActivity />
+          <MangaTransition
+            label="CHAPTER 06 // THE JOURNEY"
             kanji="道"
             showAccumulatedLeaves
             leafSide="right"
           />
           <JourneySection />
-          <MangaTransition label="CHAPTER 06 // THE FINAL LETTER" kanji="文" />
+          <MangaTransition label="CHAPTER 07 // THE FINAL LETTER" kanji="文" />
           <ContactSection />
         </main>
 

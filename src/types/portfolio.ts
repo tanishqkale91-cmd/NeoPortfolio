@@ -2,6 +2,7 @@ export type ChapterId =
   | "about"
   | "arsenal"
   | "projects"
+  | "activity"
   | "experience"
   | "contact";
 

@@ -43,7 +43,7 @@ export function ContactSection() {
   return (
     <SectionWrapper
       id="contact"
-      ariaLabel="Chapter 06 — The Final Letter"
+      ariaLabel="Chapter 07 — The Final Letter"
       inkVariant="contact"
       ambientPreset="closing"
       className="bg-transparent py-20 md:py-28 lg:py-32"
@@ -51,7 +51,7 @@ export function ContactSection() {
       {/* Subtle swaying traditional Japanese fabric banner on desktop margin */}
       <FabricSway
         kanji="最終章・文"
-        sublabel="CH.06"
+        sublabel="CH.07"
         tone="vermilion"
         className="absolute right-8 top-12 z-10"
       />
@@ -76,7 +76,7 @@ export function ContactSection() {
               aria-hidden="true"
               className="select-none font-display text-[7.6rem] leading-[0.78] tracking-[-0.02em] text-[#A89B87]/34 kage-tabular"
             >
-              06
+              07
             </span>
           </ParallaxLayer>
         </div>

@@ -8,6 +8,7 @@ export type InkWashVariant =
   | "about"
   | "arsenal"
   | "projects"
+  | "activity"
   | "experience"
   | "contact";
 
@@ -317,6 +318,39 @@ export function InkWashBackground({
               fill={`url(#proj-seigaiha-${uid})`}
             />
           </svg>
+        </>
+      )}
+
+      {variant === "activity" && (
+        <>
+          {/* Japanese training-journal archival backdrop */}
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "radial-gradient(ellipse 68% 52% at 22% 24%, rgba(241,231,211,0.72), transparent 72%), radial-gradient(ellipse 58% 48% at 86% 78%, rgba(185,154,96,0.16), transparent 70%)",
+            }}
+          />
+          {/* Faint bamboo silhouette stems along left edge */}
+          <svg
+            viewBox="0 0 180 620"
+            fill="none"
+            className="absolute left-0 top-0 hidden h-full w-40 opacity-[0.065] lg:block"
+          >
+            <path d="M46 0 L38 620" stroke="#171512" strokeWidth="5" />
+            <path d="M36 120 L52 120 M34 260 L50 260 M32 400 L48 400 M30 530 L46 530" stroke="#171512" strokeWidth="2.5" />
+            <path d="M44 120 C76 104, 108 98, 134 106" stroke="#171512" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M42 260 C72 246, 102 252, 128 268" stroke="#B8322A" strokeWidth="2" strokeLinecap="round" />
+            <path d="M92 0 L102 620" stroke="#756B5D" strokeWidth="3.2" />
+            <path d="M88 180 L104 180 M92 340 L108 340 M96 490 L112 490" stroke="#756B5D" strokeWidth="2" />
+          </svg>
+          {/* Large muted training kanji watermark */}
+          <span className="absolute -bottom-8 right-[4%] hidden select-none font-jp text-[clamp(11rem,17vw,17rem)] font-black leading-none text-[#171512]/[0.038] lg:block">
+            稽古
+          </span>
+          {/* Subtle gold hairline archive ticks */}
+          <div className="absolute inset-x-0 top-12 hidden h-px bg-[#B99A60]/25 lg:block" />
+          <div className="absolute inset-x-0 bottom-12 hidden h-px bg-[#B99A60]/25 lg:block" />
         </>
       )}
 

@@ -32,3 +32,22 @@ export function LinkedInMark({ className }: { className?: string }) {
     </svg>
   );
 }
+
+export function LeetCodeMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M14.5 4.5 7 12l7.5 7.5" />
+      <path d="M10.5 7.5 13 5c1.6-1.6 4.2-1.6 5.8 0" />
+      <path d="M12 12h8" />
+    </svg>
+  );
+}

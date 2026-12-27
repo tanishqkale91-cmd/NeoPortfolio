@@ -13,6 +13,7 @@ const CHAPTER_ORDER: ChapterId[] = [
   "about",
   "arsenal",
   "projects",
+  "activity",
   "experience",
   "contact",
 ];

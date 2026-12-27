@@ -67,7 +67,7 @@ export function JapaneseEnvelope({
       {/* Envelope Top Header Band */}
       <div className="relative z-10 flex items-center justify-between gap-3 border-b-[2px] border-[#171512] bg-[#171512] px-5 py-3.5 text-[#F2E8D5] sm:px-7">
         <span className="truncate type-meta text-[#B99A62]">
-          SEALED CORRESPONDENCE {"//"} LETTER 06
+          SEALED CORRESPONDENCE {"//"} LETTER 07
         </span>
         <span className="shrink-0 font-jp text-base font-black text-[#C8322B]">
           封
@@ -131,7 +131,7 @@ export function JapaneseEnvelope({
           </span>
           <span className="h-[1px] w-3.5 bg-[#C8322B]" />
           <span className="type-meta-micro text-[#524B42] kage-tabular">
-            06
+            07
           </span>
         </div>
 

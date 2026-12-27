@@ -492,32 +492,14 @@ function BackendBlueprint({ category }: { category: SkillCategory }) {
             return (
               <li
                 key={`${category.id}-${tool.name}`}
-                className={cn(
-                  "group relative flex flex-col justify-between border p-4 transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5",
-                  tool.confirmed
-                    ? "border-[1.5px] border-[#171512] bg-[#F2E8D5] hover:border-[#C8322B] hover:bg-[#171512] hover:text-[#F2E8D5]"
-                    : "border-dashed border-[#8F2825]/60 bg-[#F2E8D5]/55 hover:border-[#8F2825] hover:bg-[#F2E8D5]"
-                )}
+                tabIndex={0}
+                className="group relative flex flex-col justify-between border-[1.5px] border-[#171512] bg-[#F2E8D5] p-4 transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#C8322B] hover:bg-[#171512] hover:text-[#F2E8D5] focus-visible:-translate-y-0.5 focus-visible:border-[#C8322B] focus-visible:bg-[#171512] focus-visible:text-[#F2E8D5] focus-visible:outline-none"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={cn(
-                      "inline-flex h-8 w-8 items-center justify-center border transition-colors",
-                      tool.confirmed
-                        ? "border-[#171512]/25 bg-[#E6DAC4] text-[#8F2825] group-hover:border-[#C8322B] group-hover:bg-[#C8322B] group-hover:text-[#F2E8D5]"
-                        : "border-[#8F2825]/35 bg-[#E6DAC4]/70 text-[#8F2825]"
-                    )}
-                  >
+                  <span className="inline-flex h-8 w-8 items-center justify-center border border-[#171512]/25 bg-[#E6DAC4] text-[#8F2825] transition-colors group-hover:border-[#C8322B] group-hover:bg-[#C8322B] group-hover:text-[#F2E8D5] group-focus-visible:border-[#C8322B] group-focus-visible:bg-[#C8322B] group-focus-visible:text-[#F2E8D5]">
                     <ToolIcon name={tool.name} className="h-4 w-4" />
                   </span>
-                  <span
-                    className={cn(
-                      "type-meta-micro kage-tabular transition-colors",
-                      tool.confirmed
-                        ? "text-[#524B42] group-hover:text-[#B99A62]"
-                        : "text-[#8F2825]"
-                    )}
-                  >
+                  <span className="type-meta-micro kage-tabular text-[#524B42] transition-colors group-hover:text-[#B99A62] group-focus-visible:text-[#B99A62]">
                     {meta?.code ?? String(idx + 1).padStart(2, "0")}
                   </span>
                 </div>
@@ -525,22 +507,13 @@ function BackendBlueprint({ category }: { category: SkillCategory }) {
                 <div className="mt-4">
                   <p className="flex items-center justify-between gap-2 font-ui text-[0.92rem] font-bold uppercase leading-snug tracking-[0.03em]">
                     <span>{tool.name}</span>
-                    {tool.confirmed && (
-                      <ArrowUpRight
-                        className="h-3.5 w-3.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                        aria-hidden="true"
-                      />
-                    )}
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:opacity-100"
+                      aria-hidden="true"
+                    />
                   </p>
-                  <p
-                    className={cn(
-                      "mt-1 type-data-inline text-[0.8rem] transition-colors",
-                      tool.confirmed
-                        ? "text-[#524B42] group-hover:text-[#E6DAC4]/82"
-                        : "text-[#8F2825]"
-                    )}
-                  >
-                    {tool.confirmed ? tool.note : `Editable — ${tool.note}`}
+                  <p className="mt-1 type-data-inline text-[0.8rem] text-[#524B42] transition-colors group-hover:text-[#E6DAC4]/82 group-focus-visible:text-[#E6DAC4]/82">
+                    {tool.note}
                   </p>
                 </div>
               </li>

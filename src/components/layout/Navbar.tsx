@@ -167,7 +167,7 @@ export function Navbar({ visible = true }: { visible?: boolean }) {
                   ease: KAGE_EASE.framerEditorial,
                 }}
                 className={cn(
-                  "group relative flex items-center gap-2 px-5 xl:px-7 type-nav transition-colors duration-200",
+                  "group relative flex items-center gap-1.5 px-3.5 xl:px-5 type-nav whitespace-nowrap transition-colors duration-200",
                   idx > 0 && "border-l border-[#171512]/12",
                   isActive
                     ? "bg-[#E6DAC4]/65 text-[#8F2825]"

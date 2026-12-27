@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { PORTFOLIO } from "@/data/portfolio";
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { ImageReveal } from "@/components/motion/ImageReveal";
@@ -9,6 +8,7 @@ import { ParallaxLayer } from "@/components/motion/ParallaxLayer";
 import { EditorialHeading } from "@/components/ui/EditorialHeading";
 import { MangaFrame } from "@/components/ui/MangaFrame";
 import { BrushStroke } from "@/components/ui/BrushStroke";
+import { LivingSamuraiScene } from "@/components/effects/LivingSamuraiScene";
 import { cn } from "@/lib/utils";
 
 export function AboutSection() {
@@ -107,13 +107,14 @@ export function AboutSection() {
                 parallax={5}
                 className="aspect-[4/3] w-full bg-[#E6DAC4]"
               >
-                <Image
-                  src="/images/about/architect-study.webp"
-                  alt="Contemplative wandering samurai-architect seated at a low wooden drafting desk with rolled scrolls and katana, looking out at crimson autumn maple branches"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="scale-[1.06] object-cover"
-                />
+                <div className="h-full w-full scale-[1.04]">
+                  <LivingSamuraiScene
+                    src="/images/about/architect-study.webp"
+                    alt="Contemplative wandering samurai-architect seated at a low wooden drafting desk with rolled scrolls and katana, looking out at crimson autumn maple branches"
+                    variant="study"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                  />
+                </div>
               </ImageReveal>
             </MangaFrame>
 

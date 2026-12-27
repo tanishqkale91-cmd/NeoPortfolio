@@ -40,15 +40,22 @@ export const PORTFOLIO: PortfolioIdentity = {
       href: "#projects",
     },
     {
-      id: "experience",
+      id: "activity",
       index: "05",
+      label: "ACTIVITY",
+      kanji: "稽",
+      href: "#activity",
+    },
+    {
+      id: "experience",
+      index: "06",
       label: "EXPERIENCE",
       kanji: "道",
       href: "#experience",
     },
     {
       id: "contact",
-      index: "06",
+      index: "07",
       label: "CONTACT",
       kanji: "文",
       href: "#contact",
@@ -121,7 +128,7 @@ export const PORTFOLIO: PortfolioIdentity = {
     ],
   },
   contact: {
-    chapterIndex: "06",
+    chapterIndex: "07",
     kanji: "文",
     headline: ["LET'S WRITE", "THE NEXT CHAPTER."],
     subtitle: "Have a project, opportunity or interesting idea? Let's connect.",
