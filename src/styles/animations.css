@@ -1,0 +1,256 @@
+/* Brush stroke & ink path defaults */
+.kage-brush-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+/* Ink-brush hover underline for navigation & editorial links */
+.kage-ink-underline {
+  position: relative;
+}
+
+.kage-ink-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: var(--kage-red);
+  transform: scaleX(0) skewX(-18deg);
+  transform-origin: left center;
+  transition: transform 0.34s var(--kage-ease-ink);
+}
+
+.kage-ink-underline:hover::after,
+.kage-ink-underline:focus-visible::after {
+  transform: scaleX(1) skewX(-18deg);
+}
+
+/* Layered Japanese theatre curtain fabric folds + silk weave texture */
+.kage-theatre-fabric {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(23, 21, 18, 0.28) 0%,
+      rgba(200, 50, 43, 0.08) 4%,
+      rgba(242, 232, 213, 0.07) 9%,
+      rgba(143, 40, 37, 0.14) 14%,
+      rgba(23, 21, 18, 0.24) 20%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(242, 232, 213, 0.03) 0px,
+      rgba(242, 232, 213, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(
+      180deg,
+      #7c1f1c 0%,
+      #8f2825 20%,
+      #b62a24 52%,
+      #8f2825 84%,
+      #681a18 100%
+    );
+}
+
+/* Traditional woven texture for hanging section fabric banners */
+.kage-fabric-weave {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(242, 232, 213, 0.045) 0px,
+      rgba(242, 232, 213, 0.045) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(23, 21, 18, 0.08) 0px,
+      rgba(23, 21, 18, 0.08) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+}
+
+/* Subtle traditional banner sway */
+@keyframes kage-fabric-sway {
+  0%,
+  100% {
+    transform: rotate(-1.1deg) skewX(-0.6deg);
+  }
+  50% {
+    transform: rotate(1.2deg) skewX(0.7deg);
+  }
+}
+
+/* Restrained fabric breathing for closed theatre curtains */
+@keyframes kage-theatre-breathe {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(1.012);
+  }
+}
+
+/* Slow Japanese hanko / mon seal rotation in Hero */
+@keyframes kage-seal-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Restrained artwork frame floating breathe */
+@keyframes kage-frame-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* Ambient ink dust float (GPU transform + opacity only) */
+@keyframes kage-ink-speck-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.06;
+  }
+  50% {
+    transform: translate3d(12px, -24px, 0) scale(1.12);
+    opacity: 0.22;
+  }
+  100% {
+    transform: translate3d(-6px, -48px, 0) scale(0.92);
+    opacity: 0.06;
+  }
+}
+
+@keyframes kage-paper-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(1.3deg);
+  }
+}
+
+@keyframes kage-wash-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(10px, -8px, 0) scale(1.03);
+  }
+}
+
+@keyframes kage-pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.58;
+  }
+}
+
+@keyframes kage-ink-spread {
+  0% {
+    transform: scale(0.28);
+    opacity: 0;
+  }
+  55% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: scale(1.06);
+    opacity: 0.08;
+  }
+}
+
+@keyframes kage-hero-line-sweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.kage-fabric-sway {
+  transform-origin: top center;
+  animation: kage-fabric-sway 7.5s ease-in-out infinite;
+}
+
+.kage-theatre-breathe-left {
+  transform-origin: left center;
+  animation: kage-theatre-breathe 7.2s ease-in-out infinite;
+}
+
+.kage-theatre-breathe-right {
+  transform-origin: right center;
+  animation: kage-theatre-breathe 7.2s ease-in-out infinite;
+  animation-delay: -2.4s;
+}
+
+.kage-seal-spin {
+  animation: kage-seal-spin 36s linear infinite;
+}
+
+.kage-frame-float {
+  animation: kage-frame-float 9s ease-in-out infinite;
+}
+
+.kage-ink-speck {
+  animation: kage-ink-speck-float ease-in-out infinite;
+}
+
+.kage-float-slow {
+  animation: kage-paper-breathe 8.5s ease-in-out infinite;
+}
+
+.kage-wash-drift {
+  animation: kage-wash-drift 18s ease-in-out infinite;
+}
+
+.kage-pulse-dot {
+  animation: kage-pulse-dot 2.4s ease-in-out infinite;
+}
+
+.kage-ink-spread {
+  animation: kage-ink-spread 1.6s var(--kage-ease-ink) forwards;
+}
+
+/* Reduced motion honors user preference across all CSS ambient animations */
+@media (prefers-reduced-motion: reduce) {
+  .kage-fabric-sway,
+  .kage-theatre-breathe-left,
+  .kage-theatre-breathe-right,
+  .kage-seal-spin,
+  .kage-frame-float,
+  .kage-ink-speck,
+  .kage-float-slow,
+  .kage-wash-drift,
+  .kage-pulse-dot,
+  .kage-ink-spread {
+    animation: none !important;
+  }
+
+  .kage-btn,
+  .kage-ink-underline::after {
+    transition: none !important;
+  }
+}

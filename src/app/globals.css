@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "../styles/design-tokens.css";
+@import "../styles/typography.css";
+@import "../styles/animations.css";
+
+@theme inline {
+  --color-background: var(--kage-bg);
+  --color-foreground: var(--kage-ink);
+  --color-kage-bg: #f2e8d5;
+  --color-kage-paper: #e6dac4;
+  --color-kage-paper-deep: #d7cbb6;
+  --color-kage-ink: #171512;
+  --color-kage-secondary: #524b42;
+  --color-kage-red: #c8322b;
+  --color-kage-crimson: #8f2825;
+  --color-kage-gold: #b99a62;
+  --color-kage-stone: #a89b87;
+  --color-kage-muted: #524b42;
+
+  /* 4-role cohesive typography system */
+  --font-display: var(--font-anton), "Anton", Impact, sans-serif;
+  --font-condensed: var(--font-bebas-neue), "Bebas Neue", sans-serif;
+  --font-body: var(--font-noto-serif), "Noto Serif", Georgia, serif;
+  --font-editorial: var(--font-noto-serif), "Noto Serif", Georgia, serif;
+  --font-mono: var(--font-bebas-neue), "Bebas Neue", sans-serif;
+  --font-jp: var(--font-noto-serif-jp), "Noto Serif JP", serif;
+}
+
+html {
+  background-color: var(--kage-bg);
+  color: var(--kage-ink);
+  scroll-padding-top: var(--kage-nav-h);
+}
+
+body {
+  background-color: var(--kage-bg);
+  color: var(--kage-ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  caret-color: var(--kage-red);
+}
+
+/* Browser surfaces themed to the KAGE palette */
+::selection {
+  background-color: var(--kage-red);
+  color: var(--kage-bg);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--kage-red);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--kage-paper);
+  border-left: 1px solid rgba(23, 21, 18, 0.22);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--kage-ink);
+  border: 2px solid var(--kage-paper);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--kage-red);
+}
+
+/* Layered warm ivory paper surface base */
+.kage-paper-surface {
+  position: relative;
+  background-color: var(--kage-bg);
+}
+
+/* Hero display wordmark with antique gold offset + halftone sheen */
+.kage-wordmark {
+  position: relative;
+  color: var(--kage-ink);
+  text-shadow: 7px 7px 0 var(--kage-gold);
+}
+
+@media (max-width: 768px) {
+  .kage-wordmark {
+    text-shadow: 4px 4px 0 var(--kage-gold);
+  }
+}
+
+.kage-wordmark-texture {
+  background-image: url("/images/textures/halftone.webp");
+  background-size: 13px 13px;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+/* Layered deckle ink-paper shadow */
+.kage-deckle-shadow {
+  box-shadow:
+    9px 9px 0 var(--kage-gold),
+    10px 10px 0 1.5px var(--kage-ink),
+    16px 18px 0 -4px rgba(23, 21, 18, 0.08);
+}
+
+/* Vertical Japanese editorial labels */
+.kage-vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Tabular numerals */
+.kage-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom cursor hiding only on fine-pointer desktop when active */
+@media (pointer: fine) {
+  body.kage-cursor-active,
+  body.kage-cursor-active a,
+  body.kage-cursor-active button,
+  body.kage-cursor-active [role="button"] {
+    cursor: none;
+  }
+}
+
+@layer components {
+  /* Neo-brutalist tactile ink button */
+  .kage-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border: 2px solid var(--kage-ink);
+    font-family: var(--font-condensed);
+    font-weight: 400;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    line-height: 1;
+    transition:
+      transform 0.2s var(--kage-ease-blade),
+      box-shadow 0.2s var(--kage-ease-blade),
+      background-color 0.2s ease,
+      color 0.2s ease;
+    box-shadow: 4px 4px 0 var(--kage-ink);
+  }
+
+  .kage-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--kage-ink);
+  }
+
+  .kage-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--kage-ink);
+  }
+
+  .kage-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 3px 3px 0 var(--kage-ink);
+  }
+
+  .kage-btn-primary {
+    background-color: var(--kage-red);
+    color: var(--kage-bg);
+  }
+
+  .kage-btn-primary:hover:not(:disabled) {
+    background-color: var(--kage-crimson);
+  }
+
+  .kage-btn-secondary {
+    background-color: var(--kage-bg);
+    color: var(--kage-ink);
+  }
+
+  .kage-btn-secondary:hover:not(:disabled) {
+    background-color: var(--kage-paper);
+  }
+
+  .kage-btn-ink {
+    background-color: var(--kage-ink);
+    color: var(--kage-bg);
+    box-shadow: 4px 4px 0 var(--kage-red);
+  }
+
+  .kage-btn-ink:hover:not(:disabled) {
+    background-color: var(--kage-secondary);
+    box-shadow: 6px 6px 0 var(--kage-red);
+  }
+}

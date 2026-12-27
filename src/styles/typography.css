@@ -1,0 +1,107 @@
+/* Unified KAGE Typography System
+ * 1 Display face    : Anton (large monumental headings)
+ * 1 Condensed face  : Bebas Neue (navigation, labels, dates, buttons)
+ * 1 Readable serif  : Noto Serif (descriptive copy & quotes)
+ * 1 Japanese face   : Noto Serif JP (kanji, seals & vertical annotations)
+ */
+
+@layer components {
+  .type-hero {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(4.8rem, 12.6vw, 10.6rem);
+    line-height: 0.84;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+  }
+
+  .type-section-heading {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.65rem, 5.6vw, 5.2rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .type-project-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 4.4vw, 3.9rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .type-subheading {
+    font-family: var(--font-condensed);
+    font-weight: 400;
+    font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+    line-height: 1.02;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .type-editorial-quote {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-style: italic;
+    font-size: clamp(1.1rem, 1.9vw, 1.48rem);
+    line-height: 1.56;
+  }
+
+  .type-body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: clamp(0.95rem, 1.05vw, 1.02rem);
+    line-height: 1.76;
+    max-width: 65ch;
+  }
+
+  .type-meta {
+    font-family: var(--font-condensed);
+    font-weight: 400;
+    font-size: 0.95rem;
+    line-height: 1.25;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .type-meta-micro {
+    font-family: var(--font-condensed);
+    font-weight: 400;
+    font-size: 0.85rem;
+    line-height: 1.25;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .type-nav {
+    font-family: var(--font-condensed);
+    font-weight: 400;
+    font-size: 1.22rem;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .type-button {
+    font-family: var(--font-condensed);
+    font-weight: 400;
+    font-size: 1.2rem;
+    line-height: 1;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .type-label {
+    font-family: var(--font-condensed);
+    font-weight: 400;
+    font-size: 0.92rem;
+    line-height: 1;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+}

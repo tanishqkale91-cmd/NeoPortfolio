@@ -1,0 +1,74 @@
+import type { Metadata, Viewport } from "next";
+import { Anton, Bebas_Neue, Noto_Serif, Noto_Serif_JP } from "next/font/google";
+import "./globals.css";
+
+const anton = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-anton",
+  display: "swap",
+});
+
+const bebasNeue = Bebas_Neue({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-bebas-neue",
+  display: "swap",
+});
+
+const notoSerif = Noto_Serif({
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-noto-serif",
+  display: "swap",
+});
+
+const notoSerifJP = Noto_Serif_JP({
+  weight: ["400", "700", "900"],
+  subsets: ["latin"],
+  variable: "--font-noto-serif-jp",
+  display: "swap",
+  preload: false,
+});
+
+export const metadata: Metadata = {
+  title: "KAGE (影) — Tanishq Kale | Software Developer & Creative Engineer",
+  description:
+    "Neo-brutalist Japanese manga editorial portfolio of Tanishq Kale — Software Developer & Creative Engineer at Ramdeobaba University (RBU).",
+  openGraph: {
+    title: "KAGE (影) — Tanishq Kale",
+    description:
+      "An interactive Japanese illustrated journal chronicling engineering discipline, craft, projects, and journey.",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#F2E8D5",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html
+      lang="en"
+      className={[
+        anton.variable,
+        bebasNeue.variable,
+        notoSerif.variable,
+        notoSerifJP.variable,
+        "h-full antialiased",
+      ].join(" ")}
+    >
+      <body className="kage-paper-surface min-h-full flex flex-col bg-[#F2E8D5] text-[#171512] selection:bg-[#C8322B] selection:text-[#F2E8D5]">
+        {children}
+      </body>
+    </html>
+  );
+}

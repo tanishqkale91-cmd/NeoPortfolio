@@ -1,0 +1,199 @@
+"use client";
+
+import Image from "next/image";
+import { PORTFOLIO } from "@/data/portfolio";
+import { SectionWrapper } from "@/components/layout/SectionWrapper";
+import { ImageReveal } from "@/components/motion/ImageReveal";
+import { TextReveal } from "@/components/motion/TextReveal";
+import { ParallaxLayer } from "@/components/motion/ParallaxLayer";
+import { EditorialHeading } from "@/components/ui/EditorialHeading";
+import { MangaFrame } from "@/components/ui/MangaFrame";
+import { BrushStroke } from "@/components/ui/BrushStroke";
+import { cn } from "@/lib/utils";
+
+export function AboutSection() {
+  const { about } = PORTFOLIO;
+
+  return (
+    <SectionWrapper
+      id="about"
+      ariaLabel="Chapter 02 — The Philosophy"
+      inkVariant="about"
+      ambientPreset="margin"
+      className="bg-transparent py-20 md:py-28 lg:py-32"
+    >
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <EditorialHeading
+            chapterIndex={about.chapterIndex}
+            chapterName="THE PHILOSOPHY"
+            kanji={about.kanji}
+            lines={about.headline}
+          />
+          <ParallaxLayer speed={16} className="hidden shrink-0 pb-2 lg:block">
+            <span
+              aria-hidden="true"
+              className="select-none font-display text-[7rem] font-bold leading-[0.8] tracking-[-0.03em] text-[#A89B87]/28 kage-tabular"
+            >
+              02
+            </span>
+          </ParallaxLayer>
+        </div>
+
+        <BrushStroke variant="divider" color="#C8322B" className="my-10 md:my-12" />
+
+        {/* Asymmetric Editorial Biography & Education Spread */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left column: Highlighted Intro, Biography & Guiding Principles */}
+          <div className="flex flex-col justify-between gap-10 lg:col-span-7">
+            <TextReveal>
+              <blockquote className="relative border-l-[3px] border-[#C8322B] pl-6 md:pl-8">
+                <p className="type-editorial-quote text-[#171512]">
+                  “{about.leadQuote}”
+                </p>
+              </blockquote>
+            </TextReveal>
+
+            <div className="space-y-5">
+              <div className="flex items-center gap-3 type-meta text-[#8F2825]">
+                <span className="inline-block h-[1.5px] w-5 bg-[#C8322B]" aria-hidden="true" />
+                <span>BIOGRAPHY {"//"} ORIGIN</span>
+              </div>
+              {about.paragraphs.map((paragraph, index) => (
+                <TextReveal key={paragraph.slice(0, 24)} delay={index * 0.06}>
+                  <p className="type-body text-[#524B42]">{paragraph}</p>
+                </TextReveal>
+              ))}
+            </div>
+
+            {/* Guiding principles open editorial ledger */}
+            <div className="border-t-[2px] border-[#171512]">
+              {about.principles.map((principle, idx) => (
+                <TextReveal key={principle.code} delay={idx * 0.06}>
+                  <div className="group grid grid-cols-1 gap-3 border-b border-[#171512]/25 px-2 py-6 transition-colors hover:bg-[#E6DAC4]/55 sm:grid-cols-[72px_1fr] sm:items-start">
+                    <div className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-1">
+                      <span className="type-meta-micro text-[#524B42] kage-tabular">
+                        {principle.code} {"//"}
+                      </span>
+                      <span className="font-jp text-2xl font-black leading-none text-[#C8322B] transition-transform duration-200 group-hover:translate-x-1">
+                        {principle.kanji}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="type-subheading text-[#171512]">
+                        {principle.title}
+                      </h3>
+                      <p className="mt-1.5 max-w-[58ch] font-body text-sm leading-relaxed text-[#524B42] md:text-[0.95rem]">
+                        {principle.description}
+                      </p>
+                    </div>
+                  </div>
+                </TextReveal>
+              ))}
+            </div>
+          </div>
+
+          {/* Right column: Study Illustration + Separated Education & Practice Timeline */}
+          <div className="flex flex-col gap-10 lg:col-span-5">
+            <MangaFrame
+              thick
+              shadow="gold"
+              caption="PLATE 02 // THE ARCHITECT'S STUDY"
+              kanjiStamp="構想"
+              className="bg-[#E6DAC4]"
+            >
+              <ImageReveal
+                direction="diagonal"
+                parallax={5}
+                className="aspect-[4/3] w-full bg-[#E6DAC4]"
+              >
+                <Image
+                  src="/images/about/architect-study.webp"
+                  alt="Contemplative wandering samurai-architect seated at a low wooden drafting desk with rolled scrolls and katana, looking out at crimson autumn maple branches"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="scale-[1.06] object-cover"
+                />
+              </ImageReveal>
+            </MangaFrame>
+
+            {/* Clearly separated Education & Practice Timeline */}
+            <TextReveal delay={0.1}>
+              <div className="border-[2px] border-[#171512] bg-[#F2E8D5]/88 p-5 shadow-[6px_6px_0_#171512] sm:p-6">
+                <div className="flex items-center justify-between border-b-[2px] border-[#171512] pb-3">
+                  <span className="type-meta text-[#171512]">
+                    EDUCATION &amp; PRACTICE
+                  </span>
+                  <span className="font-jp text-base font-black text-[#C8322B]">
+                    学・歴
+                  </span>
+                </div>
+
+                <ol className="relative mt-5 space-y-6 before:absolute before:bottom-2 before:left-[15px] before:top-2 before:w-[1.5px] before:bg-[#171512]/22">
+                  {about.education.map((entry) => (
+                    <li
+                      key={entry.stage}
+                      className="relative grid grid-cols-[32px_1fr] gap-4"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "relative z-10 flex h-8 w-8 items-center justify-center border-[1.5px] font-jp text-sm font-black leading-none",
+                          entry.editable
+                            ? "border-[#8F2825]/50 bg-[#E6DAC4] text-[#8F2825]"
+                            : "border-[#171512] bg-[#C8322B] text-[#F2E8D5]"
+                        )}
+                      >
+                        {entry.kanji}
+                      </span>
+                      <div>
+                        <p className="type-meta-micro text-[#524B42]">
+                          {entry.stage}
+                        </p>
+                        <h3
+                          className={cn(
+                            "mt-1 font-display text-[1.16rem] font-semibold uppercase leading-tight tracking-[0.02em]",
+                            entry.editable
+                              ? "text-[#8F2825]"
+                              : "text-[#171512]"
+                          )}
+                        >
+                          {entry.title}
+                        </h3>
+                        <p className="mt-0.5 font-mono text-[11px] font-medium text-[#524B42]">
+                          {entry.institution}
+                        </p>
+                        <p className="mt-1.5 font-body text-xs leading-relaxed text-[#524B42]">
+                          {entry.detail}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </TextReveal>
+
+            {/* Quick Identity Reference Strip */}
+            <TextReveal delay={0.14}>
+              <dl className="divide-y divide-[#171512]/18 border-y border-[#171512]/40">
+                {about.dossier.slice(0, 4).map((item) => (
+                  <div
+                    key={item.label}
+                    className="grid grid-cols-[120px_1fr] gap-3 py-2.5 text-sm sm:grid-cols-[136px_1fr]"
+                  >
+                    <dt className="self-center type-meta-micro text-[#524B42]">
+                      {item.label}
+                    </dt>
+                    <dd className="font-body text-[0.9rem] font-medium text-[#171512]">
+                      {item.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </TextReveal>
+          </div>
+        </div>
+      </div>
+    </SectionWrapper>
+  );
+}

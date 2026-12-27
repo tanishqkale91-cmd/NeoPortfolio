@@ -1,0 +1,34 @@
+:root {
+  /* Canonical KAGE Neo-Brutalist Samurai Palette */
+  --kage-bg: #f2e8d5;
+  --kage-paper: #e6dac4;
+  --kage-paper-deep: #d7cbb6;
+  --kage-ink: #171512;
+  --kage-ink-secondary: #4e473f;
+  --kage-ink-soft: rgba(23, 21, 18, 0.86);
+  --kage-ink-ghost: rgba(23, 21, 18, 0.08);
+  --kage-red: #c8322b;
+  --kage-crimson: #8f2825;
+  --kage-gold: #b99a62;
+  --kage-stone: #a89b87;
+  /* Accessible secondary metadata ink (>= 6:1 on #F2E8D5) */
+  --kage-muted: #524b42;
+
+  /* Structural tokens */
+  --kage-nav-h: 64px;
+  --kage-border: 2px solid var(--kage-ink);
+  --kage-border-strong: 2.5px solid var(--kage-ink);
+  --kage-border-hair: 1px solid rgba(23, 21, 18, 0.22);
+
+  /* Layered paper & neo-brutalist shadows */
+  --kage-shadow-ink: 6px 6px 0 var(--kage-ink);
+  --kage-shadow-paper: 8px 8px 0 var(--kage-paper-deep),
+    10px 10px 0 rgba(23, 21, 18, 0.16);
+  --kage-shadow-gold: 10px 10px 0 var(--kage-gold),
+    10px 10px 0 2px var(--kage-ink);
+  --kage-shadow-red: 8px 8px 0 var(--kage-red);
+
+  /* Easing tokens */
+  --kage-ease-ink: cubic-bezier(0.16, 1, 0.3, 1);
+  --kage-ease-blade: cubic-bezier(0.22, 1, 0.36, 1);
+}
