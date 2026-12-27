@@ -78,6 +78,40 @@
   animation: kage-curtain-sheen 4.4s ease-in-out infinite;
 }
 
+@keyframes kage-curtain-leaf-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(-18deg) scale(0.92);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(4vw, 48vh, 0) rotate(64deg) scale(1.02);
+    opacity: 0.72;
+  }
+  90% {
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(-2vw, 108vh, 0) rotate(148deg) scale(0.86);
+    opacity: 0;
+  }
+}
+
+.kage-curtain-leaf {
+  animation: kage-curtain-leaf-fall linear infinite;
+}
+
+[data-loader-paused="true"] .kage-curtain-leaf,
+[data-loader-paused="true"] .kage-curtain-sheen,
+[data-loader-paused="true"] .kage-ink-speck,
+[data-loader-paused="true"] .kage-float-slow,
+[data-loader-paused="true"] .kage-theatre-breathe-left,
+[data-loader-paused="true"] .kage-theatre-breathe-right {
+  animation-play-state: paused;
+}
+
 /* Traditional woven texture for hanging section fabric banners */
 .kage-fabric-weave {
   background-image:
@@ -558,7 +592,8 @@
   .kage-canopy-dapple,
   .kage-scene-leaf,
   .kage-scene-mote,
-  .kage-curtain-sheen {
+  .kage-curtain-sheen,
+  .kage-curtain-leaf {
     animation: none !important;
   }
 

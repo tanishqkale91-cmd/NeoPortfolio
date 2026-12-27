@@ -71,6 +71,13 @@ export default function RootLayout({
         "h-full antialiased",
       ].join(" ")}
     >
+      <head>
+        {/* Synchronous Frame-0 seal: keeps portfolio hidden and curtain pinned even before external CSS parses */}
+        <style>{`
+          [data-kage-shell][data-revealed="false"]{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+          [data-kage-loader]{position:fixed;inset:0;z-index:9999;overflow:hidden}
+        `}</style>
+      </head>
       <body className="kage-paper-surface min-h-full flex flex-col bg-[#F2E8D5] text-[#171512] selection:bg-[#C8322B] selection:text-[#F2E8D5]">
         {children}
       </body>

@@ -12,9 +12,10 @@ import { FabricSway } from "@/components/effects/FabricSway";
 
 interface HeroSectionProps {
   ready: boolean;
+  onVideoReady?: () => void;
 }
 
-export function HeroSection({ ready }: HeroSectionProps) {
+export function HeroSection({ ready, onVideoReady }: HeroSectionProps) {
   const heroRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
 
@@ -53,9 +54,15 @@ export function HeroSection({ ready }: HeroSectionProps) {
         )
         .fromTo(
           ".kage-hero-art",
-          { clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)" },
+          {
+            clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)",
+            scale: 0.965,
+            opacity: 0.85,
+          },
           {
             clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
+            scale: 1,
+            opacity: 1,
             duration: 0.86,
             ease: KAGE_EASE.bladeOut,
           },
@@ -169,7 +176,11 @@ export function HeroSection({ ready }: HeroSectionProps) {
           </span>
         </div>
 
-        <SamuraiArtwork />
+        <SamuraiArtwork
+          ready={ready}
+          scrollTargetRef={heroRef}
+          onVideoReady={onVideoReady}
+        />
       </div>
     </section>
   );

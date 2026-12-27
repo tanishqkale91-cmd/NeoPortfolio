@@ -13,6 +13,7 @@ import { FabricSway } from "@/components/effects/FabricSway";
 import { JapaneseEnvelope } from "@/components/contact/JapaneseEnvelope";
 import { ContactLetter } from "@/components/contact/ContactLetter";
 import { ContactLinks } from "@/components/contact/ContactLinks";
+import { soundManager } from "@/lib/audio/SoundManager";
 import { KAGE_EASE } from "@/lib/motion-config";
 
 export function ContactSection() {
@@ -24,6 +25,8 @@ export function ContactSection() {
 
   const handleOpenLetter = () => {
     if (letterState !== "closed") return;
+    soundManager.play("wooden-click");
+    soundManager.play("section-transition");
     if (reduced) {
       setLetterState("open");
       return;

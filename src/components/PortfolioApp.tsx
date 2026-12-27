@@ -3,7 +3,9 @@
 import { useCallback, useState } from "react";
 import { PageTransitions } from "@/components/motion/PageTransitions";
 import { Navbar } from "@/components/layout/Navbar";
+import { JourneyControls } from "@/components/layout/JourneyControls";
 import { PageProgress } from "@/components/layout/PageProgress";
+import { useAutoJourney } from "@/hooks/useAutoJourney";
 import { Footer } from "@/components/layout/Footer";
 import { KageLoader } from "@/components/loader/KageLoader";
 import { HeroSection } from "@/components/hero/HeroSection";
@@ -21,6 +23,12 @@ import { MangaTransition } from "@/components/effects/MangaTransition";
 
 export function PortfolioApp() {
   const [heroReady, setHeroReady] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const journey = useAutoJourney();
+
+  const handleVideoReady = useCallback(() => {
+    setVideoReady(true);
+  }, []);
 
   const handleRevealStart = useCallback(() => {
     setHeroReady(true);
@@ -35,21 +43,26 @@ export function PortfolioApp() {
       {/* Authoritative single curtain loader — rendered first at z-[9999] with
           solid inline crimson backing so frame 0 is always concealed. */}
       <KageLoader
+        videoReady={videoReady}
         onRevealStart={handleRevealStart}
         onComplete={handleLoaderComplete}
       />
 
-      {/* Concealed SSR-safe shell: stays mounted so fonts & hero image decode
-          immediately behind the curtain with zero layout shift and zero flash. */}
+      {/* Concealed SSR-safe shell: stays mounted so fonts & hero poster/video
+          initialize immediately behind the curtain with zero flash or focus leak. */}
       <div
         data-kage-shell
         data-revealed={heroReady ? "true" : "false"}
         aria-hidden={!heroReady}
-        style={!heroReady ? { opacity: 0, pointerEvents: "none" } : undefined}
+        style={
+          !heroReady
+            ? { opacity: 0, visibility: "hidden", pointerEvents: "none" }
+            : undefined
+        }
         className={
           heroReady
             ? "contents opacity-100"
-            : "pointer-events-none select-none opacity-0"
+            : "pointer-events-none invisible select-none opacity-0"
         }
       >
         <a
@@ -67,11 +80,12 @@ export function PortfolioApp() {
         <FloatingPetals />
 
         <CustomCursor />
-        <Navbar visible={heroReady} />
+        <Navbar visible={heroReady} journey={journey} />
+        <JourneyControls journey={journey} />
         <PageProgress />
 
         <main id="main-content" className="relative z-10 flex-1 w-full">
-          <HeroSection ready={heroReady} />
+          <HeroSection ready={heroReady} onVideoReady={handleVideoReady} />
           <MangaTransition
             label="CHAPTER 02 // THE PHILOSOPHY"
             kanji="志"

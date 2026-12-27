@@ -2,15 +2,23 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Compass, Menu, X } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 import { JapaneseSeal } from "@/components/ui/JapaneseSeal";
+import { AudioControl } from "@/components/layout/AudioControl";
+import { soundManager } from "@/lib/audio/SoundManager";
+import type { AutoJourneyController } from "@/hooks/useAutoJourney";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { KAGE_EASE } from "@/lib/motion-config";
 import { cn } from "@/lib/utils";
 
-export function Navbar({ visible = true }: { visible?: boolean }) {
+interface NavbarProps {
+  visible?: boolean;
+  journey?: AutoJourneyController;
+}
+
+export function Navbar({ visible = true, journey }: NavbarProps) {
   const { activeChapter, scrolled } = useScrollProgress();
   const reduced = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -87,6 +95,10 @@ export function Navbar({ visible = true }: { visible?: boolean }) {
         {/* LEFT: Brand Identity — Hanko Seal + KAGE Wordmark + Japanese Edition Tag */}
         <a
           href="#top"
+          onClick={() => {
+            journey?.exit();
+            soundManager.play("wooden-click");
+          }}
           className="group inline-flex shrink-0 items-center gap-3 focus-visible:outline-offset-4"
           aria-label="KAGE Home"
         >
@@ -157,6 +169,10 @@ export function Navbar({ visible = true }: { visible?: boolean }) {
               <motion.a
                 key={chapter.id}
                 href={chapter.href}
+                onClick={() => {
+                  journey?.exit();
+                  soundManager.play("wooden-click");
+                }}
                 aria-current={isActive ? "location" : undefined}
                 initial={reduced ? { opacity: 1 } : { y: -8, opacity: 0 }}
                 animate={visible ? { y: 0, opacity: 1 } : { y: -8, opacity: 0 }}
@@ -209,13 +225,46 @@ export function Navbar({ visible = true }: { visible?: boolean }) {
           })}
         </nav>
 
-        {/* RIGHT: Bold Neo-Brutalist CONTACT CTA + Mobile Menu Button */}
-        <div className="flex shrink-0 items-center gap-3">
+        {/* RIGHT: Journey Control, Sound Toggle, CONTACT CTA + Mobile Menu */}
+        <div className="flex shrink-0 items-center gap-2 xl:gap-2.5">
+          {journey && (
+            <button
+              type="button"
+              onClick={() => {
+                if (journey.status === "idle") {
+                  journey.start();
+                } else {
+                  journey.exit();
+                }
+              }}
+              aria-pressed={journey.status !== "idle"}
+              className={cn(
+                "hidden h-[38px] items-center gap-1.5 border-[2px] border-[#171512] px-3 type-meta-micro shadow-[2.5px_2.5px_0_#171512] transition-[transform,background-color,color,box-shadow] active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-[1px_1px_0_#171512] xl:inline-flex",
+                journey.status !== "idle"
+                  ? "bg-[#171512] text-[#B99A62]"
+                  : "bg-[#E6DAC4] text-[#171512] hover:bg-[#B99A62]"
+              )}
+            >
+              <Compass className="h-3.5 w-3.5 stroke-[2.2]" aria-hidden="true" />
+              <span className="whitespace-nowrap">
+                {journey.status === "idle" ? "BEGIN JOURNEY" : "END JOURNEY"}
+              </span>
+            </button>
+          )}
+
+          <div className="hidden md:flex">
+            <AudioControl />
+          </div>
+
           <a
             href="#contact"
+            onClick={() => {
+              journey?.exit();
+              soundManager.play("temple-bell");
+            }}
             aria-current={contactActive ? "location" : undefined}
             className={cn(
-              "kage-btn group hidden h-[38px] px-4.5 type-button shadow-[3px_3px_0_#171512] md:inline-flex lg:px-5",
+              "kage-btn group hidden h-[38px] px-4 type-button shadow-[3px_3px_0_#171512] md:inline-flex xl:px-4.5",
               contactActive ? "kage-btn-ink" : "kage-btn-primary"
             )}
           >
@@ -296,7 +345,11 @@ export function Navbar({ visible = true }: { visible?: boolean }) {
                     <motion.a
                       key={chapter.id}
                       href={chapter.href}
-                      onClick={() => setMenuOpen(false)}
+                      onClick={() => {
+                        journey?.exit();
+                        soundManager.play("wooden-click");
+                        setMenuOpen(false);
+                      }}
                       aria-current={isActive ? "location" : undefined}
                       initial={reduced ? undefined : { x: -16, opacity: 0 }}
                       animate={{ x: 0, opacity: 1 }}
@@ -327,10 +380,31 @@ export function Navbar({ visible = true }: { visible?: boolean }) {
               </div>
             </div>
 
-            <div className="relative z-10 mt-8 space-y-5">
+            <div className="relative z-10 mt-8 space-y-4">
+              <div className="flex flex-wrap items-center gap-3">
+                {journey && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      journey.start();
+                    }}
+                    className="inline-flex h-[42px] flex-1 items-center justify-center gap-2 border-[2px] border-[#171512] bg-[#E6DAC4] px-4 type-meta-micro text-[#171512] shadow-[3px_3px_0_#171512]"
+                  >
+                    <Compass className="h-4 w-4" aria-hidden="true" />
+                    <span>BEGIN JOURNEY</span>
+                  </button>
+                )}
+                <AudioControl compact />
+              </div>
+
               <a
                 href="#contact"
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  journey?.exit();
+                  soundManager.play("temple-bell");
+                  setMenuOpen(false);
+                }}
                 className="kage-btn kage-btn-primary h-13 w-full gap-3 text-[0.9rem]"
               >
                 <span>OPEN CORRESPONDENCE</span>

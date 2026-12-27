@@ -5,8 +5,10 @@ import Image from "next/image";
 import { gsap } from "@/lib/animations";
 import { markPreloaderFinished, usePreloader } from "@/hooks/usePreloader";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { soundManager } from "@/lib/audio/SoundManager";
 
 interface KageLoaderProps {
+  videoReady?: boolean;
   onRevealStart?: () => void;
   onComplete?: () => void;
 }
@@ -19,29 +21,43 @@ const AMBIENT_SPECKS = [
   { left: "48%", top: "14%", size: "h-1 w-1", dur: "5.4s", delay: "1.4s" },
 ];
 
+const CURTAIN_LEAVES = [
+  { left: "7%", width: "w-8 sm:w-10", dur: "9.2s", delay: "-1.2s", rot: "-18deg" },
+  { left: "22%", width: "w-6 sm:w-8", dur: "11.4s", delay: "-5.1s", rot: "28deg" },
+  { left: "74%", width: "w-7 sm:w-9", dur: "10.6s", delay: "-3.4s", rot: "-32deg" },
+  { left: "88%", width: "w-8 sm:w-10", dur: "12.0s", delay: "-7.2s", rot: "22deg" },
+] as const;
+
 /**
  * Authoritative single-instance Traditional Japanese Theatre Curtain loader.
  *
  * Frame 0 safety:
- * - Renders solid inline crimson curtain backing synchronously in SSR HTML at
- *   z-[9999] with 51% overlapping panels so zero homepage pixels can ever flash.
- * - Releases the homepage (`onRevealStart`) only AFTER the curtains have opened
- *   sufficiently (~40%), so the hero entrance unfolds as a single continuous
- *   reveal rather than firing prematurely behind a closed curtain.
+ * - Renders inline-positioned solid crimson curtain halves (51.5% each) plus
+ *   a solid backing layer synchronously in SSR HTML at z-[9999], ensuring zero
+ *   homepage or blank flash even before external stylesheets parse.
+ * - Releases the underlying portfolio (`onRevealStart`) strictly BEFORE the
+ *   panels separate so the real hero is immediately visible behind the seam
+ *   with zero blank vertical gap.
  * - Unmounts completely (`return null`) once finished.
  */
-export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
+export function KageLoader({
+  videoReady = false,
+  onRevealStart,
+  onComplete,
+}: KageLoaderProps) {
   const { progress, loadedCount, totalCount, assetsReady, skipped } =
-    usePreloader();
+    usePreloader(videoReady);
   const reduced = useReducedMotion();
 
   const rootRef = useRef<HTMLDivElement>(null);
+  const backingRef = useRef<HTMLDivElement>(null);
   const leftCurtainRef = useRef<HTMLDivElement>(null);
   const rightCurtainRef = useRef<HTMLDivElement>(null);
   const centerGroupRef = useRef<HTMLDivElement>(null);
   const lightSeamRef = useRef<HTMLDivElement>(null);
   const brushRef = useRef<SVGPathElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
+  const portraitRef = useRef<HTMLDivElement>(null);
 
   const openStartedRef = useRef(false);
   const revealFiredRef = useRef(false);
@@ -50,6 +66,16 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
   const [introSettled, setIntroSettled] = useState(skipped);
   const [opening, setOpening] = useState(false);
   const [done, setDone] = useState(skipped);
+  const [tabHidden, setTabHidden] = useState(false);
+
+  // Pause curtain decorative loops automatically when browser tab is hidden
+  useEffect(() => {
+    if (done) return;
+    const onVisibility = () => setTabHidden(document.hidden);
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [done]);
 
   // Immediately release app if loader already completed on this document load
   useEffect(() => {
@@ -91,28 +117,40 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
       });
 
       tl.fromTo(
-        ".kage-tc-seal",
-        { scale: 1.18, opacity: 1 },
-        { scale: 1, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0
+        portraitRef.current,
+        { clipPath: "circle(0% at 50% 50%)", scale: 1.08, opacity: 1 },
+        {
+          clipPath: "circle(74% at 50% 50%)",
+          scale: 1,
+          opacity: 1,
+          duration: 0.72,
+          ease: "power3.out",
+        },
+        0.04
       )
         .fromTo(
+          ".kage-tc-seal",
+          { scale: 1.35, rotate: -10, opacity: 1 },
+          { scale: 1, rotate: -3, opacity: 1, duration: 0.42, ease: "back.out(1.6)" },
+          0.32
+        )
+        .fromTo(
           ".kage-tc-title",
-          { y: 10, opacity: 1 },
-          { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
-          0.08
+          { y: 12, opacity: 1 },
+          { y: 0, opacity: 1, duration: 0.44, ease: "power3.out" },
+          0.14
         )
         .fromTo(
           brushRef.current,
           { strokeDashoffset: 100 },
           { strokeDashoffset: 0, duration: 0.62, ease: "power3.inOut" },
-          0.16
+          0.24
         )
         .fromTo(
           ".kage-tc-sub",
           { y: 6, opacity: 1 },
           { y: 0, opacity: 1, duration: 0.36, ease: "power2.out" },
-          0.26
+          0.3
         );
     }, rootRef);
 
@@ -160,65 +198,69 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ onComplete: finish });
 
-      // Brief hold on fully closed curtain, then emblem dissolves cleanly
+      // Brief hold on fully closed curtain, then reveal real portfolio UNDER
+      // the seam strictly BEFORE panels slide outward — zero blank gap.
       tl.to(
         centerGroupRef.current,
         {
-          scale: 1.06,
+          scale: 1.05,
           opacity: 0,
-          duration: 0.32,
+          duration: 0.3,
           ease: "power2.in",
         },
-        0.16
+        0.12
       )
         .to(
           frameRef.current,
           {
             opacity: 0,
-            duration: 0.32,
+            duration: 0.28,
             ease: "power2.out",
           },
-          0.2
+          0.16
         )
+        .call(triggerReveal, undefined, 0.22)
+        .call(() => soundManager.play("curtain-open"), undefined, 0.34)
+        .set(backingRef.current, { opacity: 0, visibility: "hidden" }, 0.32)
         .fromTo(
           lightSeamRef.current,
-          { opacity: 0, scaleX: 0.08 },
+          { opacity: 0, scaleX: 0.1 },
           {
-            opacity: 0.9,
-            scaleX: 2.3,
-            duration: 0.42,
+            opacity: 0.55,
+            scaleX: 2.1,
+            duration: 0.38,
             ease: "power2.out",
           },
-          0.24
+          0.32
         )
-        // Part left & right curtains with layered physical weight
+        // Part left & right heavy curtains with perspective depth completely past viewport edges
         .to(
           leftCurtainRef.current,
           {
             xPercent: -104,
-            skewY: -1.4,
-            duration: 1.06,
+            rotateY: 7,
+            skewY: -1.2,
+            duration: 1.12,
             ease: "power3.inOut",
           },
-          0.32
+          0.34
         )
         .to(
           rightCurtainRef.current,
           {
             xPercent: 104,
-            skewY: 1.4,
-            duration: 1.06,
+            rotateY: -7,
+            skewY: 1.2,
+            duration: 1.12,
             ease: "power3.inOut",
           },
-          0.32
+          0.34
         )
-        // Synchronize Hero entrance once curtain has opened sufficiently (~40%)
-        .call(triggerReveal, undefined, 0.72)
         .to(
           lightSeamRef.current,
           {
             opacity: 0,
-            duration: 0.5,
+            duration: 0.48,
             ease: "power2.out",
           },
           0.74
@@ -236,6 +278,8 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
   return (
     <div
       ref={rootRef}
+      data-kage-loader="true"
+      data-loader-paused={tabHidden ? "true" : "false"}
       role="status"
       aria-live="polite"
       aria-label="Opening KAGE Japanese theatre curtains"
@@ -243,6 +287,8 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
         position: "fixed",
         inset: 0,
         zIndex: 9999,
+        overflow: "hidden",
+        perspective: "1400px",
       }}
       className={
         opening
@@ -250,23 +296,44 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
           : "fixed inset-0 z-[9999] overflow-hidden bg-transparent"
       }
     >
+      {/* Solid inline Frame-0 crimson backing — hidden strictly before curtains split */}
+      <div
+        ref={backingRef}
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundColor: "#7c1f1c",
+          zIndex: 1,
+        }}
+      />
+
       {/* Subtle warm ivory light emerging behind the parting curtain seam */}
       <div
         ref={lightSeamRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-1/2 z-0 w-[34vw] -translate-x-1/2 opacity-0 will-change-transform"
+        className="pointer-events-none absolute inset-y-0 left-1/2 z-[2] w-[34vw] -translate-x-1/2 opacity-0 will-change-transform"
         style={{
           background:
-            "radial-gradient(ellipse 50% 62% at 50% 50%, rgba(242,232,213,0.96) 0%, rgba(185,154,98,0.42) 48%, transparent 78%)",
+            "radial-gradient(ellipse 50% 62% at 50% 50%, rgba(242,232,213,0.9) 0%, rgba(185,154,98,0.34) 48%, transparent 78%)",
         }}
       />
 
-      {/* LEFT DEEP-CRIMSON FABRIC CURTAIN (51% guarantees zero center seam gap) */}
+      {/* LEFT DEEP-CRIMSON FABRIC CURTAIN (51.5% + inline layout guarantees zero seam/flash) */}
       <div
         ref={leftCurtainRef}
         aria-hidden="true"
-        style={{ backgroundColor: "#7c1f1c" }}
-        className="kage-theatre-fabric absolute inset-y-0 left-0 z-10 w-[51%] overflow-hidden border-r-[2px] border-[#B99A62]/30 shadow-[18px_0_42px_rgba(23,21,18,0.52)] will-change-transform"
+        style={{
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          left: 0,
+          width: "51.5%",
+          height: "100%",
+          backgroundColor: "#7c1f1c",
+          transformOrigin: "left center",
+        }}
+        className="kage-theatre-fabric absolute inset-y-0 left-0 z-10 w-[51.5%] overflow-hidden border-r-[2px] border-[#B99A62]/30 shadow-[18px_0_42px_rgba(23,21,18,0.52)] will-change-transform"
       >
         <div className="kage-theatre-breathe-left absolute inset-0">
           <svg className="absolute inset-0 h-full w-full opacity-[0.11]">
@@ -321,8 +388,17 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
       <div
         ref={rightCurtainRef}
         aria-hidden="true"
-        style={{ backgroundColor: "#7c1f1c" }}
-        className="kage-theatre-fabric absolute inset-y-0 right-0 z-10 w-[51%] overflow-hidden border-l-[2px] border-[#B99A62]/30 shadow-[-18px_0_42px_rgba(23,21,18,0.52)] will-change-transform"
+        style={{
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          right: 0,
+          width: "51.5%",
+          height: "100%",
+          backgroundColor: "#7c1f1c",
+          transformOrigin: "right center",
+        }}
+        className="kage-theatre-fabric absolute inset-y-0 right-0 z-10 w-[51.5%] overflow-hidden border-l-[2px] border-[#B99A62]/30 shadow-[-18px_0_42px_rgba(23,21,18,0.52)] will-change-transform"
       >
         <div className="kage-theatre-breathe-right absolute inset-0">
           <svg className="absolute inset-0 h-full w-full opacity-[0.11]">
@@ -414,6 +490,28 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
           className="kage-float-slow absolute bottom-[18%] right-[11%] hidden h-auto w-10 rotate-[32deg] opacity-70 drop-shadow-[2px_4px_0_rgba(23,21,18,0.45)] sm:block"
         />
 
+        {/* Foreground drifting crimson maple leaves kept clear of centered portrait */}
+        {CURTAIN_LEAVES.map((leaf) => (
+          <div
+            key={`${leaf.left}-${leaf.delay}`}
+            className={`kage-curtain-leaf pointer-events-none absolute top-0 ${leaf.width}`}
+            style={{
+              left: leaf.left,
+              animationDuration: leaf.dur,
+              animationDelay: leaf.delay,
+            }}
+          >
+            <Image
+              src="/images/hero/maple-leaf-single.webp"
+              alt=""
+              width={180}
+              height={173}
+              className="h-auto w-full opacity-75 drop-shadow-[2px_3px_0_rgba(23,21,18,0.42)]"
+              style={{ transform: `rotate(${leaf.rot})` }}
+            />
+          </div>
+        ))}
+
         <div className="absolute inset-x-0 top-7 flex items-center justify-between px-8 sm:top-10 sm:px-12">
           <span className="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-[#B99A62]">
             ACT I {"//"} CURTAIN
@@ -424,22 +522,40 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
         </div>
       </div>
 
-      {/* Central KAGE Seal, Identity, Brushstroke & Real Asset Progress */}
+      {/* Central Samurai Portrait Emblem, KAGE Typography & Real Progress */}
       <div
         ref={centerGroupRef}
         className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-6 text-center text-[#F2E8D5] will-change-transform"
       >
-        <div className="kage-tc-seal relative flex h-24 w-24 items-center justify-center border-[3px] border-[#B99A62] bg-[#171512] shadow-[7px_7px_0_rgba(23,21,18,0.55)] sm:h-28 sm:w-28">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-[5px] border border-[#F2E8D5]/55"
-          />
-          <span className="font-jp text-5xl font-black leading-none text-[#F2E8D5] sm:text-6xl">
-            影
-          </span>
+        {/* Ink-brush framed personal samurai portrait medallion */}
+        <div className="relative flex items-center justify-center">
+          <div
+            ref={portraitRef}
+            className="relative h-32 w-32 overflow-hidden rounded-full border-[3px] border-[#B99A62] bg-[#171512] shadow-[0_0_0_4px_rgba(23,21,18,0.58),0_12px_28px_rgba(23,21,18,0.5)] sm:h-40 sm:w-40"
+          >
+            <Image
+              src="/images/hero/tanishq-samurai.webp"
+              alt="Tanishq Kale — KAGE Samurai Emblem"
+              fill
+              priority
+              sizes="160px"
+              className="object-cover object-top scale-[1.08]"
+            />
+          </div>
+
+          {/* Small hanko seal anchored to lower-right corner of medallion */}
+          <div className="kage-tc-seal absolute -bottom-1 -right-2 flex h-11 w-11 items-center justify-center border-[2px] border-[#B99A62] bg-[#171512] shadow-[4px_4px_0_rgba(23,21,18,0.55)] sm:h-12 sm:w-12">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[2.5px] border border-[#F2E8D5]/50"
+            />
+            <span className="font-jp text-xl font-black leading-none text-[#F2E8D5] sm:text-2xl">
+              影
+            </span>
+          </div>
         </div>
 
-        <p className="kage-tc-title mt-5 font-display text-[clamp(3.6rem,11vw,6.8rem)] leading-[0.86] tracking-[0.12em] pl-[0.12em] text-[#F2E8D5] drop-shadow-[0_6px_0_rgba(23,21,18,0.52)]">
+        <p className="kage-tc-title mt-5 font-display text-[clamp(3.3rem,10vw,6rem)] leading-[0.86] tracking-[0.12em] pl-[0.12em] text-[#F2E8D5] drop-shadow-[0_6px_0_rgba(23,21,18,0.52)]">
           KAGE
         </p>
 

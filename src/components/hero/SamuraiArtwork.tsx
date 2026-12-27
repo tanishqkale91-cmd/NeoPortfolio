@@ -1,10 +1,179 @@
 "use client";
 
+import { useEffect, useRef, useState, type RefObject } from "react";
 import Image from "next/image";
 import { PORTFOLIO } from "@/data/portfolio";
-import { LivingSamuraiScene } from "@/components/effects/LivingSamuraiScene";
+import { gsap, registerGsapPlugins, ScrollTrigger } from "@/lib/animations";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-export function SamuraiArtwork() {
+const DESKTOP_VIDEO_SRC = "/videos/hero-samurai.mp4";
+const MOBILE_VIDEO_SRC = "/videos/hero-samurai-mobile.mp4";
+const POSTER_SRC = "/images/hero/hero-video-poster.webp";
+
+interface SamuraiArtworkProps {
+  ready?: boolean;
+  scrollTargetRef?: RefObject<HTMLElement | null>;
+  onVideoReady?: () => void;
+}
+
+export function SamuraiArtwork({
+  ready = true,
+  scrollTargetRef,
+  onVideoReady,
+}: SamuraiArtworkProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const notifiedRef = useRef(false);
+  const targetProgressRef = useRef(0);
+  const rafRef = useRef<number | null>(null);
+  const pendingSeekRef = useRef(false);
+  const reduced = useReducedMotion();
+
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+
+  const notifyOnce = () => {
+    if (notifiedRef.current) return;
+    notifiedRef.current = true;
+    onVideoReady?.();
+  };
+
+  // Pick viewport-appropriate MP4 strictly on client so mobile never downloads desktop HD
+  useEffect(() => {
+    if (reduced) {
+      notifyOnce();
+      return;
+    }
+    const mq = window.matchMedia("(max-width: 767px)");
+    const select = () => {
+      setVideoSrc(mq.matches ? MOBILE_VIDEO_SRC : DESKTOP_VIDEO_SRC);
+    };
+    select();
+    mq.addEventListener("change", select);
+    return () => mq.removeEventListener("change", select);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduced]);
+
+  // Enforce strictly scroll-controlled playback: never autoplay or loop
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !videoSrc || reduced || videoFailed) return;
+    video.autoplay = false;
+    video.loop = false;
+    video.muted = true;
+    video.pause();
+  }, [videoSrc, reduced, videoFailed]);
+
+  // Single authoritative GSAP ScrollTrigger synchronizing video.currentTime via rAF
+  useEffect(() => {
+    const hero = scrollTargetRef?.current;
+    const video = videoRef.current;
+    if (!hero || !video || !videoReady || reduced || videoFailed || !ready) {
+      return;
+    }
+
+    registerGsapPlugins();
+
+    const applySeek = () => {
+      rafRef.current = null;
+      const el = videoRef.current;
+      if (!el || !Number.isFinite(el.duration) || el.duration <= 0) return;
+
+      const maxTime = Math.max(0, el.duration - 0.04);
+      const targetTime = Math.max(
+        0,
+        Math.min(maxTime, targetProgressRef.current * maxTime)
+      );
+
+      el.dataset.videoProgress = targetProgressRef.current.toFixed(3);
+      if (Math.abs(el.currentTime - targetTime) < 0.015) return;
+
+      if (el.seeking) {
+        pendingSeekRef.current = true;
+        return;
+      }
+
+      try {
+        el.currentTime = targetTime;
+      } catch {
+        // Ignore seek error while metadata settles
+      }
+    };
+
+    const scheduleSeek = () => {
+      if (rafRef.current !== null) return;
+      rafRef.current = window.requestAnimationFrame(applySeek);
+    };
+
+    const onSeeked = () => {
+      if (pendingSeekRef.current) {
+        pendingSeekRef.current = false;
+        scheduleSeek();
+      }
+    };
+
+    video.addEventListener("seeked", onSeeked);
+
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: hero,
+        start: () => `top ${window.innerWidth >= 1024 ? 68 : 60}`,
+        end: () =>
+          `+=${Math.round(
+            window.innerHeight * (window.innerWidth >= 1024 ? 1.15 : 0.65)
+          )}`,
+        pin: true,
+        pinSpacing: true,
+        anticipatePin: 1,
+        scrub: true,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          targetProgressRef.current = self.progress;
+          scheduleSeek();
+        },
+        onRefresh: (self) => {
+          targetProgressRef.current = self.progress;
+          scheduleSeek();
+        },
+      });
+    }, hero);
+
+    ScrollTrigger.refresh();
+
+    return () => {
+      ctx.revert();
+      video.removeEventListener("seeked", onSeeked);
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      pendingSeekRef.current = false;
+    };
+  }, [scrollTargetRef, videoReady, ready, reduced, videoFailed, videoSrc]);
+
+  const handleLoadedMetadata = () => {
+    const video = videoRef.current;
+    if (video) {
+      video.autoplay = false;
+      video.loop = false;
+      video.muted = true;
+      video.pause();
+      try {
+        video.currentTime = 0;
+      } catch {
+        // Ignore early seek before buffer is ready
+      }
+      video.dataset.videoProgress = "0.000";
+    }
+    setVideoReady(true);
+    notifyOnce();
+  };
+
+  const handleVideoError = () => {
+    setVideoFailed(true);
+    notifyOnce();
+  };
   return (
     <div className="relative flex flex-col justify-center py-4 lg:py-8">
       {/* Layer 1: Dominant vermilion Japanese sun-disc breaking well beyond artwork frame */}
@@ -166,19 +335,44 @@ export function SamuraiArtwork() {
             className="kage-hero-shadow pointer-events-none absolute -bottom-3.5 -right-3.5 h-full w-full border-[2.5px] border-[#171512] bg-[#B99A62] md:-bottom-4 md:-right-4"
           />
 
-          {/* Samurai Illustration Frame with 2.5D Living Character Layers */}
-          <div className="kage-hero-art kage-deckle-shadow relative aspect-[1400/1010] w-full overflow-hidden border-[3px] border-[#171512] bg-[#E6DAC4]">
+          {/* Samurai Illustration Frame — original plate housing the looping samurai environment video */}
+          <div
+            ref={frameRef}
+            className="kage-hero-art kage-deckle-shadow relative aspect-[1400/1010] w-full overflow-hidden border-[3px] border-[#171512] bg-[#E6DAC4]"
+          >
             <div
               data-hero-parallax="4"
               className="kage-hero-art-img relative h-full w-full scale-[1.03]"
             >
-              <LivingSamuraiScene
-                src="/images/hero/samurai-hero.webp"
-                alt="Japanese neo-samurai ink illustration standing on a weathered bridge under crimson autumn maple trees overlooking a turquoise river and red sun"
-                variant="hero"
+              {/* Crisp poster fallback ALWAYS mounted underneath to prevent layout shift or blank frame */}
+              <Image
+                src={POSTER_SRC}
+                alt="Japanese neo-samurai standing on a weathered bridge under crimson autumn maple trees overlooking a turquoise river and red sun"
+                fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 60vw"
+                className="object-cover object-[50%_center]"
               />
+
+              {/* Scroll-synchronized samurai environment video strictly inside the illustration frame */}
+              {!reduced && videoSrc && !videoFailed && (
+                <video
+                  ref={videoRef}
+                  key={videoSrc}
+                  src={videoSrc}
+                  poster={POSTER_SRC}
+                  muted
+                  playsInline
+                  preload="auto"
+                  data-video-progress="0.000"
+                  onLoadedMetadata={handleLoadedMetadata}
+                  onError={handleVideoError}
+                  aria-label="Scroll-controlled Japanese samurai animation walking across an autumn bridge toward a torii gate and glowing red sun"
+                  className={`absolute inset-0 h-full w-full object-cover object-[50%_center] transition-opacity duration-500 ${
+                    videoReady ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              )}
             </div>
 
             {/* Subtle woodblock ink texture glaze */}

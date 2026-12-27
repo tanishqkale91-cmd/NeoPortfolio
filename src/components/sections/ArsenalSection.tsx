@@ -185,7 +185,7 @@ function LanguagesShowcase({ category }: { category: SkillCategory }) {
               <li
                 key={`${category.id}-${tool.name}`}
                 className={cn(
-                  "group relative flex min-h-[164px] flex-col justify-between overflow-hidden border p-4 transition-[transform,border-color,background-color] duration-250 hover:-translate-y-1",
+                  "group relative flex min-h-[164px] flex-col justify-between overflow-hidden border p-4 transition-[transform,border-color,background-color] duration-250 hover:[transform:perspective(900px)_rotateX(1.6deg)_rotateY(-1.6deg)_translateY(-4px)] motion-reduce:hover:transform-none",
                   tool.confirmed
                     ? "border-[#F2E8D5]/22 bg-[#1F1C18] hover:border-[#C8322B] hover:bg-[#2A231E]"
                     : "border-dashed border-[#B99A62]/50 bg-[#1B1916] hover:border-[#B99A62]"

@@ -12,7 +12,8 @@ export interface PreloaderState {
 }
 
 const CRITICAL_ASSETS = [
-  "/images/hero/samurai-hero.webp",
+  "/images/hero/tanishq-samurai.webp",
+  "/images/hero/hero-video-poster.webp",
   "/images/hero/maple-leaves.webp",
   "/images/hero/maple-leaf-single.webp",
   "/images/textures/paper-grain.webp",
@@ -61,20 +62,22 @@ function waitForInitialLayout(): Promise<boolean> {
 }
 
 /**
- * Authoritative asset-readiness hook checking critical fonts, hero imagery,
- * textures, and initial layout mount. Never relies on arbitrary fixed delays
- * to decide readiness; includes a safety timeout only to prevent hanging when
- * an upstream asset fails or stalls.
+ * Authoritative asset-readiness hook checking critical fonts, personal samurai
+ * portrait, hero video poster, textures, hero video metadata, and initial layout.
+ * Never blocks indefinitely if autoplay/video fails.
  */
-export function usePreloader(): PreloaderState {
+export function usePreloader(videoReady = false): PreloaderState {
   const [skipped] = useState(() => loaderCompletedThisLoad);
-  // +2: document.fonts.ready + initial layout paint confirmation
-  const totalCount = CRITICAL_ASSETS.length + 2;
-  const [loadedCount, setLoadedCount] = useState(() =>
-    loaderCompletedThisLoad ? totalCount : 0
+  // +3: document.fonts.ready + initial layout paint + hero video metadata/fallback
+  const totalCount = CRITICAL_ASSETS.length + 3;
+  const [staticLoadedCount, setStaticLoadedCount] = useState(() =>
+    loaderCompletedThisLoad ? CRITICAL_ASSETS.length + 2 : 0
   );
-  const [assetsReady, setAssetsReady] = useState(() => loaderCompletedThisLoad);
+  const [staticReady, setStaticReady] = useState(() => loaderCompletedThisLoad);
   const [failedAssets, setFailedAssets] = useState<string[]>([]);
+  const [videoFallbackReady, setVideoFallbackReady] = useState(
+    () => loaderCompletedThisLoad
+  );
 
   useEffect(() => {
     if (skipped) return;
@@ -86,7 +89,9 @@ export function usePreloader(): PreloaderState {
     const bump = () => {
       if (cancelled) return;
       completed += 1;
-      setLoadedCount((prev) => Math.max(prev, Math.min(completed, totalCount)));
+      setStaticLoadedCount((prev) =>
+        Math.max(prev, Math.min(completed, CRITICAL_ASSETS.length + 2))
+      );
     };
 
     const run = async () => {
@@ -111,26 +116,31 @@ export function usePreloader(): PreloaderState {
 
       if (cancelled) return;
       setFailedAssets(failed);
-      setLoadedCount(totalCount);
-      setAssetsReady(true);
+      setStaticLoadedCount(CRITICAL_ASSETS.length + 2);
+      setStaticReady(true);
     };
 
     void run();
 
-    // Error failsafe only: prevents infinite lock if a font/CDN hangs indefinitely
+    // Dead-network failsafe only: prevents hanging indefinitely if an upstream
+    // font/video/image emits neither load nor error.
     const safety = window.setTimeout(() => {
       if (!cancelled) {
-        setLoadedCount(totalCount);
-        setAssetsReady(true);
+        setStaticLoadedCount(CRITICAL_ASSETS.length + 2);
+        setStaticReady(true);
+        setVideoFallbackReady(true);
       }
-    }, 8500);
+    }, 8000);
 
     return () => {
       cancelled = true;
       window.clearTimeout(safety);
     };
-  }, [skipped, totalCount]);
+  }, [skipped]);
 
+  const effectiveVideoReady = videoReady || videoFallbackReady || skipped;
+  const loadedCount = staticLoadedCount + (effectiveVideoReady ? 1 : 0);
+  const assetsReady = skipped || (staticReady && effectiveVideoReady);
   const progress = Math.min(100, Math.round((loadedCount / totalCount) * 100));
 
   return {
