@@ -261,7 +261,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
               </div>
               <a
                 href="#experience"
-                className="inline-flex items-center gap-2 font-condensed text-[1.18rem] uppercase tracking-[0.07em] text-[#C8322B] transition-colors hover:text-[#F2E8D5]"
+                className="inline-flex items-center gap-2 type-button text-[#C8322B] transition-colors hover:text-[#F2E8D5]"
               >
                 <span>CONTINUE TO THE JOURNEY</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

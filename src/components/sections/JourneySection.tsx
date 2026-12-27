@@ -367,7 +367,7 @@ export function JourneySection() {
 
                         {/* Highlighted Date / Duration with progressive underline */}
                         <div className="relative mt-4 inline-flex flex-col">
-                          <span className="font-condensed text-[clamp(1.65rem,2.7vw,2.2rem)] leading-none tracking-[0.06em] text-[#C8322B] kage-tabular">
+                          <span className="font-display text-[clamp(1.5rem,2.4vw,2rem)] leading-none tracking-[0.02em] text-[#C8322B] kage-tabular">
                             {milestone.yearLabel}
                           </span>
                           <span
@@ -382,7 +382,7 @@ export function JourneySection() {
                         </h3>
 
                         {/* Organization / Institution */}
-                        <p className="mt-2 font-condensed text-[1.12rem] tracking-[0.07em] text-[#8F2825]">
+                        <p className="mt-2 font-ui text-[0.84rem] font-semibold uppercase tracking-[0.06em] text-[#8F2825]">
                           {milestone.organization}
                           <span className="mx-2 text-[#A89B87]">•</span>
                           <span className="text-[#524B42]">
@@ -419,7 +419,7 @@ export function JourneySection() {
                             {milestone.skills.map((skill) => (
                               <span
                                 key={`${milestone.id}-${skill}`}
-                                className="border border-[#171512]/30 bg-[#E6DAC4]/70 px-2.5 py-0.5 font-condensed text-[0.85rem] tracking-[0.08em] text-[#171512]"
+                                className="border border-[#171512]/30 bg-[#E6DAC4]/70 px-2.5 py-0.5 type-project-meta text-[#171512]"
                               >
                                 {skill}
                               </span>

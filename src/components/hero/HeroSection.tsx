@@ -74,66 +74,6 @@ export function HeroSection({ ready }: HeroSectionProps) {
           0.34
         )
         .fromTo(
-          ".kage-hero-letter .kage-wordmark",
-          { yPercent: 108, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.56, stagger: 0.05 },
-          0.16
-        )
-        .fromTo(
-          ".kage-hero-kanji",
-          { scale: 1.5, opacity: 0, rotate: -8 },
-          { scale: 1, opacity: 1, rotate: 0, duration: 0.44, ease: KAGE_EASE.stamp },
-          0.38
-        )
-        .fromTo(
-          ".kage-hero-sub p",
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.4 },
-          0.36
-        )
-        .fromTo(
-          ".kage-hero-brush path",
-          { strokeDashoffset: 100 },
-          { strokeDashoffset: 0, duration: 0.62, stagger: 0.08 },
-          0.42
-        )
-        .fromTo(
-          ".kage-hero-arrow-path",
-          { strokeDashoffset: 100 },
-          { strokeDashoffset: 0, duration: 0.6, ease: "power3.out" },
-          0.46
-        )
-        .fromTo(
-          ".kage-hero-role",
-          { y: 16, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.42 },
-          0.44
-        )
-        .fromTo(
-          ".kage-hero-intro",
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.42 },
-          0.52
-        )
-        .fromTo(
-          ".kage-hero-cta-primary",
-          { y: 12, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.36 },
-          0.58
-        )
-        .fromTo(
-          ".kage-hero-cta-secondary",
-          { y: 12, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.36 },
-          0.65
-        )
-        .fromTo(
-          ".kage-hero-panel",
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.44 },
-          0.62
-        )
-        .fromTo(
           ".kage-hero-leaves",
           { opacity: 0, x: -26, y: 14, rotate: -10 },
           { opacity: 1, x: 0, y: 0, rotate: 0, duration: 0.68, stagger: 0.1 },
@@ -241,7 +181,7 @@ export function HeroSection({ ready }: HeroSectionProps) {
       id="top"
       ref={heroRef}
       aria-label="Hero — KAGE by Tanishq Kale"
-      className="relative z-10 mt-[64px] min-h-[calc(100svh-64px)] overflow-x-clip border-b-[2px] border-[#171512]/22 bg-transparent"
+      className="relative z-10 mt-[60px] min-h-[calc(100svh-60px)] overflow-x-clip border-b-[2px] border-[#171512]/22 bg-transparent lg:mt-[68px] lg:min-h-[calc(100svh-68px)]"
     >
       <InkWashBackground variant="hero" />
       <JapaneseAmbientEffects preset="origin" />
@@ -252,8 +192,8 @@ export function HeroSection({ ready }: HeroSectionProps) {
         className="absolute right-5 top-5 z-20"
       />
 
-      <div className="relative z-10 mx-auto grid min-h-[calc(100svh-64px)] max-w-[1540px] grid-cols-1 items-center gap-6 px-5 py-6 sm:px-8 lg:grid-cols-[minmax(350px,38%)_22px_minmax(0,1fr)] lg:gap-5 lg:px-12 lg:py-6">
-        <HeroTypography />
+      <div className="relative z-10 mx-auto grid min-h-[calc(100svh-60px)] max-w-[1540px] grid-cols-1 items-center gap-6 px-5 py-6 sm:px-8 lg:min-h-[calc(100svh-68px)] lg:grid-cols-[minmax(350px,38%)_22px_minmax(0,1fr)] lg:gap-5 lg:px-12 lg:py-6">
+        <HeroTypography ready={ready} />
 
         {/* Vertical center editorial hairline with kanji stamp */}
         <div

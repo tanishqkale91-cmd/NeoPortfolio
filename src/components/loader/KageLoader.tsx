@@ -247,7 +247,7 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
       <div
         ref={leftCurtainRef}
         aria-hidden="true"
-        className="kage-theatre-fabric absolute inset-y-0 left-0 z-10 w-[50.8%] overflow-hidden border-r-[3px] border-[#B99A62]/70 shadow-[18px_0_42px_rgba(23,21,18,0.52)] will-change-transform"
+        className="kage-theatre-fabric absolute inset-y-0 left-0 z-10 w-[50.8%] overflow-hidden border-r-[2px] border-[#B99A62]/28 shadow-[18px_0_42px_rgba(23,21,18,0.52)] will-change-transform"
       >
         <div className="kage-theatre-breathe-left absolute inset-0">
           {/* Traditional Japanese Seigaiha woven textile pattern */}
@@ -295,7 +295,7 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
       <div
         ref={rightCurtainRef}
         aria-hidden="true"
-        className="kage-theatre-fabric absolute inset-y-0 right-0 z-10 w-[50.8%] overflow-hidden border-l-[3px] border-[#B99A62]/70 shadow-[-18px_0_42px_rgba(23,21,18,0.52)] will-change-transform"
+        className="kage-theatre-fabric absolute inset-y-0 right-0 z-10 w-[50.8%] overflow-hidden border-l-[2px] border-[#B99A62]/28 shadow-[-18px_0_42px_rgba(23,21,18,0.52)] will-change-transform"
       >
         <div className="kage-theatre-breathe-right absolute inset-0">
           <svg className="absolute inset-0 h-full w-full opacity-[0.11]">

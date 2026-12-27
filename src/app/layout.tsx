@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Bebas_Neue, Noto_Serif, Noto_Serif_JP } from "next/font/google";
+import {
+  Anton,
+  IBM_Plex_Sans,
+  Noto_Serif,
+  Noto_Serif_JP,
+} from "next/font/google";
 import "./globals.css";
 
 const anton = Anton({
@@ -9,18 +14,18 @@ const anton = Anton({
   display: "swap",
 });
 
-const bebasNeue = Bebas_Neue({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-bebas-neue",
-  display: "swap",
-});
-
 const notoSerif = Noto_Serif({
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-noto-serif",
+  display: "swap",
+});
+
+const ibmPlexSans = IBM_Plex_Sans({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-ibm-plex-sans",
   display: "swap",
 });
 
@@ -60,8 +65,8 @@ export default function RootLayout({
       lang="en"
       className={[
         anton.variable,
-        bebasNeue.variable,
         notoSerif.variable,
+        ibmPlexSans.variable,
         notoSerifJP.variable,
         "h-full antialiased",
       ].join(" ")}

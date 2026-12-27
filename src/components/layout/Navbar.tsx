@@ -1,20 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 import { JapaneseSeal } from "@/components/ui/JapaneseSeal";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { KAGE_EASE } from "@/lib/motion-config";
 import { cn } from "@/lib/utils";
 
 export function Navbar({ visible = true }: { visible?: boolean }) {
   const { activeChapter, scrollY } = useScrollProgress();
+  const reduced = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const scrolled = scrollY > 36;
 
-  // Simplified nav: KAGE logo + About + Arsenal + Projects + Experience + 1 Contact CTA
+  // Lock body scroll when mobile curtain drawer is open
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
+
   const primaryChapters = PORTFOLIO.navChapters.filter(
     (chapter) => chapter.id !== "contact"
   );
@@ -22,94 +38,193 @@ export function Navbar({ visible = true }: { visible?: boolean }) {
 
   return (
     <motion.header
-      initial={{ y: -20, opacity: 0 }}
-      animate={visible ? { y: 0, opacity: 1 } : { y: -20, opacity: 0 }}
+      initial={reduced ? { opacity: 1 } : { y: -16, opacity: 0 }}
+      animate={visible ? { y: 0, opacity: 1 } : { y: -16, opacity: 0 }}
       transition={{
-        duration: 0.45,
-        delay: visible ? 0.14 : 0,
+        duration: 0.48,
+        delay: visible ? 0.08 : 0,
         ease: KAGE_EASE.framerEditorial,
       }}
       className={cn(
-        "fixed inset-x-0 top-0 z-[70] h-[64px] transition-[background-color,border-color,box-shadow] duration-300",
+        "fixed inset-x-0 top-0 z-[70] border-t-[3px] border-t-[#171512] transition-[height,background-color,border-color,box-shadow] duration-300",
         scrolled
-          ? "border-b border-[#171512]/25 bg-[#F2E8D5] shadow-[0_3px_18px_rgba(23,23,19,0.06)]"
-          : "border-b border-transparent bg-transparent"
+          ? "h-[60px] border-b-[2px] border-b-[#171512] bg-[#F2E8D5] shadow-[0_5px_0_rgba(23,21,18,0.14)]"
+          : "h-[60px] border-b-[2px] border-b-[#171512] bg-[#F2E8D5]/96 shadow-[0_3px_0_rgba(185,154,98,0.55)] lg:h-[68px]"
       )}
     >
-      {/* Ultra-subtle washi texture overlay inside navbar when scrolled */}
-      {scrolled && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-repeat opacity-[0.18]"
-          style={{
-            backgroundImage: "url('/images/textures/paper-grain.webp')",
-            backgroundSize: "220px 220px",
-          }}
-        />
-      )}
+      {/* Persistent warm washi-paper texture overlay */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-repeat opacity-[0.24]"
+        style={{
+          backgroundImage: "url('/images/textures/paper-grain.webp')",
+          backgroundSize: "240px 240px",
+        }}
+      />
 
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1520px] items-center justify-between px-5 sm:px-8 lg:px-12">
-        {/* Clean compact KAGE logo */}
+      {/* Subtle halftone registration accent on far left & right edges */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-44 opacity-[0.09] sm:block"
+        style={{
+          backgroundImage: "url('/images/textures/halftone.webp')",
+          backgroundSize: "10px 10px",
+          maskImage: "linear-gradient(to left, black, transparent)",
+          WebkitMaskImage: "linear-gradient(to left, black, transparent)",
+        }}
+      />
+
+      {/* Architectural hairline ticks along top edge */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute left-4 top-0 h-2 w-px bg-[#C8322B]"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-4 top-0 h-2 w-px bg-[#C8322B]"
+      />
+
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1540px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
+        {/* LEFT: Brand Identity — Hanko Seal + KAGE Wordmark + Japanese Edition Tag */}
         <a
           href="#top"
-          className="group inline-flex shrink-0 items-center gap-2.5 focus-visible:outline-offset-4"
+          className="group inline-flex shrink-0 items-center gap-3 focus-visible:outline-offset-4"
           aria-label="KAGE Home"
         >
-          <JapaneseSeal
-            kanji={PORTFOLIO.kanji}
-            size="sm"
-            variant="vermilion"
-            className="h-8 w-8 text-base shadow-[2px_2px_0_#171512]"
-          />
-          <span className="font-display text-[1.9rem] leading-none tracking-[0.06em] text-[#171512]">
-            {PORTFOLIO.brand}
+          <motion.span
+            initial={
+              reduced ? { opacity: 1 } : { scale: 1.48, rotate: -10, opacity: 0 }
+            }
+            animate={
+              visible
+                ? { scale: 1, rotate: 0, opacity: 1 }
+                : { scale: 1.48, rotate: -10, opacity: 0 }
+            }
+            transition={{
+              duration: 0.44,
+              delay: visible ? 0.14 : 0,
+              ease: KAGE_EASE.framerEditorial,
+            }}
+            whileHover={reduced ? undefined : { rotate: -5, scale: 1.06 }}
+            whileTap={reduced ? undefined : { scale: 0.94 }}
+            className="inline-flex shrink-0"
+          >
+            <JapaneseSeal
+              kanji={PORTFOLIO.kanji}
+              size="sm"
+              variant="vermilion"
+              className={cn(
+                "transition-[width,height] duration-300 shadow-[2.5px_2.5px_0_#171512]",
+                scrolled ? "h-8 w-8 text-base" : "h-8 w-8 text-base lg:h-9 lg:w-9 lg:text-lg"
+              )}
+            />
+          </motion.span>
+
+          <span className="flex items-center gap-3">
+            <span
+              className={cn(
+                "font-display uppercase leading-none tracking-[0.06em] text-[#171512] transition-[font-size] duration-300",
+                scrolled ? "text-[1.68rem]" : "text-[1.68rem] lg:text-[1.92rem]"
+              )}
+            >
+              {PORTFOLIO.brand}
+            </span>
+            <span
+              aria-hidden="true"
+              className="hidden h-7 w-px bg-[#171512]/22 xl:block"
+            />
+            <span
+              aria-hidden="true"
+              className="hidden flex-col leading-none xl:flex"
+            >
+              <span className="font-jp text-[11px] font-bold tracking-[0.18em] text-[#8F2825]">
+                影・目録
+              </span>
+              <span className="mt-0.5 font-ui text-[10px] font-semibold uppercase tracking-[0.16em] text-[#524B42] kage-tabular">
+                VOL. {PORTFOLIO.portfolioYear}
+              </span>
+            </span>
           </span>
         </a>
 
-        {/* Clean uncluttered desktop navigation */}
+        {/* CENTER: Framed Editorial Navigation Rail */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-9 lg:flex"
+          className="hidden h-full items-stretch border-x border-[#171512]/18 lg:flex"
         >
-          {primaryChapters.map((chapter) => {
+          {primaryChapters.map((chapter, idx) => {
             const isActive = activeChapter === chapter.id;
             return (
-              <a
+              <motion.a
                 key={chapter.id}
                 href={chapter.href}
                 aria-current={isActive ? "location" : undefined}
+                initial={reduced ? { opacity: 1 } : { y: -8, opacity: 0 }}
+                animate={visible ? { y: 0, opacity: 1 } : { y: -8, opacity: 0 }}
+                transition={{
+                  duration: 0.36,
+                  delay: visible ? 0.18 + idx * 0.055 : 0,
+                  ease: KAGE_EASE.framerEditorial,
+                }}
                 className={cn(
-                  "kage-ink-underline relative py-1 type-nav transition-colors duration-200",
+                  "group relative flex items-center gap-2 px-5 xl:px-7 type-nav transition-colors duration-200",
+                  idx > 0 && "border-l border-[#171512]/12",
                   isActive
-                    ? "text-[#8F2825]"
-                    : "text-[#171512]/82 hover:text-[#171512]"
+                    ? "bg-[#E6DAC4]/65 text-[#8F2825]"
+                    : "text-[#171512]/88 hover:bg-[#E6DAC4]/40 hover:text-[#171512]"
                 )}
               >
-                <span>{chapter.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "font-jp text-[12px] font-bold leading-none transition-colors duration-200",
+                    isActive
+                      ? "text-[#C8322B]"
+                      : "text-[#8F2825]/60 group-hover:text-[#C8322B]"
+                  )}
+                >
+                  {chapter.kanji}
+                </span>
+                <span className="transition-transform duration-200 group-hover:translate-x-[2px]">
+                  {chapter.label}
+                </span>
+
+                {/* Hover vermilion underline reveal */}
+                {!isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-3 bottom-0 h-[2.5px] origin-left scale-x-0 bg-[#C8322B] transition-transform duration-250 group-hover:scale-x-100"
+                  />
+                )}
+
+                {/* Persistent active chapter indicator */}
                 {isActive && (
                   <motion.span
                     layoutId="activeNavIndicator"
-                    transition={{ duration: 0.34, ease: KAGE_EASE.framerEditorial }}
-                    className="absolute inset-x-0 -bottom-[4px] h-[2px] bg-[#C8322B]"
+                    transition={{ duration: 0.32, ease: KAGE_EASE.framerEditorial }}
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-[#C8322B]"
                   />
                 )}
-              </a>
+              </motion.a>
             );
           })}
         </nav>
 
-        {/* Single Contact CTA + accessible mobile menu toggle */}
+        {/* RIGHT: Bold Neo-Brutalist CONTACT CTA + Mobile Menu Button */}
         <div className="flex shrink-0 items-center gap-3">
           <a
             href="#contact"
             aria-current={contactActive ? "location" : undefined}
             className={cn(
-              "kage-btn hidden h-[40px] px-5 type-button text-[1.08rem] shadow-[3px_3px_0_#171512] md:inline-flex",
+              "kage-btn group hidden h-[38px] px-4.5 type-button shadow-[3px_3px_0_#171512] md:inline-flex lg:px-5",
               contactActive ? "kage-btn-ink" : "kage-btn-primary"
             )}
           >
             <span>CONTACT</span>
-            <ArrowRight className="h-3.5 w-3.5 stroke-[2.3]" aria-hidden="true" />
+            <ArrowRight
+              className="h-3.5 w-3.5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </a>
 
           <button
@@ -118,62 +233,126 @@ export function Navbar({ visible = true }: { visible?: boolean }) {
             aria-expanded={menuOpen}
             aria-controls="mobile-chapter-drawer"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-[42px] w-[42px] items-center justify-center border-[2px] border-[#171512] bg-[#F2E8D5] text-[#171512] shadow-[3px_3px_0_#171512] transition-colors hover:bg-[#E6DAC4] lg:hidden"
+            className="inline-flex h-[40px] w-[40px] items-center justify-center border-[2px] border-[#171512] bg-[#F2E8D5] text-[#171512] shadow-[3px_3px_0_#171512] transition-[transform,background-color,box-shadow] hover:bg-[#E6DAC4] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#171512] lg:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Full accessible mobile menu overlay */}
+      {/* Full-screen Japanese Editorial Curtain Drawer (Mobile & Tablet) */}
       <AnimatePresence>
         {menuOpen && (
           <motion.nav
             id="mobile-chapter-drawer"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            initial={
+              reduced
+                ? { opacity: 0 }
+                : { opacity: 0.96, clipPath: "inset(0 0 100% 0)" }
+            }
             animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-            exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.3, ease: KAGE_EASE.framerEditorial }}
-            className="fixed inset-x-0 bottom-0 top-[64px] z-[69] flex flex-col justify-between overflow-y-auto border-t-[2px] border-[#171512] bg-[#F2E8D5] px-6 py-8 lg:hidden"
+            exit={
+              reduced
+                ? { opacity: 0 }
+                : { opacity: 0.96, clipPath: "inset(0 0 100% 0)" }
+            }
+            transition={{ duration: 0.34, ease: KAGE_EASE.framerEditorial }}
+            className="fixed inset-x-0 top-[60px] z-[69] flex h-[calc(100dvh-60px)] flex-col justify-between overflow-y-auto border-t-[2px] border-[#171512] bg-[#F2E8D5] px-5 py-6 sm:px-8 lg:hidden"
           >
-            <div className="divide-y divide-[#171512]/18 border-y border-[#171512]/25">
-              {PORTFOLIO.navChapters.map((chapter) => {
-                const isActive = activeChapter === chapter.id;
-                return (
-                  <a
-                    key={chapter.id}
-                    href={chapter.href}
-                    onClick={() => setMenuOpen(false)}
-                    aria-current={isActive ? "location" : undefined}
-                    className={cn(
-                      "flex min-h-[64px] items-center justify-between py-4 transition-colors",
-                      isActive ? "text-[#C8322B]" : "text-[#171512]"
-                    )}
-                  >
-                    <span className="font-display text-4xl tracking-[0.06em]">
-                      {chapter.label}
-                    </span>
-                    <span className="font-jp text-2xl font-black text-[#8F2825]">
-                      {chapter.kanji}
-                    </span>
-                  </a>
-                );
-              })}
+            {/* Washi grain + vermilion corner wash inside mobile drawer */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-repeat opacity-[0.26]"
+              style={{
+                backgroundImage: "url('/images/textures/paper-grain.webp')",
+                backgroundSize: "240px 240px",
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-10 -right-10 h-[220px] w-[220px] rotate-180 opacity-[0.14]"
+              style={{
+                backgroundImage:
+                  "url('/images/textures/vermilion-corner-wash.webp')",
+                backgroundSize: "contain",
+                backgroundRepeat: "no-repeat",
+              }}
+            />
+
+            <div className="relative z-10">
+              <div className="mb-4 flex items-center justify-between border-b border-[#171512]/22 pb-3">
+                <span className="type-meta-micro text-[#8F2825]">
+                  CHAPTER INDEX {"//"} 目録
+                </span>
+                <span className="type-meta-micro text-[#524B42] kage-tabular">
+                  {PORTFOLIO.locationLabel}
+                </span>
+              </div>
+
+              <div className="divide-y divide-[#171512]/18 border-b-[2px] border-[#171512]">
+                {PORTFOLIO.navChapters.map((chapter, idx) => {
+                  const isActive = activeChapter === chapter.id;
+                  return (
+                    <motion.a
+                      key={chapter.id}
+                      href={chapter.href}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={isActive ? "location" : undefined}
+                      initial={reduced ? undefined : { x: -16, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      transition={{
+                        duration: 0.32,
+                        delay: 0.08 + idx * 0.05,
+                        ease: KAGE_EASE.framerEditorial,
+                      }}
+                      className={cn(
+                        "group flex min-h-[68px] items-center justify-between py-4 transition-colors",
+                        isActive ? "text-[#C8322B]" : "text-[#171512]"
+                      )}
+                    >
+                      <span className="flex items-baseline gap-4">
+                        <span className="type-meta-micro text-[#8F2825] kage-tabular">
+                          {chapter.index}
+                        </span>
+                        <span className="font-display text-4xl uppercase leading-none tracking-[0.04em] transition-transform group-hover:translate-x-1">
+                          {chapter.label}
+                        </span>
+                      </span>
+                      <span className="flex h-10 w-10 items-center justify-center border border-[#171512]/25 bg-[#E6DAC4]/70 font-jp text-xl font-black text-[#8F2825]">
+                        {chapter.kanji}
+                      </span>
+                    </motion.a>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="mt-8 space-y-4">
+            <div className="relative z-10 mt-8 space-y-5">
               <a
                 href="#contact"
                 onClick={() => setMenuOpen(false)}
-                className="kage-btn kage-btn-primary h-14 w-full text-2xl"
+                className="kage-btn kage-btn-primary h-13 w-full gap-3 text-[0.9rem]"
               >
-                <span>OPEN LETTER</span>
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                <span>OPEN CORRESPONDENCE</span>
+                <ArrowRight className="h-4.5 w-4.5" aria-hidden="true" />
               </a>
-              <p className="text-center type-meta-micro text-[#524B42]">
-                KAGE (影) · TANISHQ KALE
-              </p>
+              <div className="flex items-center justify-between border-t border-[#171512]/18 pt-4">
+                <div className="flex items-center gap-2.5">
+                  <JapaneseSeal
+                    kanji={PORTFOLIO.kanji}
+                    size="sm"
+                    variant="vermilion"
+                    className="h-7 w-7 text-sm shadow-[2px_2px_0_#171512]"
+                  />
+                  <span className="type-meta-micro text-[#171512]">
+                    KAGE · {PORTFOLIO.fullName.toUpperCase()}
+                  </span>
+                </div>
+                <span className="type-meta-micro text-[#524B42] kage-tabular">
+                  {PORTFOLIO.portfolioYear}
+                </span>
+              </div>
             </div>
           </motion.nav>
         )}

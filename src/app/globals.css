@@ -17,11 +17,16 @@
   --color-kage-stone: #a89b87;
   --color-kage-muted: #524b42;
 
-  /* 4-role cohesive typography system */
+  /* 3-family Latin typography system (+ Noto Serif JP solely for kanji glyphs)
+   * Display   : Anton (monumental headings, wordmark, chapter numerals)
+   * Editorial : Noto Serif (italic statements, quotes, readable prose)
+   * Interface : IBM Plex Sans (navigation, labels, metadata, buttons, inputs)
+   */
   --font-display: var(--font-anton), "Anton", Impact, sans-serif;
-  --font-condensed: var(--font-bebas-neue), "Bebas Neue", sans-serif;
   --font-body: var(--font-noto-serif), "Noto Serif", Georgia, serif;
   --font-editorial: var(--font-noto-serif), "Noto Serif", Georgia, serif;
+  --font-ui: var(--font-ibm-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
+  --font-condensed: var(--font-ibm-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
   --font-jp: var(--font-noto-serif-jp), "Noto Serif JP", serif;
 }
 
@@ -135,9 +140,9 @@ body {
     justify-content: center;
     gap: 0.55rem;
     border: 2px solid var(--kage-ink);
-    font-family: var(--font-condensed);
-    font-weight: 400;
-    letter-spacing: 0.09em;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     line-height: 1;
     transition:

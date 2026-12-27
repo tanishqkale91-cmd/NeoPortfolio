@@ -299,7 +299,7 @@ function ToolsLedger({
                 <ToolIcon name={tool.name} className="h-4.5 w-4.5" />
               </span>
               <div>
-                <p className="font-condensed text-[1.32rem] uppercase leading-none tracking-[0.04em]">
+                <p className="font-ui text-[0.98rem] font-bold uppercase leading-snug tracking-[0.04em]">
                   {tool.name}
                 </p>
                 <p
@@ -424,7 +424,7 @@ function FrameworksShowcase({
                 className="mt-0.5 h-4 w-4 shrink-0 text-[#8F2825] transition-transform duration-200 group-hover:translate-x-0.5"
               />
               <div>
-                <p className="font-condensed text-[1.14rem] uppercase leading-tight tracking-[0.04em] text-[#171512]">
+                <p className="font-ui text-[0.9rem] font-bold uppercase leading-snug tracking-[0.04em] text-[#171512]">
                   {tool.name}
                 </p>
                 <p className="mt-0.5 type-data-inline text-[0.78rem] text-[#524B42]">
@@ -523,7 +523,7 @@ function BackendBlueprint({ category }: { category: SkillCategory }) {
                 </div>
 
                 <div className="mt-4">
-                  <p className="flex items-center justify-between gap-2 font-condensed text-[1.22rem] uppercase leading-tight tracking-[0.03em]">
+                  <p className="flex items-center justify-between gap-2 font-ui text-[0.92rem] font-bold uppercase leading-snug tracking-[0.03em]">
                     <span>{tool.name}</span>
                     {tool.confirmed && (
                       <ArrowUpRight
@@ -614,7 +614,7 @@ export function ArsenalSection() {
               <span className="font-jp text-sm font-black text-[#C8322B]">
                 {item.kanji}
               </span>
-              <span className="font-condensed text-[1.18rem] uppercase leading-none tracking-[0.1em] text-[#F2E8D5]">
+              <span className="font-ui text-[0.82rem] font-bold uppercase leading-none tracking-[0.14em] text-[#F2E8D5]">
                 {item.name}
               </span>
               <span
@@ -650,7 +650,7 @@ export function ArsenalSection() {
                 aria-selected={active}
                 onClick={() => setSelectedId(tab.id)}
                 className={cn(
-                  "relative flex shrink-0 items-center gap-2 whitespace-nowrap pb-3.5 font-condensed text-[1.12rem] uppercase leading-none tracking-[0.09em] transition-colors",
+                  "relative flex shrink-0 items-center gap-2 whitespace-nowrap pb-3.5 font-ui text-[0.78rem] font-bold uppercase leading-none tracking-[0.12em] transition-colors",
                   active
                     ? "text-[#8F2825]"
                     : "text-[#524B42] hover:text-[#171512]"

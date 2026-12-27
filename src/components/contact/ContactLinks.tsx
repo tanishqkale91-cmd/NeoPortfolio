@@ -50,7 +50,7 @@ export function ContactLinks({ compact = false, stagger = true }: ContactLinksPr
                   <Icon className="h-4.5 w-4.5" />
                 </span>
                 <div className="min-w-0">
-                  <p className="font-condensed text-[1.45rem] uppercase leading-none tracking-[0.06em]">
+                  <p className="font-ui text-[0.98rem] font-bold uppercase leading-none tracking-[0.08em]">
                     {item.label}
                   </p>
                   {!compact && (

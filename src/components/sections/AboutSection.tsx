@@ -152,7 +152,7 @@ export function AboutSection() {
                         </p>
                         <h3
                           className={cn(
-                            "mt-1 font-condensed text-[1.24rem] uppercase leading-tight tracking-[0.04em]",
+                            "mt-1 font-ui text-[1rem] font-bold uppercase leading-snug tracking-[0.03em]",
                             entry.editable
                               ? "text-[#8F2825]"
                               : "text-[#171512]"
