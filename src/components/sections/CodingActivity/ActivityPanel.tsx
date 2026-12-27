@@ -31,7 +31,7 @@ function BrushstrokeLoader() {
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-[210px] flex-col items-center justify-center gap-4 border border-dashed border-[#B99A60]/70 bg-[#DCCDB2]/24 px-6 py-8"
+      className="flex min-h-[210px] flex-col items-center justify-center gap-4 border border-dashed border-[#E8A0B5]/70 bg-[#E2D6DC]/24 px-6 py-8"
     >
       <svg
         viewBox="0 0 220 26"
@@ -41,7 +41,7 @@ function BrushstrokeLoader() {
       >
         <motion.path
           d="M4 15 C54 6, 114 21, 168 10 C186 7, 202 12, 216 10"
-          stroke="#B8322A"
+          stroke="#7654A8"
           strokeWidth="5"
           strokeLinecap="round"
           initial={{ pathLength: 0, opacity: 0.4 }}
@@ -50,7 +50,7 @@ function BrushstrokeLoader() {
         />
         <motion.path
           d="M16 21 C76 15, 146 22, 206 16"
-          stroke="#171512"
+          stroke="#211C26"
           strokeWidth="1.5"
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
@@ -63,7 +63,7 @@ function BrushstrokeLoader() {
           }}
         />
       </svg>
-      <p className="type-meta-micro text-[#756B5D]">
+      <p className="type-meta-micro text-[#564959]">
         INSCRIBING ARCHIVAL RECORD…
       </p>
     </div>
@@ -156,7 +156,7 @@ export function ActivityPanel({
         delay: indexDelay,
         ease: KAGE_EASE.framerEditorial,
       }}
-      className="relative flex min-w-0 flex-col overflow-hidden border-[2.5px] border-[#171512] bg-[#F1E7D3] shadow-[8px_8px_0_#171512]"
+      className="relative flex min-w-0 flex-col overflow-hidden border-[2.5px] border-[#211C26] bg-[#F7F0E8] shadow-[8px_8px_0_#211C26]"
     >
       {/* Subtle organic washi paper grain inside panel */}
       <div
@@ -171,21 +171,21 @@ export function ActivityPanel({
       {/* Corner registration ticks evoking traditional Japanese archival ledger */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-2 top-2 h-3 w-3 border-l border-t border-[#B99A60]"
+        className="pointer-events-none absolute left-2 top-2 h-3 w-3 border-l border-t border-[#E8A0B5]"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute right-2 top-2 h-3 w-3 border-r border-t border-[#B99A60]"
+        className="pointer-events-none absolute right-2 top-2 h-3 w-3 border-r border-t border-[#E8A0B5]"
       />
 
       {/* Top Archival Band */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b-[2px] border-[#171512] bg-[#171512] px-4 py-2.5 text-[#F1E7D3] sm:px-6">
-        <span className="font-ui text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#B99A60] kage-tabular">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b-[2px] border-[#211C26] bg-[#211C26] px-4 py-2.5 text-[#F7F0E8] sm:px-6">
+        <span className="font-ui text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#E8A0B5] kage-tabular">
           {recordCode} {"//"} @{username}
         </span>
-        <span className="flex items-center gap-2 font-jp text-xs font-bold tracking-[0.2em] text-[#F1E7D3]/90">
+        <span className="flex items-center gap-2 font-jp text-xs font-bold tracking-[0.2em] text-[#F7F0E8]/92">
           <span>{subtitleJp}</span>
-          <span className="text-[#B8322A]">{sealKanji}</span>
+          <span className="text-[#C8B5E2]">{sealKanji}</span>
         </span>
       </div>
 
@@ -194,13 +194,13 @@ export function ActivityPanel({
         <div className="flex items-start gap-4">
           <ActivityBrandSeal platform={platform} />
           <div>
-            <h3 className="font-display text-[clamp(1.65rem,2.4vw,2.15rem)] uppercase leading-[0.94] tracking-[0.01em] text-[#171512]">
+            <h3 className="font-display text-[clamp(1.65rem,2.4vw,2.15rem)] uppercase leading-[0.94] tracking-[0.01em] text-[#211C26]">
               {heading}
             </h3>
-            <p className="mt-1.5 flex items-center gap-2 font-jp text-xs font-bold tracking-[0.2em] text-[#B8322A]">
+            <p className="mt-1.5 flex items-center gap-2 font-jp text-xs font-bold tracking-[0.2em] text-[#7654A8]">
               <span>{subtitleJp}</span>
-              <span aria-hidden="true" className="h-px w-5 bg-[#B99A60]" />
-              <span className="font-ui text-[10px] font-semibold uppercase tracking-[0.14em] text-[#756B5D]">
+              <span aria-hidden="true" className="h-px w-5 bg-[#E8A0B5]" />
+              <span className="font-ui text-[10px] font-semibold uppercase tracking-[0.14em] text-[#564959]">
                 {selectedYear === null ? "LAST 12 MONTHS" : String(selectedYear)}
               </span>
             </p>
@@ -221,8 +221,8 @@ export function ActivityPanel({
             className={cn(
               "border px-2.5 py-1 font-ui text-[10.5px] font-bold uppercase tracking-[0.1em] transition-colors kage-tabular",
               selectedYear === null
-                ? "border-[#171512] bg-[#171512] text-[#F1E7D3]"
-                : "border-[#171512]/28 bg-[#DCCDB2]/45 text-[#171512] hover:border-[#B8322A] hover:text-[#B8322A]"
+                ? "border-[#211C26] bg-[#211C26] text-[#F7F0E8]"
+                : "border-[#211C26]/28 bg-[#E2D6DC]/45 text-[#211C26] hover:border-[#7654A8] hover:text-[#7654A8]"
             )}
           >
             12M
@@ -237,8 +237,8 @@ export function ActivityPanel({
               className={cn(
                 "border px-2.5 py-1 font-ui text-[10.5px] font-bold uppercase tracking-[0.1em] transition-colors kage-tabular",
                 selectedYear === yr
-                  ? "border-[#171512] bg-[#B8322A] text-[#F1E7D3]"
-                  : "border-[#171512]/28 bg-[#DCCDB2]/45 text-[#171512] hover:border-[#B8322A] hover:text-[#B8322A]"
+                  ? "border-[#211C26] bg-[#7654A8] text-[#F7F0E8]"
+                  : "border-[#211C26]/28 bg-[#E2D6DC]/45 text-[#211C26] hover:border-[#7654A8] hover:text-[#7654A8]"
               )}
             >
               {yr}
@@ -252,19 +252,19 @@ export function ActivityPanel({
         {data ? (
           <ActivityStats platform={platform} stats={data.stats} />
         ) : (
-          <div className="grid grid-cols-3 border-y border-[#B99A60]/70 bg-[#DCCDB2]/24">
+          <div className="grid grid-cols-3 border-y border-[#E8A0B5]/70 bg-[#E2D6DC]/24">
             {["—", "—", "—"].map((dash, idx) => (
               <div
                 key={idx}
                 className={cn(
                   "px-3 py-3 sm:px-4",
-                  idx < 2 && "border-r border-[#171512]/16"
+                  idx < 2 && "border-r border-[#211C26]/16"
                 )}
               >
-                <span className="block font-ui text-[10px] font-bold uppercase tracking-[0.12em] text-[#756B5D]">
+                <span className="block font-ui text-[10px] font-bold uppercase tracking-[0.12em] text-[#564959]">
                   LOADING
                 </span>
-                <span className="mt-1 block font-display text-2xl leading-none text-[#756B5D]/50">
+                <span className="mt-1 block font-display text-2xl leading-none text-[#564959]/50">
                   {dash}
                 </span>
               </div>
@@ -292,17 +292,17 @@ export function ActivityPanel({
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="flex min-h-[210px] flex-col items-center justify-center gap-3 border border-[#B8322A]/45 bg-[#B8322A]/[0.06] px-6 py-8 text-center"
+              className="flex min-h-[210px] flex-col items-center justify-center gap-3 border border-[#7654A8]/45 bg-[#7654A8]/[0.06] px-6 py-8 text-center"
               role="alert"
             >
-              <span className="font-jp text-2xl font-black text-[#B8322A]">
+              <span className="font-jp text-2xl font-black text-[#7654A8]">
                 中断
               </span>
-              <div className="flex items-center gap-2 font-ui text-xs font-bold uppercase tracking-[0.12em] text-[#B8322A]">
+              <div className="flex items-center gap-2 font-ui text-xs font-bold uppercase tracking-[0.12em] text-[#7654A8]">
                 <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Archive Temporarily Unavailable</span>
               </div>
-              <p className="max-w-[38ch] font-ui text-xs leading-relaxed text-[#756B5D]">
+              <p className="max-w-[38ch] font-ui text-xs leading-relaxed text-[#564959]">
                 {error}
               </p>
               <button
@@ -320,15 +320,15 @@ export function ActivityPanel({
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="flex min-h-[210px] flex-col items-center justify-center gap-2.5 border border-dashed border-[#B99A60] bg-[#DCCDB2]/24 px-6 py-8 text-center"
+              className="flex min-h-[210px] flex-col items-center justify-center gap-2.5 border border-dashed border-[#E8A0B5] bg-[#E2D6DC]/24 px-6 py-8 text-center"
             >
-              <span className="font-jp text-3xl font-black text-[#B99A60]">
+              <span className="font-jp text-3xl font-black text-[#E8A0B5]">
                 静
               </span>
-              <p className="font-ui text-xs font-bold uppercase tracking-[0.14em] text-[#171512]">
+              <p className="font-ui text-xs font-bold uppercase tracking-[0.14em] text-[#211C26]">
                 No recorded activity in this window
               </p>
-              <p className="max-w-[34ch] font-ui text-xs text-[#756B5D]">
+              <p className="max-w-[34ch] font-ui text-xs text-[#564959]">
                 Choose another year tab above to inspect archived training records.
               </p>
             </motion.div>
@@ -347,13 +347,13 @@ export function ActivityPanel({
       </div>
 
       {/* Footer: Legend + Verified Profile Link */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#171512]/18 bg-[#DCCDB2]/38 px-5 py-3 sm:px-6">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#211C26]/18 bg-[#E2D6DC]/38 px-5 py-3 sm:px-6">
         <HeatmapLegend />
         <a
           href={profileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-1.5 font-ui text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#171512] transition-colors hover:text-[#B8322A]"
+          className="group inline-flex items-center gap-1.5 font-ui text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#211C26] transition-colors hover:text-[#7654A8]"
         >
           <span>VIEW PROFILE</span>
           <ArrowUpRight

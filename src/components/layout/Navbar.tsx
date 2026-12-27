@@ -53,10 +53,10 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
         ease: KAGE_EASE.framerEditorial,
       }}
       className={cn(
-        "fixed inset-x-0 top-0 z-[70] border-t-[3px] border-t-[#171512] transition-[height,background-color,border-color,box-shadow] duration-300",
+        "fixed inset-x-0 top-0 z-[70] border-t-[3px] border-t-[#211C26] transition-[height,background-color,border-color,box-shadow] duration-300",
         scrolled
-          ? "h-[60px] border-b-[2px] border-b-[#171512] bg-[#F2E8D5] shadow-[0_5px_0_rgba(23,21,18,0.14)]"
-          : "h-[60px] border-b-[2px] border-b-[#171512] bg-[#F2E8D5]/96 shadow-[0_3px_0_rgba(185,154,98,0.55)] lg:h-[68px]"
+          ? "h-[60px] border-b-[2px] border-b-[#211C26] bg-[#F7F0E8] shadow-[0_5px_0_rgba(33,28,38,0.14)]"
+          : "h-[60px] border-b-[2px] border-b-[#211C26] bg-[#F7F0E8]/96 shadow-[0_3px_0_rgba(232,160,181,0.55)] lg:h-[68px]"
       )}
     >
       {/* Persistent warm washi-paper texture overlay */}
@@ -84,11 +84,11 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
       {/* Architectural hairline ticks along top edge */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-4 top-0 h-2 w-px bg-[#C8322B]"
+        className="pointer-events-none absolute left-4 top-0 h-2 w-px bg-[#7654A8]"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute right-4 top-0 h-2 w-px bg-[#C8322B]"
+        className="pointer-events-none absolute right-4 top-0 h-2 w-px bg-[#7654A8]"
       />
 
       <div className="relative z-10 mx-auto flex h-full w-full max-w-[1540px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
@@ -125,7 +125,7 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
               size="sm"
               variant="vermilion"
               className={cn(
-                "transition-[width,height] duration-300 shadow-[2.5px_2.5px_0_#171512]",
+                "transition-[width,height] duration-300 shadow-[2.5px_2.5px_0_#211C26]",
                 scrolled ? "h-8 w-8 text-base" : "h-8 w-8 text-base lg:h-9 lg:w-9 lg:text-lg"
               )}
             />
@@ -134,7 +134,7 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
           <span className="flex items-center gap-3">
             <span
               className={cn(
-                "font-display uppercase leading-none tracking-[0.06em] text-[#171512] transition-[font-size] duration-300",
+                "font-display uppercase leading-none tracking-[0.06em] text-[#211C26] transition-[font-size] duration-300",
                 scrolled ? "text-[1.68rem]" : "text-[1.68rem] lg:text-[1.92rem]"
               )}
             >
@@ -142,16 +142,16 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
             </span>
             <span
               aria-hidden="true"
-              className="hidden h-7 w-px bg-[#171512]/22 xl:block"
+              className="hidden h-7 w-px bg-[#211C26]/22 xl:block"
             />
             <span
               aria-hidden="true"
               className="hidden flex-col leading-none xl:flex"
             >
-              <span className="font-jp text-[11px] font-bold tracking-[0.18em] text-[#8F2825]">
+              <span className="font-jp text-[11px] font-bold tracking-[0.18em] text-[#5B3D86]">
                 影・目録
               </span>
-              <span className="mt-0.5 font-ui text-[10px] font-semibold uppercase tracking-[0.16em] text-[#524B42] kage-tabular">
+              <span className="mt-0.5 font-ui text-[10px] font-semibold uppercase tracking-[0.16em] text-[#564959] kage-tabular">
                 VOL. {PORTFOLIO.portfolioYear}
               </span>
             </span>
@@ -161,7 +161,7 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
         {/* CENTER: Framed Editorial Navigation Rail */}
         <nav
           aria-label="Primary navigation"
-          className="hidden h-full items-stretch border-x border-[#171512]/18 lg:flex"
+          className="hidden h-full items-stretch border-x border-[#211C26]/18 lg:flex"
         >
           {primaryChapters.map((chapter, idx) => {
             const isActive = activeChapter === chapter.id;
@@ -169,9 +169,10 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
               <motion.a
                 key={chapter.id}
                 href={chapter.href}
+                onMouseEnter={() => soundManager.play("wooden-click")}
                 onClick={() => {
                   journey?.exit();
-                  soundManager.play("wooden-click");
+                  soundManager.play("wind-chime");
                 }}
                 aria-current={isActive ? "location" : undefined}
                 initial={reduced ? { opacity: 1 } : { y: -8, opacity: 0 }}
@@ -183,10 +184,10 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
                 }}
                 className={cn(
                   "group relative flex items-center gap-1.5 px-3.5 xl:px-5 type-nav whitespace-nowrap transition-colors duration-200",
-                  idx > 0 && "border-l border-[#171512]/12",
+                  idx > 0 && "border-l border-[#211C26]/12",
                   isActive
-                    ? "bg-[#E6DAC4]/65 text-[#8F2825]"
-                    : "text-[#171512]/88 hover:bg-[#E6DAC4]/40 hover:text-[#171512]"
+                    ? "bg-[#EFE5DB]/65 text-[#5B3D86]"
+                    : "text-[#211C26]/88 hover:bg-[#EFE5DB]/40 hover:text-[#211C26]"
                 )}
               >
                 <span
@@ -194,8 +195,8 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
                   className={cn(
                     "font-jp text-[12px] font-bold leading-none transition-colors duration-200",
                     isActive
-                      ? "text-[#C8322B]"
-                      : "text-[#8F2825]/60 group-hover:text-[#C8322B]"
+                      ? "text-[#7654A8]"
+                      : "text-[#5B3D86]/60 group-hover:text-[#7654A8]"
                   )}
                 >
                   {chapter.kanji}
@@ -208,7 +209,7 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
                 {!isActive && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-3 bottom-0 h-[2.5px] origin-left scale-x-0 bg-[#C8322B] transition-transform duration-250 group-hover:scale-x-100"
+                    className="pointer-events-none absolute inset-x-3 bottom-0 h-[2.5px] origin-left scale-x-0 bg-[#7654A8] transition-transform duration-250 group-hover:scale-x-100"
                   />
                 )}
 
@@ -217,7 +218,7 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
                   <motion.span
                     layoutId="activeNavIndicator"
                     transition={{ duration: 0.32, ease: KAGE_EASE.framerEditorial }}
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-[#C8322B]"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-[#7654A8]"
                   />
                 )}
               </motion.a>
@@ -239,10 +240,10 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
               }}
               aria-pressed={journey.status !== "idle"}
               className={cn(
-                "hidden h-[38px] items-center gap-1.5 border-[2px] border-[#171512] px-3 type-meta-micro shadow-[2.5px_2.5px_0_#171512] transition-[transform,background-color,color,box-shadow] active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-[1px_1px_0_#171512] xl:inline-flex",
+                "hidden h-[38px] items-center gap-1.5 border-[2px] border-[#211C26] px-3 type-meta-micro shadow-[2.5px_2.5px_0_#211C26] transition-[transform,background-color,color,box-shadow] active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-[1px_1px_0_#211C26] xl:inline-flex",
                 journey.status !== "idle"
-                  ? "bg-[#171512] text-[#B99A62]"
-                  : "bg-[#E6DAC4] text-[#171512] hover:bg-[#B99A62]"
+                  ? "bg-[#211C26] text-[#E8A0B5]"
+                  : "bg-[#EFE5DB] text-[#211C26] hover:bg-[#E8A0B5]"
               )}
             >
               <Compass className="h-3.5 w-3.5 stroke-[2.2]" aria-hidden="true" />
@@ -258,13 +259,14 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
 
           <a
             href="#contact"
+            onMouseEnter={() => soundManager.play("wooden-click")}
             onClick={() => {
               journey?.exit();
-              soundManager.play("temple-bell");
+              soundManager.play("wooden-click");
             }}
             aria-current={contactActive ? "location" : undefined}
             className={cn(
-              "kage-btn group hidden h-[38px] px-4 type-button shadow-[3px_3px_0_#171512] md:inline-flex xl:px-4.5",
+              "kage-btn group hidden h-[38px] px-4 type-button shadow-[3px_3px_0_#211C26] md:inline-flex xl:px-4.5",
               contactActive ? "kage-btn-ink" : "kage-btn-primary"
             )}
           >
@@ -281,7 +283,7 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
             aria-expanded={menuOpen}
             aria-controls="mobile-chapter-drawer"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-[40px] w-[40px] items-center justify-center border-[2px] border-[#171512] bg-[#F2E8D5] text-[#171512] shadow-[3px_3px_0_#171512] transition-[transform,background-color,box-shadow] hover:bg-[#E6DAC4] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#171512] lg:hidden"
+            className="inline-flex h-[40px] w-[40px] items-center justify-center border-[2px] border-[#211C26] bg-[#F7F0E8] text-[#211C26] shadow-[3px_3px_0_#211C26] transition-[transform,background-color,box-shadow] hover:bg-[#EFE5DB] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#211C26] lg:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -306,7 +308,7 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
                 : { opacity: 0.96, clipPath: "inset(0 0 100% 0)" }
             }
             transition={{ duration: 0.34, ease: KAGE_EASE.framerEditorial }}
-            className="fixed inset-x-0 top-[60px] z-[69] flex h-[calc(100dvh-60px)] flex-col justify-between overflow-y-auto border-t-[2px] border-[#171512] bg-[#F2E8D5] px-5 py-6 sm:px-8 lg:hidden"
+            className="fixed inset-x-0 top-[60px] z-[69] flex h-[calc(100dvh-60px)] flex-col justify-between overflow-y-auto border-t-[2px] border-[#211C26] bg-[#F7F0E8] px-5 py-6 sm:px-8 lg:hidden"
           >
             {/* Washi grain + vermilion corner wash inside mobile drawer */}
             <div
@@ -329,16 +331,16 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
             />
 
             <div className="relative z-10">
-              <div className="mb-4 flex items-center justify-between border-b border-[#171512]/22 pb-3">
-                <span className="type-meta-micro text-[#8F2825]">
+              <div className="mb-4 flex items-center justify-between border-b border-[#211C26]/22 pb-3">
+                <span className="type-meta-micro text-[#5B3D86]">
                   CHAPTER INDEX {"//"} 目録
                 </span>
-                <span className="type-meta-micro text-[#524B42] kage-tabular">
+                <span className="type-meta-micro text-[#564959] kage-tabular">
                   {PORTFOLIO.locationLabel}
                 </span>
               </div>
 
-              <div className="divide-y divide-[#171512]/18 border-b-[2px] border-[#171512]">
+              <div className="divide-y divide-[#211C26]/18 border-b-[2px] border-[#211C26]">
                 {PORTFOLIO.navChapters.map((chapter, idx) => {
                   const isActive = activeChapter === chapter.id;
                   return (
@@ -360,18 +362,18 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
                       }}
                       className={cn(
                         "group flex min-h-[68px] items-center justify-between py-4 transition-colors",
-                        isActive ? "text-[#C8322B]" : "text-[#171512]"
+                        isActive ? "text-[#7654A8]" : "text-[#211C26]"
                       )}
                     >
                       <span className="flex items-baseline gap-4">
-                        <span className="type-meta-micro text-[#8F2825] kage-tabular">
+                        <span className="type-meta-micro text-[#5B3D86] kage-tabular">
                           {chapter.index}
                         </span>
                         <span className="font-display text-4xl uppercase leading-none tracking-[0.04em] transition-transform group-hover:translate-x-1">
                           {chapter.label}
                         </span>
                       </span>
-                      <span className="flex h-10 w-10 items-center justify-center border border-[#171512]/25 bg-[#E6DAC4]/70 font-jp text-xl font-black text-[#8F2825]">
+                      <span className="flex h-10 w-10 items-center justify-center border border-[#211C26]/25 bg-[#EFE5DB]/70 font-jp text-xl font-black text-[#5B3D86]">
                         {chapter.kanji}
                       </span>
                     </motion.a>
@@ -389,7 +391,7 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
                       setMenuOpen(false);
                       journey.start();
                     }}
-                    className="inline-flex h-[42px] flex-1 items-center justify-center gap-2 border-[2px] border-[#171512] bg-[#E6DAC4] px-4 type-meta-micro text-[#171512] shadow-[3px_3px_0_#171512]"
+                    className="inline-flex h-[42px] flex-1 items-center justify-center gap-2 border-[2px] border-[#211C26] bg-[#EFE5DB] px-4 type-meta-micro text-[#211C26] shadow-[3px_3px_0_#211C26]"
                   >
                     <Compass className="h-4 w-4" aria-hidden="true" />
                     <span>BEGIN JOURNEY</span>
@@ -410,19 +412,19 @@ export function Navbar({ visible = true, journey }: NavbarProps) {
                 <span>OPEN CORRESPONDENCE</span>
                 <ArrowRight className="h-4.5 w-4.5" aria-hidden="true" />
               </a>
-              <div className="flex items-center justify-between border-t border-[#171512]/18 pt-4">
+              <div className="flex items-center justify-between border-t border-[#211C26]/18 pt-4">
                 <div className="flex items-center gap-2.5">
                   <JapaneseSeal
                     kanji={PORTFOLIO.kanji}
                     size="sm"
                     variant="vermilion"
-                    className="h-7 w-7 text-sm shadow-[2px_2px_0_#171512]"
+                    className="h-7 w-7 text-sm shadow-[2px_2px_0_#211C26]"
                   />
-                  <span className="type-meta-micro text-[#171512]">
+                  <span className="type-meta-micro text-[#211C26]">
                     KAGE · {PORTFOLIO.fullName.toUpperCase()}
                   </span>
                 </div>
-                <span className="type-meta-micro text-[#524B42] kage-tabular">
+                <span className="type-meta-micro text-[#564959] kage-tabular">
                   {PORTFOLIO.portfolioYear}
                 </span>
               </div>

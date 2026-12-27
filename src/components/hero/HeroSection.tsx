@@ -12,10 +12,9 @@ import { FabricSway } from "@/components/effects/FabricSway";
 
 interface HeroSectionProps {
   ready: boolean;
-  onVideoReady?: () => void;
 }
 
-export function HeroSection({ ready, onVideoReady }: HeroSectionProps) {
+export function HeroSection({ ready }: HeroSectionProps) {
   const heroRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
 
@@ -151,7 +150,7 @@ export function HeroSection({ ready, onVideoReady }: HeroSectionProps) {
       id="top"
       ref={heroRef}
       aria-label="Hero — KAGE by Tanishq Kale"
-      className="relative z-10 mt-[60px] min-h-[calc(100svh-60px)] overflow-x-clip border-b-[2px] border-[#171512]/22 bg-transparent lg:mt-[68px] lg:min-h-[calc(100svh-68px)]"
+      className="relative z-10 mt-[60px] w-full min-h-[calc(100svh-60px)] overflow-x-clip border-b-[2px] border-[#302630]/24 bg-transparent lg:mt-[68px] lg:min-h-[calc(100svh-68px)]"
     >
       <InkWashBackground variant="hero" />
       <JapaneseAmbientEffects preset="origin" />
@@ -170,17 +169,13 @@ export function HeroSection({ ready, onVideoReady }: HeroSectionProps) {
           aria-hidden="true"
           className="relative hidden h-[80%] items-center justify-center lg:flex"
         >
-          <div className="kage-hero-rule h-full w-px origin-top bg-[#171512]/24" />
-          <span className="kage-vertical-text absolute top-8 border border-[#171512]/18 bg-[#F2E8D5]/94 px-1 py-2.5 type-kanji-annotation text-[#8F2825]">
+          <div className="kage-hero-rule h-full w-px origin-top bg-[#211C26]/24" />
+          <span className="kage-vertical-text absolute top-8 border border-[#211C26]/18 bg-[#F7F0E8]/94 px-1 py-2.5 type-kanji-annotation text-[#5B3D86]">
             影・第一章
           </span>
         </div>
 
-        <SamuraiArtwork
-          ready={ready}
-          scrollTargetRef={heroRef}
-          onVideoReady={onVideoReady}
-        />
+        <SamuraiArtwork />
       </div>
     </section>
   );

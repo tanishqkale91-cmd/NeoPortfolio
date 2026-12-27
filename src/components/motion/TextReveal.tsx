@@ -36,7 +36,7 @@ export function TextReveal({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.56,
+        duration: 0.52,
         delay,
         ease: KAGE_EASE.framerEditorial,
       }}

@@ -8,7 +8,6 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { soundManager } from "@/lib/audio/SoundManager";
 
 interface KageLoaderProps {
-  videoReady?: boolean;
   onRevealStart?: () => void;
   onComplete?: () => void;
 }
@@ -41,12 +40,11 @@ const CURTAIN_LEAVES = [
  * - Unmounts completely (`return null`) once finished.
  */
 export function KageLoader({
-  videoReady = false,
   onRevealStart,
   onComplete,
 }: KageLoaderProps) {
   const { progress, loadedCount, totalCount, assetsReady, skipped } =
-    usePreloader(videoReady);
+    usePreloader();
   const reduced = useReducedMotion();
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -220,7 +218,7 @@ export function KageLoader({
           0.16
         )
         .call(triggerReveal, undefined, 0.22)
-        .call(() => soundManager.play("curtain-open"), undefined, 0.34)
+        .call(() => soundManager.play("temple-bell"), undefined, 0.34)
         .set(backingRef.current, { opacity: 0, visibility: "hidden" }, 0.32)
         .fromTo(
           lightSeamRef.current,
@@ -303,7 +301,7 @@ export function KageLoader({
         style={{
           position: "absolute",
           inset: 0,
-          backgroundColor: "#7c1f1c",
+          backgroundColor: "#3B2659",
           zIndex: 1,
         }}
       />
@@ -315,7 +313,7 @@ export function KageLoader({
         className="pointer-events-none absolute inset-y-0 left-1/2 z-[2] w-[34vw] -translate-x-1/2 opacity-0 will-change-transform"
         style={{
           background:
-            "radial-gradient(ellipse 50% 62% at 50% 50%, rgba(242,232,213,0.9) 0%, rgba(185,154,98,0.34) 48%, transparent 78%)",
+            "radial-gradient(ellipse 50% 62% at 50% 50%, rgba(247,240,232,0.9) 0%, rgba(232,160,181,0.34) 48%, transparent 78%)",
         }}
       />
 
@@ -330,10 +328,10 @@ export function KageLoader({
           left: 0,
           width: "51.5%",
           height: "100%",
-          backgroundColor: "#7c1f1c",
+          backgroundColor: "#3B2659",
           transformOrigin: "left center",
         }}
-        className="kage-theatre-fabric absolute inset-y-0 left-0 z-10 w-[51.5%] overflow-hidden border-r-[2px] border-[#B99A62]/30 shadow-[18px_0_42px_rgba(23,21,18,0.52)] will-change-transform"
+        className="kage-theatre-fabric absolute inset-y-0 left-0 z-10 w-[51.5%] overflow-hidden border-r-[2px] border-[#E8A0B5]/30 shadow-[18px_0_42px_rgba(33,28,38,0.52)] will-change-transform"
       >
         <div className="kage-theatre-breathe-left absolute inset-0">
           <svg className="absolute inset-0 h-full w-full opacity-[0.11]">
@@ -344,7 +342,7 @@ export function KageLoader({
                 height="32"
                 patternUnits="userSpaceOnUse"
               >
-                <g fill="none" stroke="#B99A62" strokeWidth="1.2">
+                <g fill="none" stroke="#E8A0B5" strokeWidth="1.2">
                   <circle cx="32" cy="32" r="28" />
                   <circle cx="32" cy="32" r="19" />
                   <circle cx="32" cy="32" r="10" />
@@ -363,7 +361,7 @@ export function KageLoader({
             className="kage-curtain-sheen absolute inset-y-0 left-0 w-44"
             style={{
               background:
-                "linear-gradient(90deg, transparent, rgba(242,232,213,0.22), transparent)",
+                "linear-gradient(90deg, transparent, rgba(247,240,232,0.22), transparent)",
             }}
           />
 
@@ -371,14 +369,14 @@ export function KageLoader({
             className="absolute inset-y-0 right-0 w-24"
             style={{
               background:
-                "linear-gradient(to left, rgba(23,21,18,0.44), rgba(23,21,18,0.12) 45%, transparent)",
+                "linear-gradient(to left, rgba(33,28,38,0.44), rgba(33,28,38,0.12) 45%, transparent)",
             }}
           />
           <div
-            className="absolute inset-x-0 bottom-0 h-20 border-t border-[#B99A62]/45"
+            className="absolute inset-x-0 bottom-0 h-20 border-t border-[#E8A0B5]/45"
             style={{
               background:
-                "linear-gradient(to top, rgba(23,21,18,0.58), transparent)",
+                "linear-gradient(to top, rgba(33,28,38,0.58), transparent)",
             }}
           />
         </div>
@@ -395,10 +393,10 @@ export function KageLoader({
           right: 0,
           width: "51.5%",
           height: "100%",
-          backgroundColor: "#7c1f1c",
+          backgroundColor: "#3B2659",
           transformOrigin: "right center",
         }}
-        className="kage-theatre-fabric absolute inset-y-0 right-0 z-10 w-[51.5%] overflow-hidden border-l-[2px] border-[#B99A62]/30 shadow-[-18px_0_42px_rgba(23,21,18,0.52)] will-change-transform"
+        className="kage-theatre-fabric absolute inset-y-0 right-0 z-10 w-[51.5%] overflow-hidden border-l-[2px] border-[#E8A0B5]/30 shadow-[-18px_0_42px_rgba(33,28,38,0.52)] will-change-transform"
       >
         <div className="kage-theatre-breathe-right absolute inset-0">
           <svg className="absolute inset-0 h-full w-full opacity-[0.11]">
@@ -409,7 +407,7 @@ export function KageLoader({
                 height="32"
                 patternUnits="userSpaceOnUse"
               >
-                <g fill="none" stroke="#B99A62" strokeWidth="1.2">
+                <g fill="none" stroke="#E8A0B5" strokeWidth="1.2">
                   <circle cx="32" cy="32" r="28" />
                   <circle cx="32" cy="32" r="19" />
                   <circle cx="32" cy="32" r="10" />
@@ -427,7 +425,7 @@ export function KageLoader({
             className="kage-curtain-sheen absolute inset-y-0 left-0 w-44"
             style={{
               background:
-                "linear-gradient(90deg, transparent, rgba(242,232,213,0.22), transparent)",
+                "linear-gradient(90deg, transparent, rgba(247,240,232,0.22), transparent)",
               animationDelay: "1.4s",
             }}
           />
@@ -436,14 +434,14 @@ export function KageLoader({
             className="absolute inset-y-0 left-0 w-24"
             style={{
               background:
-                "linear-gradient(to right, rgba(23,21,18,0.44), rgba(23,21,18,0.12) 45%, transparent)",
+                "linear-gradient(to right, rgba(33,28,38,0.44), rgba(33,28,38,0.12) 45%, transparent)",
             }}
           />
           <div
-            className="absolute inset-x-0 bottom-0 h-20 border-t border-[#B99A62]/45"
+            className="absolute inset-x-0 bottom-0 h-20 border-t border-[#E8A0B5]/45"
             style={{
               background:
-                "linear-gradient(to top, rgba(23,21,18,0.58), transparent)",
+                "linear-gradient(to top, rgba(33,28,38,0.58), transparent)",
             }}
           />
         </div>
@@ -455,17 +453,17 @@ export function KageLoader({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-20"
       >
-        <div className="absolute inset-4 border border-[#B99A62]/50 sm:inset-7">
-          <span className="absolute -left-px -top-px h-5 w-5 border-l-[2.5px] border-t-[2.5px] border-[#F2E8D5]" />
-          <span className="absolute -right-px -top-px h-5 w-5 border-r-[2.5px] border-t-[2.5px] border-[#F2E8D5]" />
-          <span className="absolute -bottom-px -left-px h-5 w-5 border-b-[2.5px] border-l-[2.5px] border-[#F2E8D5]" />
-          <span className="absolute -bottom-px -right-px h-5 w-5 border-b-[2.5px] border-r-[2.5px] border-[#F2E8D5]" />
+        <div className="absolute inset-4 border border-[#E8A0B5]/50 sm:inset-7">
+          <span className="absolute -left-px -top-px h-5 w-5 border-l-[2.5px] border-t-[2.5px] border-[#F7F0E8]" />
+          <span className="absolute -right-px -top-px h-5 w-5 border-r-[2.5px] border-t-[2.5px] border-[#F7F0E8]" />
+          <span className="absolute -bottom-px -left-px h-5 w-5 border-b-[2.5px] border-l-[2.5px] border-[#F7F0E8]" />
+          <span className="absolute -bottom-px -right-px h-5 w-5 border-b-[2.5px] border-r-[2.5px] border-[#F7F0E8]" />
         </div>
 
         {AMBIENT_SPECKS.map((s) => (
           <span
             key={`${s.left}-${s.top}`}
-            className={`kage-ink-speck absolute rounded-full bg-[#F2E8D5]/45 ${s.size}`}
+            className={`kage-ink-speck absolute rounded-full bg-[#F7F0E8]/45 ${s.size}`}
             style={{
               left: s.left,
               top: s.top,
@@ -475,23 +473,36 @@ export function KageLoader({
           />
         ))}
 
-        <Image
-          src="/images/hero/maple-leaf-single.webp"
-          alt=""
-          width={180}
-          height={173}
-          className="kage-float-slow absolute left-[10%] top-[18%] h-auto w-9 rotate-[-24deg] opacity-75 drop-shadow-[2px_4px_0_rgba(23,21,18,0.45)] sm:w-12"
-        />
-        <Image
-          src="/images/hero/maple-leaf-single.webp"
-          alt=""
-          width={180}
-          height={173}
-          className="kage-float-slow absolute bottom-[18%] right-[11%] hidden h-auto w-10 rotate-[32deg] opacity-70 drop-shadow-[2px_4px_0_rgba(23,21,18,0.45)] sm:block"
-        />
+        {/* Delicate resting sakura petal accents matching the pink & violet curtains */}
+        <svg
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-hidden="true"
+          className="kage-float-slow absolute left-[10%] top-[18%] h-8 w-8 rotate-[-24deg] opacity-85 drop-shadow-[2px_3px_0_rgba(33,28,38,0.45)] sm:h-10 sm:w-10"
+        >
+          <path
+            d="M16 30 C4 22, 2 8, 12 2 L16 8 L20 2 C30 8, 28 22, 16 30 Z"
+            fill="#E8A0B5"
+            stroke="#211C26"
+            strokeWidth="1.2"
+          />
+        </svg>
+        <svg
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-hidden="true"
+          className="kage-float-slow absolute bottom-[18%] right-[11%] hidden h-9 w-9 rotate-[32deg] opacity-80 drop-shadow-[2px_3px_0_rgba(33,28,38,0.45)] sm:block"
+        >
+          <path
+            d="M16 30 C4 22, 2 8, 12 2 L16 8 L20 2 C30 8, 28 22, 16 30 Z"
+            fill="#C8B5E2"
+            stroke="#211C26"
+            strokeWidth="1.2"
+          />
+        </svg>
 
-        {/* Foreground drifting crimson maple leaves kept clear of centered portrait */}
-        {CURTAIN_LEAVES.map((leaf) => (
+        {/* Foreground drifting sakura petals kept clear of centered portrait */}
+        {CURTAIN_LEAVES.map((leaf, idx) => (
           <div
             key={`${leaf.left}-${leaf.delay}`}
             className={`kage-curtain-leaf pointer-events-none absolute top-0 ${leaf.width}`}
@@ -501,22 +512,28 @@ export function KageLoader({
               animationDelay: leaf.delay,
             }}
           >
-            <Image
-              src="/images/hero/maple-leaf-single.webp"
-              alt=""
-              width={180}
-              height={173}
-              className="h-auto w-full opacity-75 drop-shadow-[2px_3px_0_rgba(23,21,18,0.42)]"
+            <svg
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+              className="h-auto w-full opacity-85 drop-shadow-[2px_3px_0_rgba(33,28,38,0.4)]"
               style={{ transform: `rotate(${leaf.rot})` }}
-            />
+            >
+              <path
+                d="M16 30 C4 22, 2 8, 12 2 L16 8 L20 2 C30 8, 28 22, 16 30 Z"
+                fill={idx % 2 === 0 ? "#E8A0B5" : "#C8B5E2"}
+                stroke="#302630"
+                strokeWidth="1"
+              />
+            </svg>
           </div>
         ))}
 
         <div className="absolute inset-x-0 top-7 flex items-center justify-between px-8 sm:top-10 sm:px-12">
-          <span className="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-[#B99A62]">
+          <span className="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-[#E8A0B5]">
             ACT I {"//"} CURTAIN
           </span>
-          <span className="font-jp text-xs font-bold tracking-[0.3em] text-[#F2E8D5]/85">
+          <span className="font-jp text-xs font-bold tracking-[0.3em] text-[#F7F0E8]/85">
             影の幕
           </span>
         </div>
@@ -525,13 +542,13 @@ export function KageLoader({
       {/* Central Samurai Portrait Emblem, KAGE Typography & Real Progress */}
       <div
         ref={centerGroupRef}
-        className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-6 text-center text-[#F2E8D5] will-change-transform"
+        className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-6 text-center text-[#F7F0E8] will-change-transform"
       >
         {/* Ink-brush framed personal samurai portrait medallion */}
         <div className="relative flex items-center justify-center">
           <div
             ref={portraitRef}
-            className="relative h-32 w-32 overflow-hidden rounded-full border-[3px] border-[#B99A62] bg-[#171512] shadow-[0_0_0_4px_rgba(23,21,18,0.58),0_12px_28px_rgba(23,21,18,0.5)] sm:h-40 sm:w-40"
+            className="relative h-32 w-32 overflow-hidden rounded-full border-[3px] border-[#E8A0B5] bg-[#211C26] shadow-[0_0_0_4px_rgba(33,28,38,0.58),0_12px_28px_rgba(33,28,38,0.5)] sm:h-40 sm:w-40"
           >
             <Image
               src="/images/hero/tanishq-samurai.webp"
@@ -544,18 +561,18 @@ export function KageLoader({
           </div>
 
           {/* Small hanko seal anchored to lower-right corner of medallion */}
-          <div className="kage-tc-seal absolute -bottom-1 -right-2 flex h-11 w-11 items-center justify-center border-[2px] border-[#B99A62] bg-[#171512] shadow-[4px_4px_0_rgba(23,21,18,0.55)] sm:h-12 sm:w-12">
+          <div className="kage-tc-seal absolute -bottom-1 -right-2 flex h-11 w-11 items-center justify-center border-[2px] border-[#E8A0B5] bg-[#211C26] shadow-[4px_4px_0_rgba(33,28,38,0.55)] sm:h-12 sm:w-12">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-[2.5px] border border-[#F2E8D5]/50"
+              className="pointer-events-none absolute inset-[2.5px] border border-[#F7F0E8]/50"
             />
-            <span className="font-jp text-xl font-black leading-none text-[#F2E8D5] sm:text-2xl">
+            <span className="font-jp text-xl font-black leading-none text-[#F7F0E8] sm:text-2xl">
               影
             </span>
           </div>
         </div>
 
-        <p className="kage-tc-title mt-5 font-display text-[clamp(3.3rem,10vw,6rem)] leading-[0.86] tracking-[0.12em] pl-[0.12em] text-[#F2E8D5] drop-shadow-[0_6px_0_rgba(23,21,18,0.52)]">
+        <p className="kage-tc-title mt-5 font-display text-[clamp(3.3rem,10vw,6rem)] leading-[0.86] tracking-[0.12em] pl-[0.12em] text-[#F7F0E8] drop-shadow-[0_6px_0_rgba(33,28,38,0.52)]">
           KAGE
         </p>
 
@@ -568,7 +585,7 @@ export function KageLoader({
           <path
             ref={brushRef}
             d="M6 10C96 3 238 14 354 7"
-            stroke="#B99A62"
+            stroke="#E8A0B5"
             strokeWidth="4"
             strokeLinecap="round"
             pathLength="100"
@@ -578,22 +595,22 @@ export function KageLoader({
         </svg>
 
         <div className="kage-tc-sub mt-3 space-y-1.5">
-          <p className="font-ui text-base font-bold uppercase tracking-[0.34em] pl-[0.34em] text-[#F2E8D5] sm:text-lg">
+          <p className="font-ui text-base font-bold uppercase tracking-[0.34em] pl-[0.34em] text-[#F7F0E8] sm:text-lg">
             TANISHQ KALE
           </p>
-          <p className="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-[#B99A62]">
+          <p className="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-[#E8A0B5]">
             A JOURNEY IN CODE &amp; CREATIVITY
           </p>
         </div>
 
         <div className="mt-8 w-full max-w-[300px] sm:max-w-[360px]">
-          <div className="h-[3px] w-full overflow-hidden bg-[#F2E8D5]/22">
+          <div className="h-[3px] w-full overflow-hidden bg-[#F7F0E8]/22">
             <div
-              className="h-full origin-left bg-[#B99A62] transition-transform duration-300 ease-out"
+              className="h-full origin-left bg-[#E8A0B5] transition-transform duration-300 ease-out"
               style={{ transform: `scaleX(${progress / 100})` }}
             />
           </div>
-          <div className="mt-2.5 flex items-center justify-between font-ui text-xs font-semibold tracking-[0.14em] text-[#F2E8D5]/88 kage-tabular">
+          <div className="mt-2.5 flex items-center justify-between font-ui text-xs font-semibold tracking-[0.14em] text-[#F7F0E8]/88 kage-tabular">
             <span className="font-jp text-xs tracking-[0.24em]">
               {assetsReady ? "開演" : "読み込み中"}
             </span>

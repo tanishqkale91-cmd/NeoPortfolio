@@ -3,13 +3,15 @@
 export type KageSoundId =
   | "wooden-click"
   | "temple-bell"
+  | "wind-chime"
   | "bamboo-chime"
   | "sword-swish"
+  | "paper-unfold"
   | "curtain-open"
   | "section-transition";
 
 export interface OptionalAudioAsset {
-  id: KageSoundId | "japanese-wind" | "temple-atmosphere";
+  id: KageSoundId;
   path: string;
   available: boolean;
 }
@@ -17,16 +19,16 @@ export interface OptionalAudioAsset {
 /**
  * Expected optional MP3 asset slots under `public/audio/`.
  * All entries remain `available: false` until real recorded files are placed
- * in `public/audio/`, preventing broken 404 requests while using clean Web
- * Audio API procedural Japanese tonal synthesis as the active fallback.
+ * in `public/audio/`, preventing broken 404 requests while using refined Web
+ * Audio API interactive SFX synthesis as the active fallback.
  */
 export const OPTIONAL_AUDIO_ASSETS: readonly OptionalAudioAsset[] = [
-  { id: "japanese-wind", path: "/audio/ambience/japanese-wind.mp3", available: false },
-  { id: "temple-atmosphere", path: "/audio/ambience/temple-atmosphere.mp3", available: false },
   { id: "wooden-click", path: "/audio/interactions/wooden-click.mp3", available: false },
   { id: "temple-bell", path: "/audio/interactions/temple-bell.mp3", available: false },
+  { id: "wind-chime", path: "/audio/interactions/wind-chime.mp3", available: false },
   { id: "bamboo-chime", path: "/audio/interactions/bamboo-chime.mp3", available: false },
   { id: "sword-swish", path: "/audio/interactions/sword-swish.mp3", available: false },
+  { id: "paper-unfold", path: "/audio/interactions/paper-unfold.mp3", available: false },
   { id: "curtain-open", path: "/audio/transitions/curtain-open.mp3", available: false },
   { id: "section-transition", path: "/audio/transitions/section-transition.mp3", available: false },
 ] as const;
@@ -38,43 +40,47 @@ export interface SoundState {
 }
 
 const STORAGE_KEY = "kage-audio-pref";
-const DEBOUNCE_MS = 95;
+const DEBOUNCE_MS = 120;
 
+/**
+ * Refined interactive Japanese sound system (NO background music or drone loop).
+ * - Strictly OFF until the visitor enables sound explicitly.
+ * - Persists user preference in localStorage while safely waiting for a gesture
+ *   to unlock the Web Audio API context.
+ * - Ducking / voice cap prevents overlapping effects.
+ */
 class KageSoundManager {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
-  private ambienceGain: GainNode | null = null;
-  private ambienceSource: AudioBufferSourceNode | null = null;
+  private sfxBus: GainNode | null = null;
   private bufferCache = new Map<string, AudioBuffer>();
   private lastPlayed = new Map<string, number>();
+  private lastAnyPlayed = 0;
   private listeners = new Set<() => void>();
-  private visibilityBound = false;
   private enabled = false;
-  private volume = 0.45;
+  private volume = 0.35;
 
   constructor() {
     if (typeof window === "undefined") return;
     try {
-      const saved = window.sessionStorage.getItem(STORAGE_KEY);
+      const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved) as Partial<SoundState>;
         if (typeof parsed.volume === "number") {
           this.volume = Math.max(0, Math.min(1, parsed.volume));
         }
-        // Keep audio OFF until user interaction unlocks AudioContext cleanly.
-        if (parsed.enabled === true) {
-          this.enabled = false;
-        }
+        // Keep AudioContext locked OFF on fresh page load until a user gesture.
+        this.enabled = false;
       }
     } catch {
-      // Ignore storage access errors
+      // Ignore storage errors
     }
   }
 
   private persist(): void {
     if (typeof window === "undefined") return;
     try {
-      window.sessionStorage.setItem(
+      window.localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify({ enabled: this.enabled, volume: this.volume })
       );
@@ -102,22 +108,6 @@ class KageSoundManager {
     };
   }
 
-  private bindVisibility(): void {
-    if (this.visibilityBound || typeof document === "undefined") return;
-    this.visibilityBound = true;
-    document.addEventListener("visibilitychange", () => {
-      if (!this.ctx || !this.ambienceGain) return;
-      const now = this.ctx.currentTime;
-      if (document.hidden || !this.enabled) {
-        this.ambienceGain.gain.cancelScheduledValues(now);
-        this.ambienceGain.gain.setTargetAtTime(0, now, 0.08);
-      } else {
-        this.ambienceGain.gain.cancelScheduledValues(now);
-        this.ambienceGain.gain.setTargetAtTime(0.055 * this.volume, now, 0.25);
-      }
-    });
-  }
-
   private ensureContext(): AudioContext | null {
     if (typeof window === "undefined") return null;
     if (!this.ctx) {
@@ -129,8 +119,10 @@ class KageSoundManager {
       this.ctx = new AudioCtx();
       this.masterGain = this.ctx.createGain();
       this.masterGain.gain.value = this.volume;
+      this.sfxBus = this.ctx.createGain();
+      this.sfxBus.gain.value = 1;
+      this.sfxBus.connect(this.masterGain);
       this.masterGain.connect(this.ctx.destination);
-      this.bindVisibility();
     }
     if (this.ctx.state === "suspended") {
       void this.ctx.resume().catch(() => undefined);
@@ -138,76 +130,14 @@ class KageSoundManager {
     return this.ctx;
   }
 
-  private createNoiseBuffer(ctx: AudioContext, seconds = 3): AudioBuffer {
+  private createNoiseBuffer(ctx: AudioContext, seconds = 0.5): AudioBuffer {
     const length = Math.floor(ctx.sampleRate * seconds);
     const buf = ctx.createBuffer(1, length, ctx.sampleRate);
     const data = buf.getChannelData(0);
-    let lastOut = 0;
     for (let i = 0; i < length; i += 1) {
-      const white = Math.random() * 2 - 1;
-      // Soft brown-pink curve resembling distant wind rather than harsh static
-      data[i] = (lastOut + 0.025 * white) / 1.025;
-      lastOut = data[i];
-      data[i] *= 2.4;
+      data[i] = Math.random() * 2 - 1;
     }
     return buf;
-  }
-
-  private startAmbience(): void {
-    const ctx = this.ensureContext();
-    if (!ctx || !this.masterGain || this.ambienceSource || document.hidden) {
-      return;
-    }
-
-    const noise = ctx.createBufferSource();
-    noise.buffer = this.createNoiseBuffer(ctx, 4);
-    noise.loop = true;
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = "bandpass";
-    filter.frequency.value = 340;
-    filter.Q.value = 1.6;
-
-    // Gentle LFO swaying wind frequency
-    const lfo = ctx.createOscillator();
-    const lfoGain = ctx.createGain();
-    lfo.type = "sine";
-    lfo.frequency.value = 0.08;
-    lfoGain.gain.value = 120;
-    lfo.connect(lfoGain);
-    lfoGain.connect(filter.frequency);
-    lfo.start();
-
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0, ctx.currentTime);
-    gain.gain.setTargetAtTime(0.055, ctx.currentTime, 0.85);
-
-    noise.connect(filter);
-    filter.connect(gain);
-    gain.connect(this.masterGain);
-    noise.start();
-
-    this.ambienceSource = noise;
-    this.ambienceGain = gain;
-  }
-
-  private stopAmbience(): void {
-    if (this.ambienceSource && this.ctx && this.ambienceGain) {
-      const now = this.ctx.currentTime;
-      this.ambienceGain.gain.cancelScheduledValues(now);
-      this.ambienceGain.gain.setTargetAtTime(0, now, 0.06);
-      const src = this.ambienceSource;
-      this.ambienceSource = null;
-      this.ambienceGain = null;
-      window.setTimeout(() => {
-        try {
-          src.stop();
-          src.disconnect();
-        } catch {
-          // Already stopped
-        }
-      }, 220);
-    }
   }
 
   public setEnabled(next: boolean): void {
@@ -218,15 +148,11 @@ class KageSoundManager {
     if (next) {
       const ctx = this.ensureContext();
       if (ctx && this.masterGain) {
-        this.masterGain.gain.setTargetAtTime(this.volume, ctx.currentTime, 0.05);
+        this.masterGain.gain.setTargetAtTime(this.volume, ctx.currentTime, 0.04);
       }
-      this.startAmbience();
-      this.play("bamboo-chime");
-    } else {
-      this.stopAmbience();
-      if (this.ctx && this.masterGain) {
-        this.masterGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.04);
-      }
+      this.play("wind-chime", true);
+    } else if (this.ctx && this.masterGain) {
+      this.masterGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.03);
     }
     this.emit();
   }
@@ -247,8 +173,7 @@ class KageSoundManager {
 
   private async tryPlayAsset(id: KageSoundId, ctx: AudioContext): Promise<boolean> {
     const entry = OPTIONAL_AUDIO_ASSETS.find((a) => a.id === id);
-    if (!entry || !entry.available || !this.masterGain) return false;
-
+    if (!entry || !entry.available || !this.sfxBus) return false;
     try {
       let buffer = this.bufferCache.get(entry.path);
       if (!buffer) {
@@ -260,7 +185,7 @@ class KageSoundManager {
       }
       const src = ctx.createBufferSource();
       src.buffer = buffer;
-      src.connect(this.masterGain);
+      src.connect(this.sfxBus);
       src.start();
       return true;
     } catch {
@@ -268,22 +193,22 @@ class KageSoundManager {
     }
   }
 
-  /**
-   * Plays a restrained Japanese-inspired sound effect strictly when the user
-   * has explicitly enabled sound and the tab is visible.
-   */
-  public play(id: KageSoundId): void {
+  public play(id: KageSoundId, force = false): void {
     if (!this.enabled || typeof window === "undefined" || document.hidden) {
       return;
     }
 
     const nowMs = performance.now();
     const prev = this.lastPlayed.get(id) ?? 0;
-    if (nowMs - prev < DEBOUNCE_MS) return;
+    const minCooldown = id === "wooden-click" ? 150 : DEBOUNCE_MS;
+    if (!force && (nowMs - prev < minCooldown || nowMs - this.lastAnyPlayed < 75)) {
+      return;
+    }
     this.lastPlayed.set(id, nowMs);
+    this.lastAnyPlayed = nowMs;
 
     const ctx = this.ensureContext();
-    if (!ctx || !this.masterGain) return;
+    if (!ctx || !this.sfxBus) return;
 
     const entry = OPTIONAL_AUDIO_ASSETS.find((a) => a.id === id);
     if (entry?.available) {
@@ -297,38 +222,38 @@ class KageSoundManager {
   }
 
   private synthesize(id: KageSoundId, ctx: AudioContext): void {
-    if (!this.masterGain) return;
+    if (!this.sfxBus) return;
     const t = ctx.currentTime;
 
     switch (id) {
       case "wooden-click": {
-        // Warm hyoshigi / wooden clack transient
+        // Subtle traditional hyoshigi / hinoki wood tap
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         const filter = ctx.createBiquadFilter();
         osc.type = "triangle";
-        osc.frequency.setValueAtTime(980, t);
-        osc.frequency.exponentialRampToValueAtTime(420, t + 0.045);
+        osc.frequency.setValueAtTime(920, t);
+        osc.frequency.exponentialRampToValueAtTime(380, t + 0.036);
         filter.type = "bandpass";
-        filter.frequency.value = 1150;
-        filter.Q.value = 3.2;
+        filter.frequency.value = 1100;
+        filter.Q.value = 3.6;
         gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(0.28, t + 0.004);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
+        gain.gain.linearRampToValueAtTime(0.18, t + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
         osc.connect(filter);
         filter.connect(gain);
-        gain.connect(this.masterGain);
+        gain.connect(this.sfxBus);
         osc.start(t);
-        osc.stop(t + 0.07);
+        osc.stop(t + 0.06);
         break;
       }
 
       case "temple-bell": {
-        // Soft inharmonic orin singing-bowl harmonics
+        // Soft orin singing-bowl harmonics on loading / journey accent
         const partials = [
-          { freq: 392, amp: 0.22, dur: 2.1 },
-          { freq: 794, amp: 0.1, dur: 1.5 },
-          { freq: 1188, amp: 0.06, dur: 1.0 },
+          { freq: 396, amp: 0.19, dur: 1.9 },
+          { freq: 798, amp: 0.085, dur: 1.3 },
+          { freq: 1196, amp: 0.045, dur: 0.9 },
         ];
         partials.forEach((p) => {
           const osc = ctx.createOscillator();
@@ -336,102 +261,96 @@ class KageSoundManager {
           osc.type = "sine";
           osc.frequency.setValueAtTime(p.freq, t);
           gain.gain.setValueAtTime(0.001, t);
-          gain.gain.linearRampToValueAtTime(p.amp, t + 0.015);
+          gain.gain.linearRampToValueAtTime(p.amp, t + 0.012);
           gain.gain.exponentialRampToValueAtTime(0.001, t + p.dur);
           osc.connect(gain);
-          gain.connect(this.masterGain!);
+          gain.connect(this.sfxBus!);
           osc.start(t);
-          osc.stop(t + p.dur + 0.04);
+          osc.stop(t + p.dur + 0.03);
         });
         break;
       }
 
-      case "bamboo-chime": {
-        // Delicate pentatonic bamboo note (D5)
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(587.33, t);
-        osc.frequency.exponentialRampToValueAtTime(578, t + 0.42);
-        gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(0.2, t + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
-        osc.connect(gain);
-        gain.connect(this.masterGain);
-        osc.start(t);
-        osc.stop(t + 0.58);
+      case "wind-chime":
+      case "bamboo-chime":
+      case "section-transition": {
+        // Delicate Japanese glass furin wind-chime harmonic shimmer
+        const notes = id === "bamboo-chime" ? [587.33] : [1174.66, 1567.98];
+        notes.forEach((freq, i) => {
+          const start = t + i * 0.07;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.11 / (i + 1), start + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.72);
+          osc.connect(gain);
+          gain.connect(this.sfxBus!);
+          osc.start(start);
+          osc.stop(start + 0.75);
+        });
         break;
       }
 
       case "sword-swish": {
-        // Restrained metallic shing + filtered air sweep
+        // Restrained metallic katana whisper
         const noise = ctx.createBufferSource();
-        noise.buffer = this.createNoiseBuffer(ctx, 0.35);
+        noise.buffer = this.createNoiseBuffer(ctx, 0.3);
         const filter = ctx.createBiquadFilter();
         filter.type = "bandpass";
-        filter.frequency.setValueAtTime(600, t);
-        filter.frequency.exponentialRampToValueAtTime(4200, t + 0.14);
-        filter.frequency.exponentialRampToValueAtTime(1400, t + 0.28);
-        filter.Q.value = 2.6;
+        filter.frequency.setValueAtTime(900, t);
+        filter.frequency.exponentialRampToValueAtTime(4800, t + 0.12);
+        filter.frequency.exponentialRampToValueAtTime(1600, t + 0.25);
+        filter.Q.value = 3.2;
         const nGain = ctx.createGain();
         nGain.gain.setValueAtTime(0.001, t);
-        nGain.gain.linearRampToValueAtTime(0.24, t + 0.05);
-        nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+        nGain.gain.linearRampToValueAtTime(0.16, t + 0.04);
+        nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
         noise.connect(filter);
         filter.connect(nGain);
-        nGain.connect(this.masterGain);
+        nGain.connect(this.sfxBus);
         noise.start(t);
-        noise.stop(t + 0.32);
+        noise.stop(t + 0.28);
 
         const ring = ctx.createOscillator();
         const rGain = ctx.createGain();
-        ring.type = "triangle";
-        ring.frequency.setValueAtTime(2480, t + 0.03);
-        ring.frequency.exponentialRampToValueAtTime(1820, t + 0.34);
-        rGain.gain.setValueAtTime(0.001, t + 0.03);
-        rGain.gain.linearRampToValueAtTime(0.045, t + 0.06);
-        rGain.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+        ring.type = "sine";
+        ring.frequency.setValueAtTime(2640, t + 0.025);
+        ring.frequency.exponentialRampToValueAtTime(1920, t + 0.3);
+        rGain.gain.setValueAtTime(0.001, t + 0.025);
+        rGain.gain.linearRampToValueAtTime(0.032, t + 0.05);
+        rGain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
         ring.connect(rGain);
-        rGain.connect(this.masterGain);
-        ring.start(t + 0.03);
-        ring.stop(t + 0.38);
+        rGain.connect(this.sfxBus);
+        ring.start(t + 0.025);
+        ring.stop(t + 0.34);
         break;
       }
 
+      case "paper-unfold":
       case "curtain-open": {
-        // Low cloth glide + soft harmonic bell
+        // Crisp washi-paper unfolding rustle (filtered high-mid noise bursts)
         const noise = ctx.createBufferSource();
-        noise.buffer = this.createNoiseBuffer(ctx, 0.9);
+        noise.buffer = this.createNoiseBuffer(ctx, 0.45);
         const filter = ctx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(520, t);
-        filter.frequency.exponentialRampToValueAtTime(180, t + 0.78);
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1850, t);
+        filter.frequency.exponentialRampToValueAtTime(3200, t + 0.16);
+        filter.frequency.exponentialRampToValueAtTime(1250, t + 0.36);
+        filter.Q.value = 1.4;
         const nGain = ctx.createGain();
         nGain.gain.setValueAtTime(0.001, t);
-        nGain.gain.linearRampToValueAtTime(0.2, t + 0.14);
-        nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.82);
+        nGain.gain.linearRampToValueAtTime(0.14, t + 0.05);
+        nGain.gain.exponentialRampToValueAtTime(0.03, t + 0.18);
+        nGain.gain.linearRampToValueAtTime(0.12, t + 0.24);
+        nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
         noise.connect(filter);
         filter.connect(nGain);
-        nGain.connect(this.masterGain);
+        nGain.connect(this.sfxBus);
         noise.start(t);
-        noise.stop(t + 0.85);
-        this.synthesize("temple-bell", ctx);
-        break;
-      }
-
-      case "section-transition": {
-        // Soft brush breeze + gentle pentatonic fifth
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(440, t);
-        gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(0.11, t + 0.06);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
-        osc.connect(gain);
-        gain.connect(this.masterGain);
-        osc.start(t);
-        osc.stop(t + 0.48);
+        noise.stop(t + 0.42);
+        if (id === "curtain-open") this.synthesize("temple-bell", ctx);
         break;
       }
     }

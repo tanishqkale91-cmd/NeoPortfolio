@@ -29,7 +29,7 @@ export function SectionStamp({
       className={cn(
         "flex flex-wrap items-center gap-3 type-meta",
         align === "center" && "justify-center",
-        isDark ? "text-[#E6DAC4]" : "text-[#524B42]",
+        isDark ? "text-[#EFE5DB]" : "text-[#564959]",
         className
       )}
     >
@@ -37,10 +37,10 @@ export function SectionStamp({
         kanji={kanji}
         size="sm"
         variant="vermilion"
-        className="h-8 w-8 text-base shadow-[2px_2px_0_#171512]"
+        className="h-8 w-8 text-base shadow-[2px_2px_0_#211C26]"
       />
       <span
-        className="inline-block h-[1.5px] w-7 bg-[#C8322B]"
+        className="inline-block h-[1.5px] w-7 bg-[#7654A8]"
         aria-hidden="true"
       />
       <span className="kage-tabular">

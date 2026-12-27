@@ -78,7 +78,7 @@ export function ContributionHeatmap({ data }: ContributionHeatmapProps) {
                 <span
                   key={`${month.label}-${month.weekIndex}`}
                   style={{ gridColumnStart: month.weekIndex + 1 }}
-                  className="col-span-3 truncate font-ui text-[9.5px] font-semibold uppercase tracking-[0.04em] text-[#756B5D]"
+                  className="col-span-3 truncate font-ui text-[9.5px] font-semibold uppercase tracking-[0.04em] text-[#564959]"
                 >
                   {month.label}
                 </span>
@@ -89,7 +89,7 @@ export function ContributionHeatmap({ data }: ContributionHeatmapProps) {
           {/* Weekday axis + 53-week archival ink grid */}
           <div className="grid grid-cols-[24px_1fr] gap-1.5">
             {/* Weekday labels */}
-            <div className="grid grid-rows-7 gap-[2px] pr-0.5 text-right font-ui text-[9.5px] font-semibold text-[#756B5D]">
+            <div className="grid grid-rows-7 gap-[2px] pr-0.5 text-right font-ui text-[9.5px] font-semibold text-[#564959]">
               {Array.from({ length: 7 }, (_, rowIdx) => {
                 const match = WEEKDAY_LABELS.find((w) => w.idx === rowIdx);
                 return (
@@ -159,10 +159,10 @@ export function ContributionHeatmap({ data }: ContributionHeatmapProps) {
                         className={cn(
                           "aspect-square w-full border transition-[transform,border-color,box-shadow] duration-150 focus-visible:z-20 focus-visible:outline-none",
                           isSelected
-                            ? "z-20 scale-[1.28] border-[#171512] shadow-[0_0_0_1px_#F1E7D3]"
+                            ? "z-20 scale-[1.28] border-[#211C26] shadow-[0_0_0_1px_#F7F0E8]"
                             : day.level === 0
-                              ? "border-[#171512]/10 hover:z-10 hover:scale-[1.22] hover:border-[#171512]"
-                              : "border-[#171512]/22 hover:z-10 hover:scale-[1.22] hover:border-[#171512]"
+                              ? "border-[#211C26]/10 hover:z-10 hover:scale-[1.22] hover:border-[#211C26]"
+                              : "border-[#211C26]/22 hover:z-10 hover:scale-[1.22] hover:border-[#211C26]"
                         )}
                       />
                     );
@@ -175,14 +175,14 @@ export function ContributionHeatmap({ data }: ContributionHeatmapProps) {
       </div>
 
       {/* Selected date summary strip for comfortable touch inspection on mobile */}
-      <div className="mt-2 flex min-h-[20px] items-center justify-between gap-2 text-[#756B5D] sm:hidden">
+      <div className="mt-2 flex min-h-[20px] items-center justify-between gap-2 text-[#564959] sm:hidden">
         <span className="font-ui text-[10px] font-medium">
           {hovered?.day
             ? `${formatReadableDate(hovered.day.date)} · ${hovered.day.count} ${unit}${hovered.day.count === 1 ? "" : "s"}`
             : "Tap any square to inspect date"}
         </span>
         {hovered?.day && (
-          <span className="font-jp text-[11px] font-bold text-[#B8322A]">
+          <span className="font-jp text-[11px] font-bold text-[#7654A8]">
             {INTENSITY_LABELS[hovered.day.level].kanji}
           </span>
         )}

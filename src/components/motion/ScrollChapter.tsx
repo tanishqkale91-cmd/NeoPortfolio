@@ -86,7 +86,7 @@ export function ScrollChapter({
         <div
           ref={ruleRef}
           aria-hidden="true"
-          className="h-[2.5px] w-full origin-left bg-[#171512]"
+          className="h-[2.5px] w-full origin-left bg-[#211C26]"
         />
       )}
       {children}

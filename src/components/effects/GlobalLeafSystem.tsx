@@ -3,172 +3,327 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-type MotionPattern = "float" | "wind" | "gust" | "tumble";
-type LeafVariant = 0 | 1 | 2; // 0: original vermilion, 1: deep crimson, 2: muted autumn gold
+type LayerKind = "back" | "mid" | "front";
+type ParticleKind = "petal" | "cluster" | "pollen";
 
-interface LeafParticle {
-  layer: "back" | "front";
-  pattern: MotionPattern;
-  variant: LeafVariant;
-  isPetal: boolean;
+interface SakuraParticle {
+  layer: LayerKind;
+  kind: ParticleKind;
+  colorIdx: number;
   x: number;
   y: number;
   size: number;
   vx: number;
   vy: number;
-  rotation: number;
+  rot: number;
   vRot: number;
   swayAmp: number;
   swayFreq: number;
   swayPhase: number;
   flipPhase: number;
   flipSpeed: number;
+  tiltPhase: number;
+  tiltSpeed: number;
   opacity: number;
+  scalePulse: number;
 }
 
-const LEAF_SRC = "/images/hero/maple-leaf-single.webp";
+const SAKURA_COLORS = [
+  "#F7DCE5", // Pale Sakura
+  "#E8A0B5", // Cherry Blossom
+  "#D77D9B", // Deep Sakura
+  "#C76B8C", // Muted Rose
+  "#C8B5E2", // Lavender Pink
+  "#A88BC9", // Soft Violet
+] as const;
 
 function rand(min: number, max: number): number {
   return min + Math.random() * (max - min);
 }
 
 /**
- * Generates tinted offscreen leaf sprites so every particle uses the real
- * illustrated maple leaf asset with subtle palette-locked color variation.
+ * Draws a single curved, notched sakura petal onto an offscreen canvas ONCE
+ * with subtle radial blush lighting, delicate center vein, and optional soft
+ * depth-of-field blur halo (far cheaper than per-frame Canvas blur filters).
  */
-function buildLeafSprites(img: HTMLImageElement): HTMLCanvasElement[] {
-  const tints: Array<{ color: string; alpha: number }> = [
-    { color: "#C8322B", alpha: 0.0 },
-    { color: "#8F2825", alpha: 0.42 },
-    { color: "#B99A62", alpha: 0.34 },
-  ];
+function makePetalSprite(hex: string, blurred: boolean): HTMLCanvasElement {
+  const s = 64;
+  const c = document.createElement("canvas");
+  c.width = s;
+  c.height = s;
+  const ctx = c.getContext("2d");
+  if (!ctx) return c;
 
-  const baseW = 96;
-  const baseH = Math.round((img.naturalHeight / img.naturalWidth) * baseW) || 92;
+  ctx.save();
+  ctx.translate(s / 2, s / 2);
 
-  return tints.map(({ color, alpha }) => {
-    const c = document.createElement("canvas");
-    c.width = baseW;
-    c.height = baseH;
-    const ctx = c.getContext("2d");
-    if (!ctx) return c;
+  if (blurred) {
+    ctx.shadowColor = hex;
+    ctx.shadowBlur = 9;
+  }
 
-    ctx.drawImage(img, 0, 0, baseW, baseH);
-    if (alpha > 0) {
-      ctx.globalCompositeOperation = "source-atop";
-      ctx.fillStyle = color;
-      ctx.globalAlpha = alpha;
-      ctx.fillRect(0, 0, baseW, baseH);
-      ctx.globalAlpha = 1;
-      ctx.globalCompositeOperation = "source-over";
-    }
-    return c;
-  });
+  // Elongated, slightly curved sakura petal silhouette with authentic cleft tip
+  ctx.beginPath();
+  ctx.moveTo(0, 20);
+  ctx.bezierCurveTo(-15, 10, -17, -12, -5.5, -21);
+  ctx.lineTo(0, -13);
+  ctx.lineTo(5.5, -21);
+  ctx.bezierCurveTo(17, -12, 15, 10, 0, 20);
+  ctx.closePath();
+
+  const grad = ctx.createRadialGradient(-3, -6, 2, 0, 4, 24);
+  grad.addColorStop(0, "rgba(255, 248, 251, 0.92)");
+  grad.addColorStop(0.42, hex);
+  grad.addColorStop(1, hex);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  if (!blurred) {
+    ctx.strokeStyle = "rgba(48, 38, 48, 0.16)";
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+
+    // Subtle mid-vein highlight for handcrafted illustration feel
+    ctx.beginPath();
+    ctx.moveTo(0, 14);
+    ctx.quadraticCurveTo(1, 0, 0, -9);
+    ctx.strokeStyle = "rgba(255, 250, 252, 0.55)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  ctx.restore();
+  return c;
 }
 
-function createLeaf(
-  layer: "back" | "front",
+/**
+ * Draws a five-petal cherry blossom flower cluster onto an offscreen canvas.
+ */
+function makeClusterSprite(hex: string): HTMLCanvasElement {
+  const s = 96;
+  const c = document.createElement("canvas");
+  c.width = s;
+  c.height = s;
+  const ctx = c.getContext("2d");
+  if (!ctx) return c;
+
+  ctx.save();
+  ctx.translate(s / 2, s / 2);
+
+  for (let i = 0; i < 5; i++) {
+    ctx.save();
+    ctx.rotate((Math.PI * 2 * i) / 5);
+    ctx.translate(0, -16);
+
+    ctx.beginPath();
+    ctx.moveTo(0, 13);
+    ctx.bezierCurveTo(-11, 6, -12, -9, -4, -15);
+    ctx.lineTo(0, -10);
+    ctx.lineTo(4, -15);
+    ctx.bezierCurveTo(12, -9, 11, 6, 0, 13);
+    ctx.closePath();
+
+    const grad = ctx.createRadialGradient(0, 4, 1, 0, -4, 18);
+    grad.addColorStop(0, "rgba(255, 245, 249, 0.96)");
+    grad.addColorStop(0.55, hex);
+    grad.addColorStop(1, hex);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(48, 38, 48, 0.14)";
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Soft violet-gold stamen center dots
+  ctx.fillStyle = "rgba(118, 84, 168, 0.58)";
+  for (let i = 0; i < 6; i++) {
+    const a = (Math.PI * 2 * i) / 6;
+    ctx.beginPath();
+    ctx.arc(Math.cos(a) * 5.2, Math.sin(a) * 5.2, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.restore();
+  return c;
+}
+
+/**
+ * Draws a soft luminous pollen mote sprite (zero per-frame gradient allocs).
+ */
+function makePollenSprite(): HTMLCanvasElement {
+  const s = 24;
+  const c = document.createElement("canvas");
+  c.width = s;
+  c.height = s;
+  const ctx = c.getContext("2d");
+  if (!ctx) return c;
+  const g = ctx.createRadialGradient(12, 12, 1, 12, 12, 11);
+  g.addColorStop(0, "rgba(247, 220, 229, 0.92)");
+  g.addColorStop(0.45, "rgba(200, 181, 226, 0.42)");
+  g.addColorStop(1, "rgba(200, 181, 226, 0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, s, s);
+  return c;
+}
+
+function createParticle(
+  layer: LayerKind,
+  kind: ParticleKind,
   width: number,
   height: number,
-  initialScatter: boolean
-): LeafParticle {
-  const isFront = layer === "front";
-  const r = Math.random();
-  const pattern: MotionPattern = isFront
-    ? r < 0.5
-      ? "float"
-      : "wind"
-    : r < 0.36
-      ? "float"
-      : r < 0.64
-        ? "wind"
-        : r < 0.84
-          ? "tumble"
-          : "gust";
-
-  // Petals appear sparsely in the back depth layer for atmospheric nuance
-  const isPetal = !isFront && Math.random() < 0.16;
-  const variant = (Math.floor(Math.random() * 3) as LeafVariant) ?? 0;
+  scatter: boolean
+): SakuraParticle {
+  const colorIdx = Math.floor(Math.random() * SAKURA_COLORS.length);
+  const edge = Math.random();
 
   let x = 0;
   let y = 0;
-
-  if (isFront) {
-    // Strictly bias foreground leaves to narrow outer viewport gutters so text stays 100% clear
-    const gutter = Math.min(62, Math.max(36, width * 0.045));
-    const onLeft = Math.random() < 0.38;
-    x = onLeft ? rand(-12, gutter) : rand(width - gutter, width + 12);
-    y = initialScatter ? rand(height * 0.14, height * 0.92) : rand(-64, -24);
-  } else if (initialScatter) {
+  if (scatter) {
     x = rand(-40, width + 40);
     y = rand(-40, height + 40);
+  } else if (edge < 0.62) {
+    x = rand(-60, width + 60);
+    y = rand(-90, -24);
+  } else if (edge < 0.84) {
+    x = -64;
+    y = rand(-20, height * 0.68);
   } else {
-    // Enter from top, top-left, or right/left edges organically
-    const edge = Math.random();
-    if (edge < 0.66) {
-      x = rand(-30, width + 30);
-      y = rand(-72, -24);
-    } else if (edge < 0.84) {
-      x = -48;
-      y = rand(-20, height * 0.68);
-    } else {
-      x = width + 48;
-      y = rand(-20, height * 0.55);
-    }
+    x = width + 64;
+    y = rand(-20, height * 0.55);
   }
 
-  const size = isPetal
-    ? rand(7, 11)
-    : isFront
-      ? rand(26, 38)
-      : rand(14, 28);
+  if (kind === "pollen") {
+    return {
+      layer: "back",
+      kind,
+      colorIdx,
+      x,
+      y,
+      size: rand(5, 11),
+      vx: rand(-6, 12),
+      vy: rand(-9, 6),
+      rot: 0,
+      vRot: 0,
+      swayAmp: rand(12, 26),
+      swayFreq: rand(0.35, 0.75),
+      swayPhase: rand(0, Math.PI * 2),
+      flipPhase: rand(0, Math.PI * 2),
+      flipSpeed: rand(0.5, 1.1),
+      tiltPhase: 0,
+      tiltSpeed: 0,
+      opacity: rand(0.28, 0.58),
+      scalePulse: rand(0.08, 0.2),
+    };
+  }
 
-  const speedScale =
-    pattern === "gust"
-      ? 1.55
-      : pattern === "wind"
-        ? 1.18
-        : pattern === "tumble"
-          ? 0.92
-          : 0.68;
+  if (kind === "cluster") {
+    return {
+      layer: "mid",
+      kind,
+      colorIdx: Math.random() < 0.7 ? Math.floor(Math.random() * 3) : 4,
+      x,
+      y,
+      size: rand(24, 38),
+      vx: rand(10, 26),
+      vy: rand(18, 30),
+      rot: rand(0, Math.PI * 2),
+      vRot: rand(-0.6, 0.6),
+      swayAmp: rand(18, 36),
+      swayFreq: rand(0.45, 0.85),
+      swayPhase: rand(0, Math.PI * 2),
+      flipPhase: rand(0, Math.PI * 2),
+      flipSpeed: rand(0.35, 0.7),
+      tiltPhase: rand(0, Math.PI * 2),
+      tiltSpeed: rand(0.4, 0.8),
+      opacity: rand(0.52, 0.78),
+      scalePulse: rand(0.03, 0.07),
+    };
+  }
 
-  const baseVx =
-    pattern === "wind" || pattern === "gust"
-      ? rand(18, 42) * (Math.random() < 0.22 ? -0.75 : 1)
-      : rand(-8, 12);
+  // Individual sakura petal tuned strictly per depth layer
+  if (layer === "back") {
+    return {
+      layer,
+      kind,
+      colorIdx,
+      x,
+      y,
+      size: rand(8, 13.5),
+      vx: rand(6, 18),
+      vy: rand(11, 22),
+      rot: rand(0, Math.PI * 2),
+      vRot: rand(-0.8, 0.8),
+      swayAmp: rand(12, 26),
+      swayFreq: rand(0.35, 0.8),
+      swayPhase: rand(0, Math.PI * 2),
+      flipPhase: rand(0, Math.PI * 2),
+      flipSpeed: rand(0.55, 1.35),
+      tiltPhase: rand(0, Math.PI * 2),
+      tiltSpeed: rand(0.3, 0.75),
+      opacity: rand(0.26, 0.44),
+      scalePulse: rand(0.02, 0.06),
+    };
+  }
 
+  if (layer === "mid") {
+    return {
+      layer,
+      kind,
+      colorIdx,
+      x,
+      y,
+      size: rand(13.5, 22),
+      vx: rand(12, 28),
+      vy: rand(20, 36),
+      rot: rand(0, Math.PI * 2),
+      vRot: rand(-1.35, 1.35),
+      swayAmp: rand(20, 42),
+      swayFreq: rand(0.5, 1.05),
+      swayPhase: rand(0, Math.PI * 2),
+      flipPhase: rand(0, Math.PI * 2),
+      flipSpeed: rand(0.9, 2.0),
+      tiltPhase: rand(0, Math.PI * 2),
+      tiltSpeed: rand(0.5, 1.2),
+      opacity: rand(0.46, 0.74),
+      scalePulse: rand(0.03, 0.07),
+    };
+  }
+
+  // Layer 3 — Foreground macro depth-of-field petals
   return {
-    layer,
-    pattern,
-    variant,
-    isPetal,
+    layer: "front",
+    kind,
+    colorIdx: Math.random() < 0.72 ? Math.floor(Math.random() * 4) : 4 + (Math.random() < 0.5 ? 0 : 1),
     x,
     y,
-    size,
-    vx: baseVx * speedScale,
-    vy: (isFront ? rand(24, 42) : rand(16, 34)) * speedScale,
-    rotation: rand(0, Math.PI * 2),
-    vRot: rand(-1.05, 1.05) * (pattern === "tumble" ? 1.7 : 0.8),
-    swayAmp: pattern === "float" ? rand(18, 34) : rand(10, 22),
-    swayFreq: rand(0.45, 1.15),
+    size: rand(25, 42),
+    vx: rand(22, 44),
+    vy: rand(34, 58),
+    rot: rand(0, Math.PI * 2),
+    vRot: rand(-1.85, 1.85),
+    swayAmp: rand(28, 56),
+    swayFreq: rand(0.55, 1.15),
     swayPhase: rand(0, Math.PI * 2),
     flipPhase: rand(0, Math.PI * 2),
-    flipSpeed: pattern === "tumble" ? rand(1.6, 2.8) : rand(0.5, 1.2),
-    opacity: isPetal
-      ? rand(0.16, 0.28)
-      : isFront
-        ? rand(0.32, 0.52)
-        : rand(0.18, 0.38),
+    flipSpeed: rand(1.1, 2.4),
+    tiltPhase: rand(0, Math.PI * 2),
+    tiltSpeed: rand(0.65, 1.45),
+    opacity: rand(0.32, 0.56),
+    scalePulse: rand(0.04, 0.08),
   };
 }
 
 /**
- * Persistent full-viewport falling autumn maple leaf & petal system.
- * Uses two lightweight fixed canvases (back depth behind content, sparse
- * margin-biased foreground leaves) driven by one requestAnimationFrame loop
- * with zero React re-renders per frame.
+ * Persistent 3-layer Japanese Sakura particle atmosphere spanning the entire
+ * portfolio (Hero → About → Arsenal → Projects → Activity → Experience →
+ * Contact → Footer).
+ *
+ * Uses pre-rendered offscreen Canvas sprites + 1 shared rAF loop across just
+ * 2 fixed <canvas> layers for smooth 60 FPS even on modest laptops.
  */
 export function GlobalLeafSystem({ active = true }: { active?: boolean }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
   const backCanvasRef = useRef<HTMLCanvasElement>(null);
   const frontCanvasRef = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
@@ -177,11 +332,19 @@ export function GlobalLeafSystem({ active = true }: { active?: boolean }) {
     if (!active) return;
     const backCanvas = backCanvasRef.current;
     const frontCanvas = frontCanvasRef.current;
+    const wrap = wrapRef.current;
     if (!backCanvas || !frontCanvas) return;
 
     const backCtx = backCanvas.getContext("2d");
     const frontCtx = frontCanvas.getContext("2d");
     if (!backCtx || !frontCtx) return;
+
+    // Pre-render offscreen gradient sprites once per session
+    const backSprites = SAKURA_COLORS.map((hex) => makePetalSprite(hex, true));
+    const midSprites = SAKURA_COLORS.map((hex) => makePetalSprite(hex, false));
+    const frontSprites = SAKURA_COLORS.map((hex) => makePetalSprite(hex, true));
+    const clusterSprites = SAKURA_COLORS.map((hex) => makeClusterSprite(hex));
+    const pollenSprite = makePollenSprite();
 
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -206,130 +369,140 @@ export function GlobalLeafSystem({ active = true }: { active?: boolean }) {
 
     resize();
 
-    const isMobile = width < 768;
-    const backCount = isMobile ? 8 : 18;
-    const frontCount = isMobile ? 0 : 4;
+    const tier =
+      width >= 1200 ? "desktop" : width >= 768 ? "tablet" : "mobile";
 
-    const leaves: LeafParticle[] = [
-      ...Array.from({ length: backCount }, () =>
-        createLeaf("back", width, height, true)
+    const counts =
+      tier === "desktop"
+        ? { back: 70, mid: 48, front: 18, cluster: 10, pollen: 18 }
+        : tier === "tablet"
+          ? { back: 44, mid: 34, front: 10, cluster: 6, pollen: 12 }
+          : { back: 22, mid: 16, front: 4, cluster: 3, pollen: 8 };
+
+    const particles: SakuraParticle[] = [
+      ...Array.from({ length: counts.pollen }, () =>
+        createParticle("back", "pollen", width, height, true)
       ),
-      ...Array.from({ length: frontCount }, () =>
-        createLeaf("front", width, height, true)
+      ...Array.from({ length: counts.back }, () =>
+        createParticle("back", "petal", width, height, true)
+      ),
+      ...Array.from({ length: counts.mid }, () =>
+        createParticle("mid", "petal", width, height, true)
+      ),
+      ...Array.from({ length: counts.cluster }, () =>
+        createParticle("mid", "cluster", width, height, true)
+      ),
+      ...Array.from({ length: counts.front }, () =>
+        createParticle("front", "petal", width, height, true)
       ),
     ];
 
-    let sprites: HTMLCanvasElement[] | null = null;
-    const img = new Image();
-    img.src = LEAF_SRC;
-    img.onload = () => {
-      sprites = buildLeafSprites(img);
-      if (reduced) renderFrame(0, 0);
-    };
+    if (wrap) {
+      wrap.dataset.sakuraCount = String(particles.length);
+      wrap.dataset.sakuraLayers = "3";
+    }
 
-    const drawLeaf = (ctx: CanvasRenderingContext2D, p: LeafParticle, t: number) => {
-      const flip = 0.28 + Math.abs(Math.cos(p.flipPhase)) * 0.72;
-      const swayTilt = Math.sin(t * p.swayFreq + p.swayPhase) * 0.18;
+    // Track gentle section-aware density multiplier without React state updates
+    let densityBoost = 1;
+    const syncDensity = () => {
+      const y = window.scrollY;
+      const docH = Math.max(document.documentElement.scrollHeight - height, 1);
+      const ratio = y / docH;
+      // Richest inside Hero (top) and Contact (near bottom); slightly calmer over dense text
+      if (y < height * 0.85) densityBoost = 1.0;
+      else if (ratio > 0.78) densityBoost = 0.94;
+      else densityBoost = 0.76;
+    };
+    syncDensity();
+    window.addEventListener("scroll", syncDensity, { passive: true });
+
+    const drawParticle = (
+      ctx: CanvasRenderingContext2D,
+      p: SakuraParticle,
+      t: number
+    ) => {
+      let alpha = p.opacity * densityBoost;
+
+      // Soften foreground macro petals gently across the middle reading band
+      if (p.layer === "front") {
+        const edgeDist = Math.min(p.x, width - p.x) / Math.max(width, 1);
+        if (edgeDist > 0.16 && window.scrollY > height * 0.65) {
+          alpha *= 0.42;
+        }
+      }
+
+      if (alpha < 0.02) return;
+
+      const scaleX = 0.34 + Math.abs(Math.cos(p.flipPhase)) * 0.66;
+      const scaleY = 0.74 + Math.abs(Math.sin(p.tiltPhase || 0.8)) * 0.26;
+      const pulse = 1 + Math.sin(t * 0.9 + p.swayPhase) * p.scalePulse;
+      const drawSize = p.size * pulse;
 
       ctx.save();
       ctx.translate(p.x, p.y);
-      ctx.rotate(p.rotation + swayTilt);
-      ctx.scale(flip, 1);
-      ctx.globalAlpha = p.opacity;
+      ctx.globalAlpha = Math.min(1, alpha);
 
-      if (p.isPetal) {
-        // Crisp vermilion/gold ink petal shape (simple exact geometry)
-        ctx.fillStyle = p.variant === 2 ? "#B99A62" : p.variant === 1 ? "#8F2825" : "#C8322B";
-        ctx.beginPath();
-        ctx.ellipse(0, 0, p.size * 0.52, p.size, 0, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (sprites && sprites[p.variant]) {
-        const sprite = sprites[p.variant];
-        const h = p.size * (sprite.height / Math.max(sprite.width, 1));
-        ctx.drawImage(sprite, -p.size / 2, -h / 2, p.size, h);
+      if (p.kind === "pollen") {
+        ctx.drawImage(pollenSprite, -drawSize, -drawSize, drawSize * 2, drawSize * 2);
+      } else if (p.kind === "cluster") {
+        ctx.rotate(p.rot);
+        ctx.scale(0.84 + scaleX * 0.16, 0.84 + scaleY * 0.16);
+        const sp = clusterSprites[p.colorIdx] ?? clusterSprites[0];
+        ctx.drawImage(sp, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
       } else {
-        // Minimal fallback silhouette before sprite finishes decoding
-        ctx.fillStyle = p.variant === 2 ? "#B99A62" : "#C8322B";
-        ctx.beginPath();
-        ctx.moveTo(0, -p.size * 0.55);
-        ctx.lineTo(p.size * 0.42, 0);
-        ctx.lineTo(0, p.size * 0.55);
-        ctx.lineTo(-p.size * 0.42, 0);
-        ctx.closePath();
-        ctx.fill();
+        ctx.rotate(p.rot + Math.sin(t * p.swayFreq + p.swayPhase) * 0.24);
+        ctx.scale(scaleX, scaleY);
+        const bank =
+          p.layer === "back"
+            ? backSprites
+            : p.layer === "front"
+              ? frontSprites
+              : midSprites;
+        const sp = bank[p.colorIdx] ?? bank[0];
+        ctx.drawImage(sp, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
       }
 
       ctx.restore();
     };
 
-    const renderFrame = (t: number, windForce: number) => {
+    const renderFrame = (t: number) => {
       backCtx.clearRect(0, 0, width, height);
       frontCtx.clearRect(0, 0, width, height);
 
-      for (const p of leaves) {
-        const ctx = p.layer === "front" ? frontCtx : backCtx;
-        drawLeaf(ctx, p, t);
-      }
-      // Subtle atmospheric ink dust & floating warm-washi paper fragments
-      if (windForce >= -99 && !reduced) {
-        backCtx.save();
-        backCtx.fillStyle = "#171512";
-        const speckCount = isMobile ? 4 : 9;
-        for (let i = 0; i < speckCount; i++) {
-          const mx = ((i * 197.3 + t * (4 + (i % 3) * 2) + windForce * 0.6) % (width + 60) + (width + 60)) % (width + 60) - 30;
-          const my =
-            ((i * 131.7 + Math.sin(t * 0.35 + i) * 32 - t * 3) % (height + 40) +
-              (height + 40)) %
-              (height + 40) -
-            20;
-          backCtx.globalAlpha = 0.09 + (i % 3) * 0.03;
-          backCtx.beginPath();
-          backCtx.arc(mx, my, i % 2 === 0 ? 1.6 : 1.1, 0, Math.PI * 2);
-          backCtx.fill();
-        }
-
-        // Sparse floating ivory washi paper flecks (lightweight rotated rects)
-        const fleckCount = isMobile ? 2 : 5;
-        for (let i = 0; i < fleckCount; i++) {
-          const fx =
-            ((i * 273.1 + t * (9 + (i % 2) * 4) + windForce * 1.1) % (width + 80) + (width + 80)) %
-              (width + 80) -
-            40;
-          const fy =
-            ((i * 189.4 + t * (12 + (i % 3) * 3) + Math.sin(t * 0.55 + i) * 18) % (height + 60) +
-              (height + 60)) %
-              (height + 60) -
-            30;
-          backCtx.save();
-          backCtx.translate(fx, fy);
-          backCtx.rotate(t * (0.35 + (i % 3) * 0.14) + i);
-          backCtx.globalAlpha = 0.22;
-          backCtx.fillStyle = i % 2 === 0 ? "#E6DAC4" : "#B99A62";
-          backCtx.strokeStyle = "rgba(23,21,18,0.22)";
-          backCtx.lineWidth = 0.6;
-          backCtx.fillRect(-3.5, -2, 7, 4);
-          backCtx.strokeRect(-3.5, -2, 7, 4);
-          backCtx.restore();
-        }
-        backCtx.restore();
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        drawParticle(p.layer === "front" ? frontCtx : backCtx, p, t);
       }
     };
 
     if (reduced) {
-      // Static calm scatter respecting prefers-reduced-motion
-      renderFrame(0, 0);
-      window.addEventListener("resize", resize);
-      return () => window.removeEventListener("resize", resize);
+      if (wrap) wrap.dataset.sakuraMode = "static-reduced";
+      renderFrame(0);
+      const onResizeReduced = () => {
+        resize();
+        renderFrame(0);
+      };
+      window.addEventListener("resize", onResizeReduced);
+      return () => {
+        window.removeEventListener("scroll", syncDensity);
+        window.removeEventListener("resize", onResizeReduced);
+      };
     }
+
+    if (wrap) wrap.dataset.sakuraMode = "animated";
 
     let rafId = 0;
     let lastTime = performance.now();
     let elapsed = 0;
+    let fpsFrames = 0;
+    let fpsWindowStart = performance.now();
 
     const tick = (now: number) => {
       rafId = window.requestAnimationFrame(tick);
       if (document.hidden) {
         lastTime = now;
+        fpsWindowStart = now;
+        fpsFrames = 0;
         return;
       }
 
@@ -337,74 +510,81 @@ export function GlobalLeafSystem({ active = true }: { active?: boolean }) {
       lastTime = now;
       elapsed += dt;
 
-      // Periodic smooth wind gust wave (calm breezes with occasional autumn gusts)
-      const gustWave = Math.max(0, Math.sin(elapsed * 0.24) - 0.52) * 2.1;
-      const globalWind = Math.sin(elapsed * 0.17) * 9 + gustWave * 28;
+      // Occasional wind direction shifts & calm spring gusts
+      const breeze = Math.sin(elapsed * 0.16) * 18;
+      const gust = Math.max(0, Math.sin(elapsed * 0.27) - 0.56) * 44;
 
-      for (let i = 0; i < leaves.length; i++) {
-        const p = leaves[i];
-        const depthFactor = p.layer === "front" ? 1.15 : 0.78;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const depthMult =
+          p.layer === "front" ? 1.45 : p.layer === "mid" ? 1.0 : 0.62;
         const swayX = Math.sin(elapsed * p.swayFreq + p.swayPhase) * p.swayAmp;
-        const gustBoost = p.pattern === "gust" ? gustWave * 36 : gustWave * 10;
 
-        p.x += (p.vx + (globalWind + gustBoost) * 0.55 + swayX * 0.45) * dt * depthFactor;
+        p.x += (p.vx + (breeze + gust) * depthMult * 0.58 + swayX * 0.42) * dt;
         p.y += p.vy * dt;
-        p.rotation += (p.vRot + gustWave * 0.35) * dt;
+        p.rot += (p.vRot + gust * 0.012) * dt;
         p.flipPhase += p.flipSpeed * dt;
+        p.tiltPhase += p.tiltSpeed * dt;
 
-        // Gently keep foreground leaves inside narrow outer gutters away from center text
-        if (p.layer === "front" && p.x > 74 && p.x < width - 74) {
-          p.opacity = Math.max(0.08, p.opacity * 0.94);
-        }
-
-        // Respawn gently when drifting out of viewport bounds
-        const outBottom = p.y > height + 68;
-        const outTop = p.y < -120;
-        const outSide = p.x < -90 || p.x > width + 90;
-        if (outBottom || outTop || outSide) {
-          const next = createLeaf(p.layer, width, height, false);
-          if (outTop) {
-            next.y = height + rand(12, 48);
-          }
-          leaves[i] = next;
+        if (
+          p.y > height + 84 ||
+          p.y < -120 ||
+          p.x < -110 ||
+          p.x > width + 110
+        ) {
+          const next = createParticle(p.layer, p.kind, width, height, false);
+          if (p.kind === "pollen" && p.y < -20) next.y = height + 20;
+          particles[i] = next;
         }
       }
 
-      renderFrame(elapsed, globalWind);
+      renderFrame(elapsed);
+
+      fpsFrames += 1;
+      const fpsSpan = now - fpsWindowStart;
+      if (fpsSpan >= 1200 && wrap) {
+        wrap.dataset.sakuraFps = String(Math.round((fpsFrames * 1000) / fpsSpan));
+        fpsFrames = 0;
+        fpsWindowStart = now;
+      }
     };
 
     rafId = window.requestAnimationFrame(tick);
 
     const onResize = () => {
       resize();
-      // Keep leaves comfortably distributed inside updated bounds
-      for (let i = 0; i < leaves.length; i++) {
-        if (leaves[i].x > width + 80) leaves[i].x = rand(0, width);
-        if (leaves[i].y > height + 80) leaves[i].y = rand(0, height);
+      for (let i = 0; i < particles.length; i++) {
+        if (particles[i].x > width + 80) particles[i].x = rand(0, width);
+        if (particles[i].y > height + 80) particles[i].y = rand(0, height);
       }
     };
 
     window.addEventListener("resize", onResize);
     return () => {
       window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", syncDensity);
       window.removeEventListener("resize", onResize);
     };
   }, [reduced, active]);
 
   return (
-    <>
-      {/* Back atmospheric depth — glides behind content, frames, and text */}
+    <div
+      ref={wrapRef}
+      aria-hidden="true"
+      data-sakura-system="true"
+      data-sakura-layers="3"
+      className="pointer-events-none fixed inset-0 z-0"
+    >
+      {/* Layer 1 & 2 (Background + Midground petals, clusters, pollen) behind page content */}
       <canvas
         ref={backCanvasRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[6]"
+        className="pointer-events-none fixed inset-0 z-[5]"
       />
-      {/* Sparse edge-biased foreground leaves — never block center copy or nav */}
+      {/* Layer 3 (Foreground soft-DOF macro petals) gently crossing viewport */}
       <canvas
         ref={frontCanvasRef}
-        aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-[32]"
       />
-    </>
+    </div>
   );
 }

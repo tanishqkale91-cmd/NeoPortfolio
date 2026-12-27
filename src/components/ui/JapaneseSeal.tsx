@@ -30,11 +30,11 @@ export function JapaneseSeal({
         "relative inline-flex shrink-0 select-none items-center justify-center font-jp font-black leading-none",
         SIZE_MAP[size],
         variant === "vermilion" &&
-          "border-[#C8322B] bg-[#C8322B] text-[#F2E8D5] shadow-[3px_3px_0_#171512]",
+          "border-[#7654A8] bg-[#7654A8] text-[#F7F0E8] shadow-[3px_3px_0_#211C26]",
         variant === "ink" &&
-          "border-[#171512] bg-[#171512] text-[#F2E8D5] shadow-[3px_3px_0_#C8322B]",
+          "border-[#211C26] bg-[#211C26] text-[#F7F0E8] shadow-[3px_3px_0_#7654A8]",
         variant === "outline" &&
-          "border-[#C8322B] bg-transparent text-[#C8322B] ring-1 ring-inset ring-[#C8322B]/45",
+          "border-[#7654A8] bg-transparent text-[#7654A8] ring-1 ring-inset ring-[#7654A8]/45",
         className
       )}
     >

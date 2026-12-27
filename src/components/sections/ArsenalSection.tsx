@@ -113,7 +113,7 @@ function LanguagesShowcase({ category }: { category: SkillCategory }) {
       exit={{ opacity: 0, y: -12 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.55, ease: KAGE_EASE.framerEditorial }}
-      className="relative overflow-hidden border-[2.5px] border-[#171512] bg-[#171512] text-[#F2E8D5] shadow-[10px_10px_0_#C8322B] lg:col-span-12"
+      className="relative overflow-hidden border-[2.5px] border-[#211C26] bg-[#211C26] text-[#F7F0E8] shadow-[10px_10px_0_#7654A8] lg:col-span-12"
     >
       {/* Subtle halftone wedge background accent */}
       <div
@@ -128,16 +128,16 @@ function LanguagesShowcase({ category }: { category: SkillCategory }) {
       />
 
       {/* Top archival band */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#F2E8D5]/16 px-6 py-4 sm:px-8">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#F7F0E8]/16 px-6 py-4 sm:px-8">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="border border-[#C8322B] bg-[#C8322B] px-2.5 py-1 type-meta-micro text-[#F2E8D5]">
+          <span className="border border-[#7654A8] bg-[#7654A8] px-2.5 py-1 type-meta-micro text-[#F7F0E8]">
             FEATURED DISCIPLINE
           </span>
-          <span className="type-meta-micro text-[#B99A62] kage-tabular">
+          <span className="type-meta-micro text-[#E8A0B5] kage-tabular">
             {category.index} {"//"} {category.disciplineLabel}
           </span>
         </div>
-        <span className="type-kanji-annotation text-[#E6DAC4]/72">
+        <span className="type-kanji-annotation text-[#EFE5DB]/72">
           言語・基礎
         </span>
       </div>
@@ -149,7 +149,7 @@ function LanguagesShowcase({ category }: { category: SkillCategory }) {
             <div className="flex items-start justify-between gap-4">
               <span
                 aria-hidden="true"
-                className="font-display text-[4.5rem] leading-[0.8] text-[#B99A62]/36 kage-tabular"
+                className="font-display text-[4.5rem] leading-[0.8] text-[#E8A0B5]/36 kage-tabular"
               >
                 {category.index}
               </span>
@@ -157,19 +157,18 @@ function LanguagesShowcase({ category }: { category: SkillCategory }) {
                 kanji={category.kanji}
                 size="md"
                 variant="vermilion"
-                className="shadow-[3px_3px_0_#B99A62]"
+                className="shadow-[3px_3px_0_#E8A0B5]"
               />
             </div>
-            <h3 className="mt-5 font-display text-[clamp(2rem,3.1vw,2.75rem)] uppercase leading-[0.94] tracking-[-0.01em] text-[#F2E8D5]">
+            <h3 className="mt-5 font-display text-[clamp(2rem,3.1vw,2.75rem)] uppercase leading-[0.94] tracking-[-0.01em] text-[#F7F0E8]">
               {category.title}
             </h3>
-            <p className="mt-3 type-body text-[#E6DAC4]/82">
+            <p className="mt-3 type-body text-[#EFE5DB]/82">
               {category.summary}
             </p>
           </div>
-          <p className="type-meta-micro text-[#B99A62]">
-            {category.tools.filter((t) => t.confirmed).length} VERIFIED ·{" "}
-            {category.tools.filter((t) => !t.confirmed).length} CONFIGURABLE
+          <p className="type-meta-micro text-[#E8A0B5]">
+            {category.tools.length} VERIFIED TECHNOLOGIES
           </p>
         </div>
 
@@ -184,37 +183,32 @@ function LanguagesShowcase({ category }: { category: SkillCategory }) {
             return (
               <li
                 key={`${category.id}-${tool.name}`}
-                className={cn(
-                  "group relative flex min-h-[164px] flex-col justify-between overflow-hidden border p-4 transition-[transform,border-color,background-color] duration-250 hover:[transform:perspective(900px)_rotateX(1.6deg)_rotateY(-1.6deg)_translateY(-4px)] motion-reduce:hover:transform-none",
-                  tool.confirmed
-                    ? "border-[#F2E8D5]/22 bg-[#1F1C18] hover:border-[#C8322B] hover:bg-[#2A231E]"
-                    : "border-dashed border-[#B99A62]/50 bg-[#1B1916] hover:border-[#B99A62]"
-                )}
+                className="group relative flex min-h-[164px] flex-col justify-between overflow-hidden border border-[#F7F0E8]/22 bg-[#2B2333] p-4 transition-[transform,border-color,background-color] duration-250 hover:border-[#E8A0B5] hover:bg-[#372B44] hover:[transform:perspective(900px)_rotateX(1.6deg)_rotateY(-1.6deg)_translateY(-4px)] motion-reduce:hover:transform-none"
               >
                 {/* Animated vermilion accent rule on hover */}
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[#C8322B] transition-transform duration-300 group-hover:scale-x-100"
+                  className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[#7654A8] transition-transform duration-300 group-hover:scale-x-100"
                 />
 
                 <div className="flex items-start justify-between gap-2">
-                  <span className="inline-flex h-9 w-9 items-center justify-center border border-[#F2E8D5]/22 bg-[#171512] text-[#B99A62] transition-[transform,background-color,color] duration-250 group-hover:scale-105 group-hover:border-[#C8322B] group-hover:bg-[#C8322B] group-hover:text-[#F2E8D5]">
+                  <span className="inline-flex h-9 w-9 items-center justify-center border border-[#F7F0E8]/22 bg-[#211C26] text-[#E8A0B5] transition-[transform,background-color,color] duration-250 group-hover:scale-105 group-hover:border-[#7654A8] group-hover:bg-[#7654A8] group-hover:text-[#F7F0E8]">
                     <ToolIcon name={tool.name} className="h-4.5 w-4.5" />
                   </span>
-                  <span className="font-jp text-xl font-black leading-none text-[#F2E8D5]/26 transition-colors duration-250 group-hover:text-[#C8322B]">
+                  <span className="font-jp text-xl font-black leading-none text-[#F7F0E8]/26 transition-colors duration-250 group-hover:text-[#7654A8]">
                     {meta.kanji}
                   </span>
                 </div>
 
                 <div className="mt-5">
-                  <p className="type-meta-micro text-[#B99A62] kage-tabular">
+                  <p className="type-meta-micro text-[#E8A0B5] kage-tabular">
                     {String(idx + 1).padStart(2, "0")} · {meta.code}
                   </p>
-                  <p className="mt-1 font-display text-[1.45rem] uppercase leading-[0.98] tracking-[0.02em] text-[#F2E8D5]">
+                  <p className="mt-1 font-display text-[1.45rem] uppercase leading-[0.98] tracking-[0.02em] text-[#F7F0E8]">
                     {tool.name}
                   </p>
-                  <p className="mt-2 type-data-inline text-[#E6DAC4]/72 transition-[opacity,transform] duration-250 sm:opacity-75 sm:group-hover:translate-x-0.5 sm:group-hover:opacity-100">
-                    {tool.confirmed ? tool.note : `Editable — ${tool.note}`}
+                  <p className="mt-2 type-data-inline text-[#EFE5DB]/78 transition-[opacity,transform] duration-250 sm:opacity-80 sm:group-hover:translate-x-0.5 sm:group-hover:opacity-100">
+                    {tool.note}
                   </p>
                 </div>
               </li>
@@ -242,7 +236,7 @@ function ToolsLedger({
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.52, delay: 0.06, ease: KAGE_EASE.framerEditorial }}
       className={cn(
-        "relative flex flex-col overflow-hidden border-[2px] border-[#171512] bg-[#F2E8D5] shadow-[8px_8px_0_#B99A62,8px_8px_0_2px_#171512]",
+        "relative flex flex-col overflow-hidden border-[2px] border-[#211C26] bg-[#F7F0E8] shadow-[8px_8px_0_#E8A0B5,8px_8px_0_2px_#211C26]",
         singleView ? "lg:col-span-12" : "lg:col-span-5"
       )}
     >
@@ -259,26 +253,26 @@ function ToolsLedger({
         }}
       />
 
-      <div className="relative z-10 border-b-[2px] border-[#171512] bg-[#E6DAC4]/72 p-6 sm:p-7">
+      <div className="relative z-10 border-b-[2px] border-[#211C26] bg-[#EFE5DB]/72 p-6 sm:p-7">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="type-meta-micro text-[#8F2825] kage-tabular">
+            <p className="type-meta-micro text-[#5B3D86] kage-tabular">
               {category.index} {"//"} {category.disciplineLabel}
             </p>
-            <h3 className="mt-2 font-display text-[clamp(1.75rem,2.6vw,2.3rem)] uppercase leading-[0.95] text-[#171512]">
+            <h3 className="mt-2 font-display text-[clamp(1.75rem,2.6vw,2.3rem)] uppercase leading-[0.95] text-[#211C26]">
               {category.title}
             </h3>
           </div>
           <JapaneseSeal kanji={category.kanji} size="sm" variant="ink" />
         </div>
-        <p className="mt-3 font-body text-[0.9rem] leading-relaxed text-[#524B42]">
+        <p className="mt-3 font-body text-[0.9rem] leading-relaxed text-[#564959]">
           {category.summary}
         </p>
       </div>
 
       <ul
         className={cn(
-          "relative z-10 flex-1 divide-y divide-[#171512]/18 px-3 py-2 sm:px-5",
+          "relative z-10 flex-1 divide-y divide-[#211C26]/18 px-3 py-2 sm:px-5",
           singleView && "grid grid-cols-1 gap-x-8 md:grid-cols-2 md:divide-y-0"
         )}
       >
@@ -286,35 +280,28 @@ function ToolsLedger({
           <li
             key={`${category.id}-${tool.name}`}
             className={cn(
-              "group relative flex items-center justify-between gap-4 px-3 py-4 transition-colors duration-200 hover:bg-[#171512] hover:text-[#F2E8D5]",
-              singleView && "border-b border-[#171512]/18"
+              "group relative flex items-center justify-between gap-4 px-3 py-4 transition-colors duration-200 hover:bg-[#211C26] hover:text-[#F7F0E8]",
+              singleView && "border-b border-[#211C26]/18"
             )}
           >
             <span
               aria-hidden="true"
-              className="absolute inset-y-0 left-0 w-[3px] origin-bottom scale-y-0 bg-[#C8322B] transition-transform duration-200 group-hover:scale-y-100"
+              className="absolute inset-y-0 left-0 w-[3px] origin-bottom scale-y-0 bg-[#7654A8] transition-transform duration-200 group-hover:scale-y-100"
             />
             <div className="flex items-center gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center border-[1.5px] border-[#171512]/35 bg-[#E6DAC4]/75 text-[#8F2825] transition-[transform,background-color,color,border-color] duration-200 group-hover:-rotate-3 group-hover:border-[#C8322B] group-hover:bg-[#C8322B] group-hover:text-[#F2E8D5]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center border-[1.5px] border-[#211C26]/35 bg-[#EFE5DB]/75 text-[#5B3D86] transition-[transform,background-color,color,border-color] duration-200 group-hover:-rotate-3 group-hover:border-[#7654A8] group-hover:bg-[#7654A8] group-hover:text-[#F7F0E8]">
                 <ToolIcon name={tool.name} className="h-4.5 w-4.5" />
               </span>
               <div>
                 <p className="font-ui text-[0.98rem] font-bold uppercase leading-snug tracking-[0.04em]">
                   {tool.name}
                 </p>
-                <p
-                  className={cn(
-                    "mt-1 type-data-inline transition-colors",
-                    tool.confirmed
-                      ? "text-[#524B42] group-hover:text-[#E6DAC4]/85"
-                      : "text-[#8F2825] group-hover:text-[#B99A62]"
-                  )}
-                >
-                  {tool.confirmed ? tool.note : `Editable slot · ${tool.note}`}
+                <p className="mt-1 type-data-inline text-[#564959] transition-colors group-hover:text-[#EFE5DB]/85">
+                  {tool.note}
                 </p>
               </div>
             </div>
-            <span className="type-meta-micro text-[#524B42] transition-colors group-hover:text-[#B99A62] kage-tabular">
+            <span className="type-meta-micro text-[#564959] transition-colors group-hover:text-[#E8A0B5] kage-tabular">
               {String(index + 1).padStart(2, "0")}
             </span>
           </li>
@@ -347,25 +334,25 @@ function FrameworksShowcase({
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.52, delay: 0.1, ease: KAGE_EASE.framerEditorial }}
       className={cn(
-        "relative flex flex-col justify-between overflow-hidden border-[2.5px] border-[#171512] bg-[#F2E8D5] p-6 shadow-[8px_8px_0_#171512] sm:p-7",
+        "relative flex flex-col justify-between overflow-hidden border-[2.5px] border-[#211C26] bg-[#F7F0E8] p-6 shadow-[8px_8px_0_#211C26] sm:p-7",
         singleView ? "lg:col-span-12" : "lg:col-span-7"
       )}
     >
       {/* Subtle architectural top bar */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b-[2px] border-[#171512] pb-5">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b-[2px] border-[#211C26] pb-5">
         <div>
-          <p className="type-meta-micro text-[#8F2825] kage-tabular">
+          <p className="type-meta-micro text-[#5B3D86] kage-tabular">
             {category.index} {"//"} {category.disciplineLabel}
           </p>
-          <h3 className="mt-2 font-display text-[clamp(1.75rem,2.6vw,2.35rem)] uppercase leading-[0.95] text-[#171512]">
+          <h3 className="mt-2 font-display text-[clamp(1.75rem,2.6vw,2.35rem)] uppercase leading-[0.95] text-[#211C26]">
             {category.title}
           </h3>
-          <p className="mt-2 max-w-[54ch] font-body text-[0.9rem] leading-relaxed text-[#524B42]">
+          <p className="mt-2 max-w-[54ch] font-body text-[0.9rem] leading-relaxed text-[#564959]">
             {category.summary}
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <span className="kage-vertical-text hidden type-kanji-annotation text-[#524B42]/70 sm:inline-block">
+          <span className="kage-vertical-text hidden type-kanji-annotation text-[#564959]/70 sm:inline-block">
             構築の技
           </span>
           <JapaneseSeal kanji={category.kanji} size="md" variant="vermilion" />
@@ -374,8 +361,8 @@ function FrameworksShowcase({
 
       {/* Primary Framework Specimens */}
       <div className="mt-6">
-        <p className="mb-3 flex items-center gap-2 type-meta-micro text-[#8F2825]">
-          <span className="inline-block h-[1.5px] w-5 bg-[#C8322B]" aria-hidden="true" />
+        <p className="mb-3 flex items-center gap-2 type-meta-micro text-[#5B3D86]">
+          <span className="inline-block h-[1.5px] w-5 bg-[#7654A8]" aria-hidden="true" />
           <span>PRIMARY INTERFACE STACK</span>
         </p>
         <ul className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
@@ -384,21 +371,21 @@ function FrameworksShowcase({
             return (
               <li
                 key={tool.name}
-                className="group relative flex flex-col justify-between border-[2px] border-[#171512] bg-[#E6DAC4]/72 p-4 shadow-[3px_3px_0_#171512] transition-[transform,box-shadow,background-color,border-color] duration-200 hover:-translate-y-1 hover:border-[#C8322B] hover:bg-[#F2E8D5] hover:shadow-[5px_5px_0_#C8322B]"
+                className="group relative flex flex-col justify-between border-[2px] border-[#211C26] bg-[#EFE5DB]/72 p-4 shadow-[3px_3px_0_#211C26] transition-[transform,box-shadow,background-color,border-color] duration-200 hover:-translate-y-1 hover:border-[#7654A8] hover:bg-[#F7F0E8] hover:shadow-[5px_5px_0_#7654A8]"
               >
                 <div className="flex items-start justify-between">
-                  <span className="inline-flex h-10 w-10 items-center justify-center border-[1.5px] border-[#171512] bg-[#F2E8D5] text-[#C8322B] transition-transform duration-200 group-hover:scale-105">
+                  <span className="inline-flex h-10 w-10 items-center justify-center border-[1.5px] border-[#211C26] bg-[#F7F0E8] text-[#7654A8] transition-transform duration-200 group-hover:scale-105">
                     <ToolIcon name={tool.name} className="h-5 w-5" />
                   </span>
-                  <span className="font-jp text-2xl font-black leading-none text-[#171512]/16 transition-colors group-hover:text-[#C8322B]/55">
+                  <span className="font-jp text-2xl font-black leading-none text-[#211C26]/16 transition-colors group-hover:text-[#7654A8]/55">
                     {meta?.kanji}
                   </span>
                 </div>
                 <div className="mt-5">
-                  <p className="font-display text-[1.48rem] uppercase leading-[0.96] text-[#171512]">
+                  <p className="font-display text-[1.48rem] uppercase leading-[0.96] text-[#211C26]">
                     {tool.name}
                   </p>
-                  <p className="mt-1.5 type-data-inline text-[#524B42]">
+                  <p className="mt-1.5 type-data-inline text-[#564959]">
                     {tool.note}
                   </p>
                 </div>
@@ -409,25 +396,25 @@ function FrameworksShowcase({
       </div>
 
       {/* Secondary Foundations & Motion */}
-      <div className="mt-6 border-t border-[#171512]/22 pt-5">
-        <p className="mb-3 type-meta-micro text-[#524B42]">
+      <div className="mt-6 border-t border-[#211C26]/22 pt-5">
+        <p className="mb-3 type-meta-micro text-[#564959]">
           FOUNDATIONS &amp; MOTION CHOREOGRAPHY
         </p>
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {secondary.map((tool) => (
             <li
               key={tool.name}
-              className="group flex items-start gap-3 border border-[#171512]/30 bg-[#F2E8D5] px-3.5 py-3 transition-[border-color,transform,background-color] duration-200 hover:-translate-y-0.5 hover:border-[#171512] hover:bg-[#E6DAC4]/65"
+              className="group flex items-start gap-3 border border-[#211C26]/30 bg-[#F7F0E8] px-3.5 py-3 transition-[border-color,transform,background-color] duration-200 hover:-translate-y-0.5 hover:border-[#211C26] hover:bg-[#EFE5DB]/65"
             >
               <ToolIcon
                 name={tool.name}
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#8F2825] transition-transform duration-200 group-hover:translate-x-0.5"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#5B3D86] transition-transform duration-200 group-hover:translate-x-0.5"
               />
               <div>
-                <p className="font-ui text-[0.9rem] font-bold uppercase leading-snug tracking-[0.04em] text-[#171512]">
+                <p className="font-ui text-[0.9rem] font-bold uppercase leading-snug tracking-[0.04em] text-[#211C26]">
                   {tool.name}
                 </p>
-                <p className="mt-0.5 type-data-inline text-[0.78rem] text-[#524B42]">
+                <p className="mt-0.5 type-data-inline text-[0.78rem] text-[#564959]">
                   {tool.note}
                 </p>
               </div>
@@ -448,7 +435,7 @@ function BackendBlueprint({ category }: { category: SkillCategory }) {
       exit={{ opacity: 0, y: -12 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.52, delay: 0.08, ease: KAGE_EASE.framerEditorial }}
-      className="relative overflow-hidden border-[2.5px] border-[#171512] bg-[#E6DAC4]/85 shadow-[8px_8px_0_#171512] lg:col-span-12"
+      className="relative overflow-hidden border-[2.5px] border-[#211C26] bg-[#EFE5DB]/85 shadow-[8px_8px_0_#211C26] lg:col-span-12"
     >
       {/* Subtle archival blueprint grid background */}
       <div
@@ -456,16 +443,16 @@ function BackendBlueprint({ category }: { category: SkillCategory }) {
         className="pointer-events-none absolute inset-0 opacity-[0.38]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(23,21,18,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(23,21,18,0.06) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(33,28,38,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(33,28,38,0.06) 1px, transparent 1px)",
           backgroundSize: "36px 36px",
         }}
       />
 
       <div className="relative z-10 grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(260px,28%)_1fr] lg:items-start lg:gap-10">
         {/* Header block */}
-        <div className="flex flex-col gap-4 border-b border-[#171512]/22 pb-5 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">
+        <div className="flex flex-col gap-4 border-b border-[#211C26]/22 pb-5 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">
           <div className="flex items-center justify-between gap-3">
-            <span className="type-meta-micro text-[#8F2825] kage-tabular">
+            <span className="type-meta-micro text-[#5B3D86] kage-tabular">
               {category.index} {"//"} SYSTEMS &amp; DATA
             </span>
             <JapaneseSeal
@@ -474,13 +461,13 @@ function BackendBlueprint({ category }: { category: SkillCategory }) {
               variant="outline"
             />
           </div>
-          <h3 className="font-display text-[clamp(1.8rem,2.6vw,2.45rem)] uppercase leading-[0.94] text-[#171512]">
+          <h3 className="font-display text-[clamp(1.8rem,2.6vw,2.45rem)] uppercase leading-[0.94] text-[#211C26]">
             {category.title}
           </h3>
-          <p className="font-body text-[0.9rem] leading-relaxed text-[#524B42]">
+          <p className="font-body text-[0.9rem] leading-relaxed text-[#564959]">
             {category.summary}
           </p>
-          <p className="mt-1 type-meta-micro text-[#524B42]">
+          <p className="mt-1 type-meta-micro text-[#564959]">
             {category.disciplineLabel}
           </p>
         </div>
@@ -493,13 +480,13 @@ function BackendBlueprint({ category }: { category: SkillCategory }) {
               <li
                 key={`${category.id}-${tool.name}`}
                 tabIndex={0}
-                className="group relative flex flex-col justify-between border-[1.5px] border-[#171512] bg-[#F2E8D5] p-4 transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#C8322B] hover:bg-[#171512] hover:text-[#F2E8D5] focus-visible:-translate-y-0.5 focus-visible:border-[#C8322B] focus-visible:bg-[#171512] focus-visible:text-[#F2E8D5] focus-visible:outline-none"
+                className="group relative flex flex-col justify-between border-[1.5px] border-[#211C26] bg-[#F7F0E8] p-4 transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#7654A8] hover:bg-[#211C26] hover:text-[#F7F0E8] focus-visible:-translate-y-0.5 focus-visible:border-[#7654A8] focus-visible:bg-[#211C26] focus-visible:text-[#F7F0E8] focus-visible:outline-none"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-8 w-8 items-center justify-center border border-[#171512]/25 bg-[#E6DAC4] text-[#8F2825] transition-colors group-hover:border-[#C8322B] group-hover:bg-[#C8322B] group-hover:text-[#F2E8D5] group-focus-visible:border-[#C8322B] group-focus-visible:bg-[#C8322B] group-focus-visible:text-[#F2E8D5]">
+                  <span className="inline-flex h-8 w-8 items-center justify-center border border-[#211C26]/25 bg-[#EFE5DB] text-[#5B3D86] transition-colors group-hover:border-[#7654A8] group-hover:bg-[#7654A8] group-hover:text-[#F7F0E8] group-focus-visible:border-[#7654A8] group-focus-visible:bg-[#7654A8] group-focus-visible:text-[#F7F0E8]">
                     <ToolIcon name={tool.name} className="h-4 w-4" />
                   </span>
-                  <span className="type-meta-micro kage-tabular text-[#524B42] transition-colors group-hover:text-[#B99A62] group-focus-visible:text-[#B99A62]">
+                  <span className="type-meta-micro kage-tabular text-[#564959] transition-colors group-hover:text-[#E8A0B5] group-focus-visible:text-[#E8A0B5]">
                     {meta?.code ?? String(idx + 1).padStart(2, "0")}
                   </span>
                 </div>
@@ -512,7 +499,7 @@ function BackendBlueprint({ category }: { category: SkillCategory }) {
                       aria-hidden="true"
                     />
                   </p>
-                  <p className="mt-1 type-data-inline text-[0.8rem] text-[#524B42] transition-colors group-hover:text-[#E6DAC4]/82 group-focus-visible:text-[#E6DAC4]/82">
+                  <p className="mt-1 type-data-inline text-[0.8rem] text-[#564959] transition-colors group-hover:text-[#EFE5DB]/82 group-focus-visible:text-[#EFE5DB]/82">
                     {tool.note}
                   </p>
                 </div>
@@ -540,7 +527,7 @@ export function ArsenalSection() {
       id="arsenal"
       ariaLabel="Chapter 03 — The Arsenal"
       inkVariant="arsenal"
-      className="bg-[#E6DAC4]/60 py-20 md:py-28 lg:py-32"
+      className="bg-[#EFE5DB]/60 py-20 md:py-28 lg:py-32"
     >
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Section Introduction */}
@@ -558,25 +545,25 @@ export function ArsenalSection() {
             speed={14}
             className="hidden shrink-0 flex-col items-end pb-2 lg:flex"
           >
-            <span className="type-kanji-annotation mb-1 text-[#8F2825]">
+            <span className="type-kanji-annotation mb-1 text-[#5B3D86]">
               道具の記録
             </span>
             <span
               aria-hidden="true"
-              className="select-none font-display text-[7.6rem] leading-[0.78] tracking-[-0.02em] text-[#A89B87]/34 kage-tabular"
+              className="select-none font-display text-[7.6rem] leading-[0.78] tracking-[-0.02em] text-[#9B8DA3]/34 kage-tabular"
             >
               03
             </span>
           </ParallaxLayer>
         </div>
 
-        <BrushStroke variant="divider" color="#C8322B" className="my-10 md:my-12" />
+        <BrushStroke variant="divider" color="#7654A8" className="my-10 md:my-12" />
       </div>
 
       {/* Full-bleed Horizontal Verified Skills Strip */}
       <div
         aria-label="Verified technical stack summary"
-        className="relative z-10 mb-12 overflow-hidden border-y-[2px] border-[#171512] bg-[#171512] py-3.5 text-[#F2E8D5]"
+        className="relative z-10 mb-12 overflow-hidden border-y-[2px] border-[#211C26] bg-[#211C26] py-3.5 text-[#F7F0E8]"
       >
         <div className="kage-armory-marquee items-center gap-8 pr-8">
           {[...VERIFIED_STRIP, ...VERIFIED_STRIP].map((item, idx) => (
@@ -584,15 +571,15 @@ export function ArsenalSection() {
               key={`${item.name}-${idx}`}
               className="inline-flex shrink-0 items-center gap-3"
             >
-              <span className="font-jp text-sm font-black text-[#C8322B]">
+              <span className="font-jp text-sm font-black text-[#7654A8]">
                 {item.kanji}
               </span>
-              <span className="font-ui text-[0.82rem] font-bold uppercase leading-none tracking-[0.14em] text-[#F2E8D5]">
+              <span className="font-ui text-[0.82rem] font-bold uppercase leading-none tracking-[0.14em] text-[#F7F0E8]">
                 {item.name}
               </span>
               <span
                 aria-hidden="true"
-                className="ml-5 h-1.5 w-1.5 rotate-45 bg-[#B99A62]"
+                className="ml-5 h-1.5 w-1.5 rotate-45 bg-[#E8A0B5]"
               />
             </span>
           ))}
@@ -604,7 +591,7 @@ export function ArsenalSection() {
         <div
           role="tablist"
           aria-label="Filter technical arsenal by category"
-          className="mb-10 flex flex-nowrap gap-x-7 overflow-x-auto border-b border-[#171512]/25 pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible"
+          className="mb-10 flex flex-nowrap gap-x-7 overflow-x-auto border-b border-[#211C26]/25 pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible"
         >
           {[
             { id: "all", label: "ALL DISCIPLINES", kanji: "全" },
@@ -625,8 +612,8 @@ export function ArsenalSection() {
                 className={cn(
                   "relative flex shrink-0 items-center gap-2 whitespace-nowrap pb-3.5 font-ui text-[0.78rem] font-bold uppercase leading-none tracking-[0.12em] transition-colors",
                   active
-                    ? "text-[#8F2825]"
-                    : "text-[#524B42] hover:text-[#171512]"
+                    ? "text-[#5B3D86]"
+                    : "text-[#564959] hover:text-[#211C26]"
                 )}
               >
                 <span className="font-jp text-sm font-black">{tab.kanji}</span>
@@ -635,7 +622,7 @@ export function ArsenalSection() {
                   <motion.span
                     layoutId="arsenalTabBar"
                     transition={{ duration: 0.3, ease: KAGE_EASE.framerEditorial }}
-                    className="absolute inset-x-0 bottom-0 h-[3px] bg-[#C8322B]"
+                    className="absolute inset-x-0 bottom-0 h-[3px] bg-[#7654A8]"
                   />
                 )}
               </button>
@@ -674,16 +661,6 @@ export function ArsenalSection() {
             })}
           </AnimatePresence>
         </div>
-
-        <p className="mt-8 flex flex-wrap items-center gap-2 type-meta-micro text-[#524B42]">
-          <span className="inline-block h-2 w-2 border border-dashed border-[#8F2825]" aria-hidden="true" />
-          <span>
-            Dashed entries are configurable slots in{" "}
-            <code className="border border-[#171512]/28 bg-[#F2E8D5] px-2 py-0.5 font-body text-[0.78rem] normal-case tracking-normal text-[#171512]">
-              src/data/skills.ts
-            </code>
-          </span>
-        </p>
       </div>
     </SectionWrapper>
   );

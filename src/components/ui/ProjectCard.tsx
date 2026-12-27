@@ -42,12 +42,12 @@ export function ProjectCard({
       <div>
         <div
           className={cn(
-            "flex items-center gap-3 type-meta text-[#8F2825]",
+            "flex items-center gap-3 type-meta text-[#5B3D86]",
             align === "right" && "lg:flex-row-reverse"
           )}
         >
           <span
-            className="inline-block h-[2px] w-6 bg-[#C8322B] transition-all duration-300 group-hover/card:w-10"
+            className="inline-block h-[2px] w-6 bg-[#7654A8] transition-all duration-300 group-hover/card:w-10"
             aria-hidden="true"
           />
           <span>{project.category}</span>
@@ -55,7 +55,7 @@ export function ProjectCard({
 
         <h3
           className={cn(
-            "mt-3 text-[#171512] transition-colors duration-200 group-hover/card:text-[#8F2825]",
+            "mt-3 text-[#211C26] transition-colors duration-200 group-hover/card:text-[#5B3D86]",
             compact
               ? "font-display uppercase leading-[0.94] tracking-[-0.015em] text-[clamp(1.75rem,3vw,2.65rem)] text-balance"
               : "type-project-title"
@@ -63,13 +63,13 @@ export function ProjectCard({
         >
           {project.name}
         </h3>
-        <p className="mt-2 font-editorial text-lg font-medium text-[#524B42]">
+        <p className="mt-2 font-editorial text-lg font-medium text-[#564959]">
           {project.subtitle}
         </p>
 
         <p
           className={cn(
-            "mt-5 type-body text-[#524B42] max-w-[54ch]",
+            "mt-5 type-body text-[#564959] max-w-[54ch]",
             align === "right" && "lg:ml-auto"
           )}
         >
@@ -93,13 +93,13 @@ export function ProjectCard({
                 delay: idx * 0.045,
                 ease: KAGE_EASE.framerEditorial,
               }}
-              className="border border-[#171512]/55 bg-[#E6DAC4]/85 px-2.5 py-1 type-project-meta text-[#171512] transition-[transform,border-color,background-color,color] duration-200 hover:-translate-y-0.5 hover:border-[#C8322B] hover:bg-[#171512] hover:text-[#F2E8D5]"
+              className="border border-[#211C26]/55 bg-[#EFE5DB]/85 px-2.5 py-1 type-project-meta text-[#211C26] transition-[transform,border-color,background-color,color] duration-200 hover:-translate-y-0.5 hover:border-[#7654A8] hover:bg-[#211C26] hover:text-[#F7F0E8]"
             >
               {tech}
             </motion.li>
           ))}
           {project.repoName && project.updatedAt && (
-            <li className="border border-[#B99A62]/70 bg-[#F2E8D5] px-2.5 py-1 type-project-meta text-[#524B42] kage-tabular">
+            <li className="border border-[#E8A0B5]/70 bg-[#F7F0E8] px-2.5 py-1 type-project-meta text-[#564959] kage-tabular">
               GITHUB · {project.updatedAt}
             </li>
           )}

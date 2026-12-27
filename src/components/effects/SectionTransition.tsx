@@ -100,7 +100,7 @@ export function SectionTransition({
       <div
         className={cn(
           "kage-transition-rule h-[2px] w-full origin-left",
-          isDark ? "bg-[#F2E8D5]/20" : "bg-[#171512]"
+          isDark ? "bg-[#F7F0E8]/20" : "bg-[#211C26]"
         )}
       />
 
@@ -116,26 +116,26 @@ export function SectionTransition({
             alt=""
             width={180}
             height={173}
-            className="kage-seam-leaf h-auto w-7 -rotate-[24deg] opacity-80"
+            className="kage-seam-leaf kage-sakura-wash h-auto w-7 -rotate-[24deg] opacity-80"
           />
           <Image
             src="/images/hero/maple-leaf-single.webp"
             alt=""
             width={180}
             height={173}
-            className="kage-seam-leaf -ml-2 h-auto w-5 rotate-[48deg] opacity-70"
+            className="kage-seam-leaf kage-sakura-wash -ml-2 h-auto w-5 rotate-[48deg] opacity-70"
           />
         </div>
       )}
 
       {(kanji || label) && (
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-2.5 sm:px-8 lg:px-12">
-          <div className="kage-transition-accent flex items-center gap-3 type-meta-micro text-[#524B42]">
-            <span className="inline-block h-[2px] w-7 bg-[#C8322B]" />
+          <div className="kage-transition-accent flex items-center gap-3 type-meta-micro text-[#564959]">
+            <span className="inline-block h-[2px] w-7 bg-[#7654A8]" />
             {label && <span>{label}</span>}
           </div>
           {kanji && (
-            <span className="font-jp text-sm font-black text-[#8F2825]/80">
+            <span className="font-jp text-sm font-black text-[#5B3D86]/80">
               {kanji}
             </span>
           )}

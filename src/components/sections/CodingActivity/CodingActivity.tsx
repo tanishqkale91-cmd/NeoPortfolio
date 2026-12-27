@@ -17,7 +17,7 @@ export function CodingActivity() {
       ariaLabel="Chapter 05 — Keiko: The Discipline of Consistency"
       inkVariant="activity"
       ambientPreset="margin"
-      className="bg-[#DCCDB2]/28 py-20 md:py-28 lg:py-32"
+      className="bg-[#E2D6DC]/28 py-20 md:py-28 lg:py-32"
     >
       {/* Subtle decorative autumn maple edge motif framing the journal */}
       <Image
@@ -26,7 +26,7 @@ export function CodingActivity() {
         width={180}
         height={173}
         aria-hidden="true"
-        className="kage-float-slow pointer-events-none absolute right-6 top-16 z-0 hidden h-auto w-11 rotate-[26deg] opacity-40 lg:block"
+        className="kage-float-slow kage-sakura-wash pointer-events-none absolute right-6 top-16 z-0 hidden h-auto w-11 rotate-[26deg] opacity-45 lg:block"
       />
       <Image
         src="/images/hero/maple-leaf-single.webp"
@@ -34,7 +34,7 @@ export function CodingActivity() {
         width={180}
         height={173}
         aria-hidden="true"
-        className="kage-float-slow pointer-events-none absolute bottom-14 left-5 z-0 hidden h-auto w-9 -rotate-[18deg] opacity-35 lg:block"
+        className="kage-float-slow kage-sakura-wash pointer-events-none absolute bottom-14 left-5 z-0 hidden h-auto w-9 -rotate-[18deg] opacity-40 lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1520px] px-5 sm:px-8 lg:px-10">
@@ -52,15 +52,15 @@ export function CodingActivity() {
                 className="flex flex-col items-start gap-2.5 sm:gap-3"
                 data-kage-heading
               >
-                <span className="font-jp text-[clamp(2.4rem,4.6vw,4.1rem)] font-black leading-[1.12] tracking-[0.06em] text-[#171512]">
+                <span className="font-jp text-[clamp(2.4rem,4.6vw,4.1rem)] font-black leading-[1.12] tracking-[0.06em] text-[#211C26]">
                   「稽古」
                 </span>
-                <span className="type-section-heading text-[#B8322A]">
+                <span className="type-section-heading text-[#7654A8]">
                   THE DISCIPLINE OF CONSISTENCY
                 </span>
               </h2>
             </BrushstrokeReveal>
-            <p className="mt-5 type-section-subtitle text-[#524B42]">
+            <p className="mt-5 type-section-subtitle text-[#564959]">
               Every commit, every submission, every problem solved. Progress is built through repetition.
             </p>
           </div>
@@ -69,19 +69,19 @@ export function CodingActivity() {
             speed={14}
             className="hidden shrink-0 flex-col items-end pb-2 lg:flex"
           >
-            <span className="type-kanji-annotation mb-1 text-[#B8322A]">
+            <span className="type-kanji-annotation mb-1 text-[#7654A8]">
               日々の積み重ね
             </span>
             <span
               aria-hidden="true"
-              className="select-none font-display text-[7.6rem] leading-[0.78] tracking-[-0.02em] text-[#B99A60]/40 kage-tabular"
+              className="select-none font-display text-[7.6rem] leading-[0.78] tracking-[-0.02em] text-[#E8A0B5]/40 kage-tabular"
             >
               05
             </span>
           </ParallaxLayer>
         </div>
 
-        <BrushStroke variant="divider" color="#B8322A" className="my-10 md:my-12" />
+        <BrushStroke variant="divider" color="#7654A8" className="my-10 md:my-12" />
 
         {/* Two Side-by-Side Traditional Japanese Archival Records */}
         <div className="grid grid-cols-1 gap-8 xl:grid-cols-2 xl:gap-9">
@@ -109,11 +109,11 @@ export function CodingActivity() {
         </div>
 
         {/* Restrained archival provenance note */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#B99A60]/60 pt-4 text-[#756B5D]">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8A0B5]/60 pt-4 text-[#564959]">
           <p className="font-ui text-[11px] font-medium">
             Live public activity fetched via server-side API routes with 30-minute caching. Zero simulated counts.
           </p>
-          <span className="font-jp text-xs font-bold tracking-[0.22em] text-[#B8322A]/80">
+          <span className="font-jp text-xs font-bold tracking-[0.22em] text-[#7654A8]/80">
             継続は力なり
           </span>
         </div>

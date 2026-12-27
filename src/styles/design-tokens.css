@@ -1,32 +1,42 @@
 :root {
-  /* Canonical KAGE Neo-Brutalist Samurai Palette */
-  --kage-bg: #f2e8d5;
-  --kage-paper: #e6dac4;
-  --kage-paper-deep: #d7cbb6;
-  --kage-ink: #171512;
-  --kage-ink-secondary: #4e473f;
-  --kage-ink-soft: rgba(23, 21, 18, 0.86);
-  --kage-ink-ghost: rgba(23, 21, 18, 0.08);
-  --kage-red: #c8322b;
-  --kage-crimson: #8f2825;
-  --kage-gold: #b99a62;
-  --kage-stone: #a89b87;
-  /* Accessible secondary metadata ink (>= 6:1 on #F2E8D5) */
-  --kage-muted: #524b42;
+  /* Canonical KAGE Cherry Blossom Pink & Deep Violet Neo-Brutalist Palette */
+  --kage-bg: #f7f0e8;
+  --kage-paper: #efe5db;
+  --kage-paper-deep: #e2d6dc;
+  --kage-ink: #211c26;
+  --kage-border-color: #302630;
+  --kage-ink-secondary: #564959;
+  --kage-ink-soft: rgba(33, 28, 38, 0.88);
+  --kage-ink-ghost: rgba(33, 28, 38, 0.08);
+
+  /* Cherry Blossom Pink & Violet accents */
+  --kage-pink: #e8a0b5;
+  --kage-pink-muted: #d88fa8;
+  --kage-violet: #7654a8;
+  --kage-violet-deep: #5b3d86;
+  --kage-lavender: #c8b5e2;
+  --kage-stone: #9b8da3;
+
+  /* Semantic aliases keeping legacy variable names consistent */
+  --kage-red: var(--kage-violet);
+  --kage-crimson: var(--kage-violet-deep);
+  --kage-gold: var(--kage-pink);
+  /* Accessible secondary metadata ink (>= 7:1 on #F7F0E8) */
+  --kage-muted: #564959;
 
   /* Structural tokens */
   --kage-nav-h: 64px;
-  --kage-border: 2px solid var(--kage-ink);
-  --kage-border-strong: 2.5px solid var(--kage-ink);
-  --kage-border-hair: 1px solid rgba(23, 21, 18, 0.22);
+  --kage-border: 2px solid var(--kage-border-color);
+  --kage-border-strong: 2.5px solid var(--kage-border-color);
+  --kage-border-hair: 1px solid rgba(48, 38, 48, 0.24);
 
   /* Layered paper & neo-brutalist shadows */
   --kage-shadow-ink: 6px 6px 0 var(--kage-ink);
   --kage-shadow-paper: 8px 8px 0 var(--kage-paper-deep),
-    10px 10px 0 rgba(23, 21, 18, 0.16);
-  --kage-shadow-gold: 10px 10px 0 var(--kage-gold),
-    10px 10px 0 2px var(--kage-ink);
-  --kage-shadow-red: 8px 8px 0 var(--kage-red);
+    10px 10px 0 rgba(33, 28, 38, 0.16);
+  --kage-shadow-gold: 10px 10px 0 var(--kage-lavender),
+    10px 10px 0 2px var(--kage-border-color);
+  --kage-shadow-red: 8px 8px 0 var(--kage-violet);
 
   /* Easing tokens */
   --kage-ease-ink: cubic-bezier(0.16, 1, 0.3, 1);

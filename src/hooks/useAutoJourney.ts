@@ -17,7 +17,7 @@ interface JourneyStop {
 }
 
 const JOURNEY_STOPS: readonly JourneyStop[] = [
-  { id: "hero-scrub-end", label: "THE WANDERING SAMURAI", index: "01", dwellMs: 900, scrollDuration: 5.2, ease: "power1.inOut" },
+  { id: "top", label: "THE WANDERING SAMURAI", index: "01", dwellMs: 2600, scrollDuration: 1.0, ease: "power2.inOut" },
   { id: "about", label: "THE PHILOSOPHY", index: "02", dwellMs: 3200, scrollDuration: 1.5, ease: "power2.inOut" },
   { id: "arsenal", label: "THE ARSENAL", index: "03", dwellMs: 3200, scrollDuration: 1.6, ease: "power2.inOut" },
   { id: "projects", label: "THE FORGE", index: "04", dwellMs: 3600, scrollDuration: 1.7, ease: "power2.inOut" },
@@ -91,15 +91,8 @@ export function useAutoJourney(): AutoJourneyController {
       document.documentElement.scrollHeight - window.innerHeight
     );
 
-    if (stop.id === "hero-scrub-end") {
-      const hero = document.getElementById("top");
-      const heroHeight = hero ? hero.offsetHeight : window.innerHeight;
-      const scrubDistance =
-        window.innerWidth >= 1024
-          ? Math.round(window.innerHeight * 1.15)
-          : Math.round(window.innerHeight * 0.65);
-      // Scroll cleanly across the hero video pin distance
-      return Math.min(maxY, Math.max(heroHeight * 0.5, scrubDistance));
+    if (stop.id === "top") {
+      return 0;
     }
 
     const el = document.getElementById(stop.id);
@@ -129,7 +122,7 @@ export function useAutoJourney(): AutoJourneyController {
 
       if (reduced || dist < 12) {
         window.scrollTo({ top: targetY, behavior: "auto" });
-        if (index > 0) soundManager.play("bamboo-chime");
+        if (index > 0) soundManager.play("wind-chime");
         dwellTimerRef.current = window.setTimeout(
           () => runStepRef.current(index + 1),
           reduced ? 900 : isMobile ? Math.round(stop.dwellMs * 0.65) : stop.dwellMs
@@ -151,7 +144,7 @@ export function useAutoJourney(): AutoJourneyController {
         onComplete: () => {
           tweenRef.current = null;
           if (statusRef.current !== "playing") return;
-          if (index > 0) soundManager.play("bamboo-chime");
+          if (index > 0) soundManager.play("wind-chime");
           dwellTimerRef.current = window.setTimeout(
             () => runStepRef.current(index + 1),
             isMobile ? Math.round(stop.dwellMs * 0.65) : stop.dwellMs

@@ -29,8 +29,8 @@ export function useScrollProgress(): ActiveNavigationState {
     const visibleRatios = new Map<ChapterId, number>();
 
     const updateActive = () => {
-      if (window.scrollY < 160) {
-        setActiveChapter(null);
+      if (window.scrollY < 180) {
+        setActiveChapter((prev) => (prev === null ? prev : null));
         return;
       }
 
@@ -73,7 +73,7 @@ export function useScrollProgress(): ActiveNavigationState {
     const onScroll = () => {
       const nextScrolled = window.scrollY > 36;
       setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
-      if (window.scrollY < 160) {
+      if (window.scrollY < 180) {
         setActiveChapter((prev) => (prev === null ? prev : null));
       }
     };

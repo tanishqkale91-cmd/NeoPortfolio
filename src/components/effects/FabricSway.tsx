@@ -28,14 +28,14 @@ export function FabricSway({
       )}
     >
       {/* Tiny wooden mounting dowel */}
-      <span className="block h-[3px] w-11 rounded-full bg-[#171512] shadow-[0_2px_4px_rgba(23,23,19,0.2)]" />
+      <span className="block h-[3px] w-11 rounded-full bg-[#211C26] shadow-[0_2px_4px_rgba(23,23,19,0.2)]" />
       {/* Swaying fabric pennant */}
       <div
         className={cn(
-          "kage-fabric-sway kage-fabric-weave relative -mt-px flex w-9 flex-col items-center justify-between gap-2 border-x border-b-[2px] border-[#171512]/70 px-1 py-3 shadow-[3px_6px_0_rgba(23,23,19,0.14)]",
-          tone === "vermilion" && "bg-[#C8322B] text-[#F2E8D5]",
-          tone === "ink" && "bg-[#171512] text-[#F2E8D5]",
-          tone === "gold" && "bg-[#B99A62] text-[#171512]"
+          "kage-fabric-sway kage-fabric-weave relative -mt-px flex w-9 flex-col items-center justify-between gap-2 border-x border-b-[2px] border-[#211C26]/70 px-1 py-3 shadow-[3px_6px_0_rgba(23,23,19,0.14)]",
+          tone === "vermilion" && "bg-[#7654A8] text-[#F7F0E8]",
+          tone === "ink" && "bg-[#211C26] text-[#F7F0E8]",
+          tone === "gold" && "bg-[#E8A0B5] text-[#211C26]"
         )}
       >
         <span className="kage-vertical-text font-jp text-xs font-black tracking-[0.26em]">

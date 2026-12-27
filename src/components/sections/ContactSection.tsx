@@ -25,8 +25,7 @@ export function ContactSection() {
 
   const handleOpenLetter = () => {
     if (letterState !== "closed") return;
-    soundManager.play("wooden-click");
-    soundManager.play("section-transition");
+    soundManager.play("paper-unfold");
     if (reduced) {
       setLetterState("open");
       return;
@@ -72,12 +71,12 @@ export function ContactSection() {
             speed={14}
             className="hidden shrink-0 flex-col items-end pb-2 lg:flex"
           >
-            <span className="type-kanji-annotation mb-1 text-[#8F2825]">
+            <span className="type-kanji-annotation mb-1 text-[#5B3D86]">
               手紙を書く
             </span>
             <span
               aria-hidden="true"
-              className="select-none font-display text-[7.6rem] leading-[0.78] tracking-[-0.02em] text-[#A89B87]/34 kage-tabular"
+              className="select-none font-display text-[7.6rem] leading-[0.78] tracking-[-0.02em] text-[#9B8DA3]/34 kage-tabular"
             >
               07
             </span>
@@ -94,7 +93,7 @@ export function ContactSection() {
         >
           <motion.path
             d="M2 10C140 4 280 13 440 8C590 3 700 12 798 7"
-            stroke="#C8322B"
+            stroke="#7654A8"
             strokeWidth="3.5"
             strokeLinecap="round"
             initial={{ pathLength: 0.35 }}
@@ -103,7 +102,7 @@ export function ContactSection() {
           />
           <path
             d="M640 13C700 11 752 14 794 11"
-            stroke="#171512"
+            stroke="#211C26"
             strokeWidth="1.5"
             strokeLinecap="square"
             opacity={isOpen ? 0.9 : 0.35}
@@ -133,47 +132,47 @@ export function ContactSection() {
 
           {/* Right Availability & Direct Quick-Access Dossier */}
           <div className="flex flex-col justify-between gap-9 lg:col-span-5">
-            <div className="border-[2px] border-[#171512] bg-[#F2E8D5]/92 p-6 shadow-[6px_6px_0_#171512]">
-              <div className="flex items-center justify-between gap-3 border-b border-[#171512]/20 pb-3.5">
-                <div className="flex items-center gap-2.5 type-meta text-[#171512]">
+            <div className="border-[2px] border-[#211C26] bg-[#F7F0E8]/92 p-6 shadow-[6px_6px_0_#211C26]">
+              <div className="flex items-center justify-between gap-3 border-b border-[#211C26]/20 pb-3.5">
+                <div className="flex items-center gap-2.5 type-meta text-[#211C26]">
                   <span
                     aria-hidden="true"
-                    className="kage-pulse-dot h-2.5 w-2.5 rounded-full bg-[#C8322B]"
+                    className="kage-pulse-dot h-2.5 w-2.5 rounded-full bg-[#7654A8]"
                   />
                   <span>{PORTFOLIO.availabilityLabel}</span>
                 </div>
-                <span className="font-jp text-lg font-black text-[#C8322B]">
+                <span className="font-jp text-lg font-black text-[#7654A8]">
                   縁
                 </span>
               </div>
-              <p className="mt-4 type-editorial-quote text-[#171512]">
+              <p className="mt-4 type-editorial-quote text-[#211C26]">
                 {contact.availabilityNote}
               </p>
-              <p className="mt-3 type-meta-micro text-[#524B42] kage-tabular">
+              <p className="mt-3 type-meta-micro text-[#564959] kage-tabular">
                 {PORTFOLIO.locationLabel} · {PORTFOLIO.coordinatesLabel}
               </p>
             </div>
 
             <div>
-              <p className="mb-3 flex items-center gap-2 type-meta text-[#524B42]">
+              <p className="mb-3 flex items-center gap-2 type-meta text-[#564959]">
                 <span
                   aria-hidden="true"
-                  className="inline-block h-[1.5px] w-5 bg-[#C8322B]"
+                  className="inline-block h-[1.5px] w-5 bg-[#7654A8]"
                 />
                 <span>VERIFIED PROFILES {"//"} QUICK ACCESS</span>
               </p>
               <ContactLinks compact stagger={false} />
             </div>
 
-            <div className="flex items-center gap-4 border-[2px] border-[#171512] bg-[#E6DAC4]/85 px-5 py-4 shadow-[4px_4px_0_#B99A62]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center border-[1.5px] border-[#171512] bg-[#F2E8D5] text-[#C8322B]">
+            <div className="flex items-center gap-4 border-[2px] border-[#211C26] bg-[#EFE5DB]/85 px-5 py-4 shadow-[4px_4px_0_#E8A0B5]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center border-[1.5px] border-[#211C26] bg-[#F7F0E8] text-[#7654A8]">
                 <Mail className="h-4.5 w-4.5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="type-meta-micro text-[#524B42]">DIRECT EMAIL</p>
+                <p className="type-meta-micro text-[#564959]">DIRECT EMAIL</p>
                 <a
                   href="mailto:tanishqkale91@gmail.com"
-                  className="mt-0.5 block truncate type-data-inline font-semibold text-[#171512] underline decoration-[#C8322B] underline-offset-4 transition-colors hover:text-[#C8322B]"
+                  className="mt-0.5 block truncate type-data-inline font-semibold text-[#211C26] underline decoration-[#7654A8] underline-offset-4 transition-colors hover:text-[#7654A8]"
                 >
                   tanishqkale91@gmail.com
                 </a>
@@ -185,7 +184,7 @@ export function ContactSection() {
 
       {/* Expressive ink-brush edge transition into the dark Afterword footer */}
       <div className="relative z-10 mx-auto mt-20 max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <BrushStroke variant="divider" color="#C8322B" strokeWidth={5} />
+        <BrushStroke variant="divider" color="#7654A8" strokeWidth={5} />
       </div>
     </SectionWrapper>
   );

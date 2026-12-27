@@ -45,7 +45,7 @@ export function ProjectsSection() {
           >
             <span
               aria-hidden="true"
-              className="select-none font-display text-[7.4rem] leading-[0.8] tracking-[-0.02em] text-[#A89B87]/36 kage-tabular"
+              className="select-none font-display text-[7.4rem] leading-[0.8] tracking-[-0.02em] text-[#9B8DA3]/36 kage-tabular"
             >
               04
             </span>
@@ -62,7 +62,7 @@ export function ProjectsSection() {
         >
           <motion.path
             d="M2 15 C220 4, 480 22, 760 10 C960 3, 1090 18, 1198 11"
-            stroke="#C8322B"
+            stroke="#7654A8"
             strokeWidth="5.5"
             strokeLinecap="round"
             initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
@@ -72,7 +72,7 @@ export function ProjectsSection() {
           />
           <motion.path
             d="M120 22 C420 15, 780 24, 1140 16"
-            stroke="#171512"
+            stroke="#211C26"
             strokeWidth="1.8"
             strokeLinecap="round"
             initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}

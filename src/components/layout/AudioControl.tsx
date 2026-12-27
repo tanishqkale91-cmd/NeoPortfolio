@@ -53,11 +53,11 @@ export function AudioControl({ compact = false }: AudioControlProps) {
         aria-label={state.enabled ? "Mute portfolio sound" : "Enable Japanese ambient sound"}
         title={state.enabled ? "Sound ON — click to mute" : "Sound OFF — click to enable"}
         className={cn(
-          "inline-flex items-center justify-center border-[2px] border-[#171512] shadow-[2.5px_2.5px_0_#171512] transition-[transform,background-color,color,box-shadow] active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-[1px_1px_0_#171512]",
+          "inline-flex items-center justify-center border-[2px] border-[#211C26] shadow-[2.5px_2.5px_0_#211C26] transition-[transform,background-color,color,box-shadow] active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-[1px_1px_0_#211C26]",
           compact ? "h-[38px] gap-2 px-3 type-meta-micro" : "h-[38px] w-[38px]",
           state.enabled
-            ? "bg-[#171512] text-[#B99A62] hover:bg-[#C8322B] hover:text-[#F2E8D5]"
-            : "bg-[#F2E8D5] text-[#171512] hover:bg-[#E6DAC4]"
+            ? "bg-[#211C26] text-[#E8A0B5] hover:bg-[#7654A8] hover:text-[#F7F0E8]"
+            : "bg-[#F7F0E8] text-[#211C26] hover:bg-[#EFE5DB]"
         )}
       >
         {state.enabled ? (
@@ -72,11 +72,11 @@ export function AudioControl({ compact = false }: AudioControlProps) {
         <div
           role="dialog"
           aria-label="Sound volume controls"
-          className="absolute right-0 top-[calc(100%+10px)] z-[90] w-56 border-[2px] border-[#171512] bg-[#F2E8D5] p-3.5 shadow-[5px_5px_0_#171512]"
+          className="absolute right-0 top-[calc(100%+10px)] z-[90] w-56 border-[2px] border-[#211C26] bg-[#F7F0E8] p-3.5 shadow-[5px_5px_0_#211C26]"
         >
-          <div className="flex items-center justify-between type-meta-micro text-[#171512]">
-            <span>AMBIENCE · 音</span>
-            <span className="kage-tabular text-[#8F2825]">
+          <div className="flex items-center justify-between type-meta-micro text-[#211C26]">
+            <span>SOUND SFX · 音</span>
+            <span className="kage-tabular text-[#5B3D86]">
               {Math.round(state.volume * 100)}%
             </span>
           </div>
@@ -87,11 +87,11 @@ export function AudioControl({ compact = false }: AudioControlProps) {
             value={Math.round(state.volume * 100)}
             onChange={(e) => soundManager.setVolume(Number(e.target.value) / 100)}
             aria-label="Audio volume"
-            className="mt-2.5 h-1.5 w-full cursor-pointer appearance-none bg-[#D7CBB6] accent-[#C8322B]"
+            className="mt-2.5 h-1.5 w-full cursor-pointer appearance-none bg-[#E2D6DC] accent-[#7654A8]"
           />
           {state.usingFallbackSynth && (
-            <p className="mt-2 font-body text-[11px] leading-snug text-[#524B42]">
-              Synthesized tonal ambience (no MP3 pack loaded).
+            <p className="mt-2 font-body text-[11px] leading-snug text-[#564959]">
+              Interactive synthesized chimes &amp; wood taps (no music loop).
             </p>
           )}
         </div>

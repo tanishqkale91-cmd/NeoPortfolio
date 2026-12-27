@@ -25,32 +25,32 @@ const TYPE_STYLES: Record<
   }
 > = {
   organization: {
-    badge: "border-[#171512] bg-[#C8322B] text-[#F2E8D5]",
-    card: "border-[2.5px] border-[#171512] bg-[#F2E8D5] p-6 sm:p-7 shadow-[8px_8px_0_#C8322B] hover:-translate-y-1 hover:shadow-[10px_10px_0_#171512]",
-    stamp: "border-[#B99A62] bg-[#171512] text-[#F2E8D5] shadow-[4px_4px_0_#C8322B]",
+    badge: "border-[#211C26] bg-[#7654A8] text-[#F7F0E8]",
+    card: "border-[2.5px] border-[#211C26] bg-[#F7F0E8] p-6 sm:p-7 shadow-[8px_8px_0_#7654A8] hover:-translate-y-1 hover:shadow-[10px_10px_0_#211C26]",
+    stamp: "border-[#E8A0B5] bg-[#211C26] text-[#F7F0E8] shadow-[4px_4px_0_#7654A8]",
     legend: "ORGANIZATIONAL INVOLVEMENT",
-    dot: "bg-[#C8322B]",
+    dot: "bg-[#7654A8]",
   },
   education: {
-    badge: "border-[#171512] bg-[#B99A62] text-[#171512]",
-    card: "border-[2px] border-[#171512] border-t-[5px] border-t-[#B99A62] bg-[#F2E8D5]/92 p-6 shadow-[6px_6px_0_#171512] hover:-translate-y-1 hover:shadow-[8px_8px_0_#B99A62]",
-    stamp: "border-[#171512] bg-[#B99A62] text-[#171512] shadow-[3px_3px_0_#171512]",
+    badge: "border-[#211C26] bg-[#E8A0B5] text-[#211C26]",
+    card: "border-[2px] border-[#211C26] border-t-[5px] border-t-[#E8A0B5] bg-[#F7F0E8]/92 p-6 shadow-[6px_6px_0_#211C26] hover:-translate-y-1 hover:shadow-[8px_8px_0_#E8A0B5]",
+    stamp: "border-[#211C26] bg-[#E8A0B5] text-[#211C26] shadow-[3px_3px_0_#211C26]",
     legend: "EDUCATION",
-    dot: "bg-[#B99A62]",
+    dot: "bg-[#E8A0B5]",
   },
   professional: {
-    badge: "border-[#171512] bg-[#8F2825] text-[#F2E8D5]",
-    card: "border-[2px] border-[#171512] bg-[#E6DAC4]/92 p-6 shadow-[6px_6px_0_#8F2825] hover:-translate-y-1 hover:shadow-[8px_8px_0_#171512]",
-    stamp: "border-[#171512] bg-[#8F2825] text-[#F2E8D5] shadow-[3px_3px_0_#171512]",
+    badge: "border-[#211C26] bg-[#5B3D86] text-[#F7F0E8]",
+    card: "border-[2px] border-[#211C26] bg-[#EFE5DB]/92 p-6 shadow-[6px_6px_0_#5B3D86] hover:-translate-y-1 hover:shadow-[8px_8px_0_#211C26]",
+    stamp: "border-[#211C26] bg-[#5B3D86] text-[#F7F0E8] shadow-[3px_3px_0_#211C26]",
     legend: "PROFESSIONAL EXPERIENCE",
-    dot: "bg-[#8F2825]",
+    dot: "bg-[#5B3D86]",
   },
   technical: {
-    badge: "border-[#171512]/55 bg-[#F2E8D5] text-[#171512]",
-    card: "border-t-[2.5px] border-b border-x border-[#171512] bg-[#F2E8D5]/78 p-6 shadow-[5px_5px_0_#D7CBB6] hover:-translate-y-0.5 hover:bg-[#F2E8D5] hover:shadow-[6px_6px_0_#171512]",
-    stamp: "border-[#171512] bg-[#C8322B] text-[#F2E8D5] shadow-[3px_3px_0_#171512]",
+    badge: "border-[#211C26]/55 bg-[#F7F0E8] text-[#211C26]",
+    card: "border-t-[2.5px] border-b border-x border-[#211C26] bg-[#F7F0E8]/78 p-6 shadow-[5px_5px_0_#E2D6DC] hover:-translate-y-0.5 hover:bg-[#F7F0E8] hover:shadow-[6px_6px_0_#211C26]",
+    stamp: "border-[#211C26] bg-[#7654A8] text-[#F7F0E8] shadow-[3px_3px_0_#211C26]",
     legend: "TECHNICAL DEVELOPMENT",
-    dot: "bg-[#171512]",
+    dot: "bg-[#211C26]",
   },
 };
 
@@ -77,7 +77,7 @@ export function JourneySection() {
           opacity: 0.42,
           duration: 1.05,
           ease: KAGE_EASE.bladeOut,
-          scrollTrigger: { trigger: root, start: "top 86%", once: true },
+          scrollTrigger: { trigger: root, start: "top 86%", toggleActions: "play none none reverse" },
         }
       );
 
@@ -92,7 +92,7 @@ export function JourneySection() {
           scrollTrigger: {
             trigger: timeline,
             start: "top 82%",
-            once: true,
+            toggleActions: "play none none reverse",
           },
         }
       );
@@ -115,7 +115,7 @@ export function JourneySection() {
               rotate: 0,
               duration: 0.48,
               ease: KAGE_EASE.stamp,
-              scrollTrigger: { trigger: item, start: "top 84%", once: true },
+              scrollTrigger: { trigger: item, start: "top 84%", toggleActions: "play none none reverse" },
             }
           );
         }
@@ -129,7 +129,7 @@ export function JourneySection() {
               opacity: 1,
               duration: 0.72,
               ease: KAGE_EASE.bladeOut,
-              scrollTrigger: { trigger: item, start: "top 86%", once: true },
+              scrollTrigger: { trigger: item, start: "top 86%", toggleActions: "play none none reverse" },
             }
           );
         }
@@ -144,7 +144,7 @@ export function JourneySection() {
               duration: 0.64,
               delay: 0.1,
               ease: KAGE_EASE.bladeOut,
-              scrollTrigger: { trigger: item, start: "top 86%", once: true },
+              scrollTrigger: { trigger: item, start: "top 86%", toggleActions: "play none none reverse" },
             }
           );
         }
@@ -158,7 +158,7 @@ export function JourneySection() {
               duration: 0.58,
               delay: 0.18,
               ease: "power3.out",
-              scrollTrigger: { trigger: item, start: "top 84%", once: true },
+              scrollTrigger: { trigger: item, start: "top 84%", toggleActions: "play none none reverse" },
             }
           );
         }
@@ -173,7 +173,7 @@ export function JourneySection() {
       id="experience"
       ariaLabel="Chapter 06 — The Journey"
       inkVariant="experience"
-      className="bg-[#E6DAC4]/65 py-20 md:py-28 lg:py-32"
+      className="bg-[#EFE5DB]/65 py-20 md:py-28 lg:py-32"
     >
       <div ref={sectionRef} className="relative">
         {/* Atmospheric Mountain Panorama Header Wash with clip reveal */}
@@ -188,7 +188,7 @@ export function JourneySection() {
             sizes="100vw"
             className="object-cover object-bottom"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#E6DAC4]/24 via-[#E6DAC4]/68 to-[#E6DAC4]/96" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#EFE5DB]/24 via-[#EFE5DB]/68 to-[#EFE5DB]/96" />
         </div>
 
         {/* Swaying traditional banner anchoring chapter right edge */}
@@ -215,18 +215,18 @@ export function JourneySection() {
             <ParallaxLayer speed={14} className="hidden shrink-0 pb-2 lg:block">
               <span
                 aria-hidden="true"
-                className="select-none font-display text-[7.6rem] leading-[0.78] tracking-[-0.02em] text-[#A89B87]/38 kage-tabular"
+                className="select-none font-display text-[7.6rem] leading-[0.78] tracking-[-0.02em] text-[#9B8DA3]/38 kage-tabular"
               >
                 06
               </span>
             </ParallaxLayer>
           </div>
 
-          <BrushStroke variant="divider" color="#C8322B" className="my-10" />
+          <BrushStroke variant="divider" color="#7654A8" className="my-10" />
 
           {/* Compact Visual Category Legend distinguishing the 4 milestone types */}
-          <div className="mb-14 flex flex-wrap items-center gap-x-7 gap-y-3 border-y border-[#171512]/22 py-3.5">
-            <span className="type-meta-micro text-[#524B42]">
+          <div className="mb-14 flex flex-wrap items-center gap-x-7 gap-y-3 border-y border-[#211C26]/22 py-3.5">
+            <span className="type-meta-micro text-[#564959]">
               ARCHIVE KEY {"//"}
             </span>
             {(
@@ -239,11 +239,11 @@ export function JourneySection() {
             ).map((key) => (
               <span
                 key={key}
-                className="inline-flex items-center gap-2 type-meta-micro text-[#171512]"
+                className="inline-flex items-center gap-2 type-meta-micro text-[#211C26]"
               >
                 <span
                   aria-hidden="true"
-                  className={cn("h-2.5 w-2.5 border border-[#171512]/60", TYPE_STYLES[key].dot)}
+                  className={cn("h-2.5 w-2.5 border border-[#211C26]/60", TYPE_STYLES[key].dot)}
                 />
                 <span>{TYPE_STYLES[key].legend}</span>
               </span>
@@ -255,13 +255,13 @@ export function JourneySection() {
             {/* Subtle base timeline track */}
             <div
               aria-hidden="true"
-              className="absolute bottom-0 left-[22px] top-0 w-[2.5px] bg-[#171512]/18 lg:left-1/2 lg:-translate-x-1/2"
+              className="absolute bottom-0 left-[22px] top-0 w-[2.5px] bg-[#211C26]/18 lg:left-1/2 lg:-translate-x-1/2"
             />
             {/* Progressive GSAP vermilion ink-brush line */}
             <div
               ref={spineFillRef}
               aria-hidden="true"
-              className="absolute bottom-0 left-[22px] top-0 w-[3px] origin-top bg-[#C8322B] lg:left-1/2 lg:-translate-x-1/2"
+              className="absolute bottom-0 left-[22px] top-0 w-[3px] origin-top bg-[#7654A8] lg:left-1/2 lg:-translate-x-1/2"
             />
 
             <ol className="space-y-12 md:space-y-16">
@@ -306,15 +306,15 @@ export function JourneySection() {
                           className={cn(
                             "select-none font-display text-[5.4rem] leading-[0.82] tracking-[-0.02em] kage-tabular",
                             milestone.highlighted
-                              ? "text-[#C8322B]/32"
-                              : "text-[#A89B87]/42"
+                              ? "text-[#7654A8]/32"
+                              : "text-[#9B8DA3]/42"
                           )}
                         >
                           {milestone.index}
                         </span>
 
-                        <div className="flex flex-col gap-1.5 border-l border-[#171512]/22 pl-4">
-                          <span className="kage-vertical-text font-jp text-sm font-black tracking-[0.28em] text-[#8F2825]/70">
+                        <div className="flex flex-col gap-1.5 border-l border-[#211C26]/22 pl-4">
+                          <span className="kage-vertical-text font-jp text-sm font-black tracking-[0.28em] text-[#5B3D86]/70">
                             {milestone.verticalMotto}
                           </span>
                         </div>
@@ -322,11 +322,11 @@ export function JourneySection() {
 
                       <div
                         className={cn(
-                          "mt-3 flex items-center gap-3 type-meta-micro text-[#524B42]",
+                          "mt-3 flex items-center gap-3 type-meta-micro text-[#564959]",
                           !isLeft && "flex-row-reverse"
                         )}
                       >
-                        <span className="inline-block h-px w-10 bg-[#171512]/35" />
+                        <span className="inline-block h-px w-10 bg-[#211C26]/35" />
                         <span>
                           {milestone.chapterCode} {"//"} {milestone.phase}
                         </span>
@@ -349,7 +349,7 @@ export function JourneySection() {
                         )}
                       >
                         {/* Top metadata bar: index + type badge + duration */}
-                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#171512]/18 pb-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#211C26]/18 pb-3">
                           <span
                             className={cn(
                               "inline-flex items-center gap-1.5 border px-2.5 py-1 type-meta-micro",
@@ -360,52 +360,52 @@ export function JourneySection() {
                             <span>·</span>
                             <span>{milestone.category ?? milestone.phase}</span>
                           </span>
-                          <span className="type-meta-micro text-[#524B42]">
+                          <span className="type-meta-micro text-[#564959]">
                             {milestone.chapterCode}
                           </span>
                         </div>
 
                         {/* Highlighted Date / Duration with progressive underline */}
                         <div className="relative mt-4 inline-flex flex-col">
-                          <span className="font-display text-[clamp(1.5rem,2.4vw,2rem)] leading-none tracking-[0.02em] text-[#C8322B] kage-tabular">
+                          <span className="font-display text-[clamp(1.5rem,2.4vw,2rem)] leading-none tracking-[0.02em] text-[#7654A8] kage-tabular">
                             {milestone.yearLabel}
                           </span>
                           <span
                             aria-hidden="true"
-                            className="kage-date-rule mt-1 h-[2px] w-full origin-left bg-[#C8322B]"
+                            className="kage-date-rule mt-1 h-[2px] w-full origin-left bg-[#7654A8]"
                           />
                         </div>
 
                         {/* Role / Milestone Title */}
-                        <h3 className="mt-3 font-display text-[clamp(1.5rem,2.4vw,2rem)] uppercase leading-[1.02] tracking-[0.01em] text-[#171512]">
+                        <h3 className="mt-3 font-display text-[clamp(1.5rem,2.4vw,2rem)] uppercase leading-[1.02] tracking-[0.01em] text-[#211C26]">
                           {milestone.title}
                         </h3>
 
                         {/* Organization / Institution */}
-                        <p className="mt-2 font-ui text-[0.84rem] font-semibold uppercase tracking-[0.06em] text-[#8F2825]">
+                        <p className="mt-2 font-ui text-[0.84rem] font-semibold uppercase tracking-[0.06em] text-[#5B3D86]">
                           {milestone.organization}
-                          <span className="mx-2 text-[#A89B87]">•</span>
-                          <span className="text-[#524B42]">
+                          <span className="mx-2 text-[#9B8DA3]">•</span>
+                          <span className="text-[#564959]">
                             {milestone.location}
                           </span>
                         </p>
 
                         {/* Description */}
-                        <p className="mt-3.5 font-body text-[0.94rem] leading-[1.7] text-[#171512]/88">
+                        <p className="mt-3.5 font-body text-[0.94rem] leading-[1.7] text-[#211C26]/88">
                           {milestone.summary}
                         </p>
 
                         {/* Supporting verified notes (never invented for GFG) */}
                         {milestone.details.length > 0 && (
-                          <ul className="mt-4 space-y-1.5 border-t border-[#171512]/16 pt-3.5">
+                          <ul className="mt-4 space-y-1.5 border-t border-[#211C26]/16 pt-3.5">
                             {milestone.details.map((detail) => (
                               <li
                                 key={detail}
-                                className="flex items-start gap-2.5 font-body text-[0.86rem] leading-relaxed text-[#524B42]"
+                                className="flex items-start gap-2.5 font-body text-[0.86rem] leading-relaxed text-[#564959]"
                               >
                                 <span
                                   aria-hidden="true"
-                                  className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#C8322B]"
+                                  className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#7654A8]"
                                 />
                                 <span>{detail}</span>
                               </li>
@@ -419,7 +419,7 @@ export function JourneySection() {
                             {milestone.skills.map((skill) => (
                               <span
                                 key={`${milestone.id}-${skill}`}
-                                className="border border-[#171512]/30 bg-[#E6DAC4]/70 px-2.5 py-0.5 type-project-meta text-[#171512]"
+                                className="border border-[#211C26]/30 bg-[#EFE5DB]/70 px-2.5 py-0.5 type-project-meta text-[#211C26]"
                               >
                                 {skill}
                               </span>
@@ -435,8 +435,8 @@ export function JourneySection() {
           </div>
 
           <div className="mt-14 flex justify-center">
-            <div className="inline-flex items-center gap-3 border-y border-[#171512]/35 px-6 py-3 type-meta text-[#524B42]">
-              <span className="font-jp text-lg font-black text-[#C8322B]">続</span>
+            <div className="inline-flex items-center gap-3 border-y border-[#211C26]/35 px-6 py-3 type-meta text-[#564959]">
+              <span className="font-jp text-lg font-black text-[#7654A8]">続</span>
               <span>ARCHIVE UPDATED · SEPTEMBER 2026</span>
             </div>
           </div>

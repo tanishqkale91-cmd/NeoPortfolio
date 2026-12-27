@@ -47,27 +47,27 @@ export function ActivityStats({ platform, stats }: ActivityStatsProps) {
       ];
 
   return (
-    <dl className="grid grid-cols-3 border-y border-[#B99A60]/70 bg-[#DCCDB2]/36">
+    <dl className="grid grid-cols-3 border-y border-[#E8A0B5]/70 bg-[#E2D6DC]/36">
       {items.map((item, idx) => (
         <div
           key={item.label}
           className={[
             "px-2 py-3 sm:px-4",
-            idx < items.length - 1 ? "border-r border-[#171512]/16" : "",
+            idx < items.length - 1 ? "border-r border-[#211C26]/16" : "",
           ]
             .filter(Boolean)
             .join(" ")}
         >
-          <dt className="flex items-center justify-between gap-1 font-ui text-[9px] font-bold uppercase tracking-[0.04em] text-[#756B5D] sm:text-[10px] sm:tracking-[0.12em]">
+          <dt className="flex items-center justify-between gap-1 font-ui text-[9px] font-bold uppercase tracking-[0.04em] text-[#564959] sm:text-[10px] sm:tracking-[0.12em]">
             <span>{item.label}</span>
             <span
               aria-hidden="true"
-              className="hidden font-jp text-[11px] font-bold text-[#B8322A]/80 sm:inline"
+              className="hidden font-jp text-[11px] font-bold text-[#7654A8]/80 sm:inline"
             >
               {item.kanji}
             </span>
           </dt>
-          <dd className="mt-1 font-display text-[clamp(1.5rem,2.4vw,2.05rem)] leading-none tracking-[0.01em] text-[#171512] kage-tabular">
+          <dd className="mt-1 font-display text-[clamp(1.5rem,2.4vw,2.05rem)] leading-none tracking-[0.01em] text-[#211C26] kage-tabular">
             {item.value}
           </dd>
         </div>

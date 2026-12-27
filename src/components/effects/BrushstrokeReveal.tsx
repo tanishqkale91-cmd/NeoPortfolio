@@ -26,7 +26,7 @@ export function BrushstrokeReveal({
   delay = 0,
   duration = 0.82,
   withAccentStroke = false,
-  accentColor = "#C8322B",
+  accentColor = "#7654A8",
   className,
 }: BrushstrokeRevealProps) {
   const wrapRef = useRef<HTMLDivElement>(null);

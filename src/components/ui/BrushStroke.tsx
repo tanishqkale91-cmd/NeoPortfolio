@@ -13,7 +13,7 @@ interface BrushStrokeProps {
  */
 export function BrushStroke({
   className,
-  color = "#C8322B",
+  color = "#7654A8",
   variant = "slash",
   animated = true,
   strokeWidth,
@@ -37,7 +37,7 @@ export function BrushStroke({
         />
         <path
           d="M640 13C700 11 752 14 794 11"
-          stroke="#171512"
+          stroke="#211C26"
           strokeWidth="1.5"
           strokeLinecap="square"
           pathLength="100"
@@ -66,7 +66,7 @@ export function BrushStroke({
         />
         <path
           d="M28 23C112 18 242 24 338 15"
-          stroke="#171512"
+          stroke="#211C26"
           strokeWidth="2"
           strokeLinecap="round"
           pathLength="100"
@@ -93,7 +93,7 @@ export function BrushStroke({
       />
       <path
         d="M36 44C122 28 206 20 286 14"
-        stroke="#171512"
+        stroke="#211C26"
         strokeWidth="2.5"
         strokeLinecap="round"
         pathLength="100"

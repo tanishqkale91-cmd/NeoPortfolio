@@ -48,7 +48,7 @@ export function JapaneseAmbientEffects({
         <span
           key={`${preset}-${speck.left}-${speck.top}`}
           className={cn(
-            "kage-ink-speck absolute hidden rounded-full bg-[#171512]/40 sm:block",
+            "kage-ink-speck absolute hidden rounded-full bg-[#211C26]/40 sm:block",
             speck.size
           )}
           style={{
@@ -66,7 +66,7 @@ export function JapaneseAmbientEffects({
           alt=""
           width={180}
           height={173}
-          className="kage-float-slow absolute right-[3%] top-[14%] hidden h-auto w-8 rotate-[28deg] opacity-[0.14] lg:block"
+          className="kage-float-slow kage-sakura-wash absolute right-[3%] top-[14%] hidden h-auto w-8 rotate-[28deg] opacity-[0.18] lg:block"
         />
       )}
 
@@ -76,7 +76,7 @@ export function JapaneseAmbientEffects({
           alt=""
           width={180}
           height={173}
-          className="kage-float-slow absolute bottom-16 right-[8%] hidden h-auto w-12 -rotate-[18deg] opacity-[0.18] md:block"
+          className="kage-float-slow kage-sakura-wash absolute bottom-16 right-[8%] hidden h-auto w-12 -rotate-[18deg] opacity-[0.22] md:block"
         />
       )}
     </div>

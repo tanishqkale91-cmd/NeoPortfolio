@@ -13,7 +13,7 @@ interface ContactLinksProps {
 
 export function ContactLinks({ compact = false, stagger = true }: ContactLinksProps) {
   return (
-    <ul className="divide-y divide-[#171512]/20 border-y-[2px] border-[#171512]">
+    <ul className="divide-y divide-[#211C26]/20 border-y-[2px] border-[#211C26]">
       {SOCIAL_LINKS.map((item, idx) => {
         const Icon =
           item.platform === "github"
@@ -43,10 +43,10 @@ export function ContactLinks({ compact = false, stagger = true }: ContactLinksPr
               href={href}
               target={isEmail ? undefined : "_blank"}
               rel={isEmail ? undefined : "noopener noreferrer"}
-              className="group flex items-center justify-between gap-4 px-3.5 py-4 transition-colors duration-200 hover:bg-[#171512] hover:text-[#F2E8D5]"
+              className="group flex items-center justify-between gap-4 px-3.5 py-4 transition-colors duration-200 hover:bg-[#211C26] hover:text-[#F7F0E8]"
             >
               <div className="flex min-w-0 items-center gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center border-[1.5px] border-[#171512]/35 bg-[#E6DAC4]/82 text-[#C8322B] transition-colors group-hover:border-[#C8322B] group-hover:bg-[#C8322B] group-hover:text-[#F2E8D5]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center border-[1.5px] border-[#211C26]/35 bg-[#EFE5DB]/82 text-[#7654A8] transition-colors group-hover:border-[#7654A8] group-hover:bg-[#7654A8] group-hover:text-[#F7F0E8]">
                   <Icon className="h-4.5 w-4.5" />
                 </span>
                 <div className="min-w-0">
@@ -54,7 +54,7 @@ export function ContactLinks({ compact = false, stagger = true }: ContactLinksPr
                     {item.label}
                   </p>
                   {!compact && (
-                    <p className="mt-1 truncate type-data-inline text-[#524B42] transition-colors group-hover:text-[#E6DAC4]">
+                    <p className="mt-1 truncate type-data-inline text-[#564959] transition-colors group-hover:text-[#EFE5DB]">
                       {item.handle}
                     </p>
                   )}

@@ -46,12 +46,12 @@ export function EditorialHeading({
         <h2
           className={cn(
             "type-section-heading",
-            isDark ? "text-[#F2E8D5]" : "text-[#171512]"
+            isDark ? "text-[#F7F0E8]" : "text-[#211C26]"
           )}
           data-kage-heading
         >
           <span className="block">{lines[0]}</span>
-          <span className="block text-[#C8322B]">{lines[1]}</span>
+          <span className="block text-[#7654A8]">{lines[1]}</span>
         </h2>
       </BrushstrokeReveal>
 
@@ -60,7 +60,7 @@ export function EditorialHeading({
           className={cn(
             "mt-5 type-section-subtitle",
             align === "center" && "mx-auto",
-            isDark ? "text-[#E6DAC4]/88" : "text-[#524B42]"
+            isDark ? "text-[#EFE5DB]/88" : "text-[#564959]"
           )}
         >
           {subtitle}

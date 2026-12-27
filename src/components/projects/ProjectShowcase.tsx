@@ -17,7 +17,7 @@ interface ProjectShowcaseProps {
   projects: ProjectItem[];
 }
 
-function InkChapterDivider({ color = "#C8322B", reduced }: { color?: string; reduced: boolean }) {
+function InkChapterDivider({ color = "#7654A8", reduced }: { color?: string; reduced: boolean }) {
   return (
     <svg
       viewBox="0 0 1000 18"
@@ -38,7 +38,7 @@ function InkChapterDivider({ color = "#C8322B", reduced }: { color?: string; red
       />
       <motion.path
         d="M720 14 C820 12, 910 15, 985 11"
-        stroke="#171512"
+        stroke="#211C26"
         strokeWidth="1.4"
         strokeLinecap="round"
         initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
@@ -51,11 +51,11 @@ function InkChapterDivider({ color = "#C8322B", reduced }: { color?: string; red
 }
 
 const PROJECT_ACCENTS: Record<string, string> = {
-  threadhub: "#C8322B",
-  geekstober: "#B99A62",
-  bhashini: "#8F2825",
-  "emergency-route": "#C8322B",
-  "faculty-platform": "#171512",
+  threadhub: "#7654A8",
+  geekstober: "#E8A0B5",
+  bhashini: "#5B3D86",
+  "emergency-route": "#D88FA8",
+  "faculty-platform": "#211C26",
 };
 
 export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
@@ -132,7 +132,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                 style={reduced ? undefined : { x: featNumX }}
                 className="pointer-events-none absolute -top-14 right-2 z-0 hidden select-none lg:block"
               >
-                <span className="font-display text-[10.5rem] leading-none text-[#A89B87]/28 kage-tabular">
+                <span className="font-display text-[10.5rem] leading-none text-[#9B8DA3]/28 kage-tabular">
                   {wideFeature.number}
                 </span>
               </motion.div>
@@ -141,7 +141,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                   project={wideFeature}
                   aspectClass="aspect-[16/9]"
                   direction="diagonal"
-                  accentColor={PROJECT_ACCENTS[wideFeature.id] ?? "#C8322B"}
+                  accentColor={PROJECT_ACCENTS[wideFeature.id] ?? "#7654A8"}
                   onOpen={handleOpenProject}
                   priority={true}
                 />
@@ -156,16 +156,16 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                 transition={{ duration: 0.5, ease: KAGE_EASE.framerEditorial }}
                 className="flex items-center gap-3 lg:flex-col lg:items-start lg:gap-1"
               >
-                <span className="font-display text-5xl leading-none text-[#C8322B] kage-tabular">
+                <span className="font-display text-5xl leading-none text-[#7654A8] kage-tabular">
                   {wideFeature.number}
                 </span>
-                <span className="font-jp text-2xl font-black text-[#171512]">
+                <span className="font-jp text-2xl font-black text-[#211C26]">
                   {wideFeature.kanji}
                 </span>
               </motion.div>
               <ProjectCard project={wideFeature} onOpen={handleOpenProject} />
             </TextReveal>
-            <InkChapterDivider color={PROJECT_ACCENTS[wideFeature.id] ?? "#C8322B"} reduced={reduced} />
+            <InkChapterDivider color={PROJECT_ACCENTS[wideFeature.id] ?? "#7654A8"} reduced={reduced} />
           </article>
         )}
 
@@ -180,7 +180,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: "some" }}
                   transition={{ duration: 0.55, ease: KAGE_EASE.framerEditorial }}
-                  className="pointer-events-none absolute -left-4 -top-11 z-0 hidden select-none font-display text-[7.5rem] leading-none text-[#B99A62]/38 sm:block kage-tabular"
+                  className="pointer-events-none absolute -left-4 -top-11 z-0 hidden select-none font-display text-[7.5rem] leading-none text-[#E8A0B5]/38 sm:block kage-tabular"
                 >
                   {splitLeft.number}
                 </motion.span>
@@ -190,7 +190,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                     aspectClass="aspect-[4/3]"
                     direction="left"
                     delay={0.08}
-                    accentColor={PROJECT_ACCENTS[splitLeft.id] ?? "#B99A62"}
+                    accentColor={PROJECT_ACCENTS[splitLeft.id] ?? "#E8A0B5"}
                     onOpen={handleOpenProject}
                   />
                 </div>
@@ -199,7 +199,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                 <ProjectCard project={splitLeft} onOpen={handleOpenProject} />
               </TextReveal>
             </div>
-            <InkChapterDivider color={PROJECT_ACCENTS[splitLeft.id] ?? "#B99A62"} reduced={reduced} />
+            <InkChapterDivider color={PROJECT_ACCENTS[splitLeft.id] ?? "#E8A0B5"} reduced={reduced} />
           </article>
         )}
 
@@ -220,7 +220,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.55, ease: KAGE_EASE.framerEditorial }}
-                className="pointer-events-none absolute -right-4 -top-11 z-0 hidden select-none font-display text-[7.5rem] leading-none text-[#C8322B]/24 sm:block kage-tabular"
+                className="pointer-events-none absolute -right-4 -top-11 z-0 hidden select-none font-display text-[7.5rem] leading-none text-[#7654A8]/24 sm:block kage-tabular"
               >
                 {splitRight.number}
               </motion.span>
@@ -230,7 +230,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                   aspectClass="aspect-[4/3]"
                   direction="right"
                   delay={0.08}
-                  accentColor={PROJECT_ACCENTS[splitRight.id] ?? "#8F2825"}
+                  accentColor={PROJECT_ACCENTS[splitRight.id] ?? "#5B3D86"}
                   onOpen={handleOpenProject}
                 />
               </div>
@@ -241,13 +241,13 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
 
       {/* Natural Vertical Exhibition Band for Plates 04 & 05 (zero scroll hijacking) */}
       {archiveProjects.length > 0 && (
-        <div className="relative z-10 w-full border-y-[2px] border-[#171512] bg-[#E6DAC4]/88 py-14 lg:py-20">
+        <div className="relative z-10 w-full border-y-[2px] border-[#211C26] bg-[#EFE5DB]/88 py-14 lg:py-20">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-            <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#171512]/22 pb-4">
-              <span className="type-meta text-[#171512]">
+            <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#211C26]/22 pb-4">
+              <span className="type-meta text-[#211C26]">
                 ARCHIVE PLATES {"//"} 04 — 05
               </span>
-              <span className="type-meta-micro text-[#8F2825]">
+              <span className="type-meta-micro text-[#5B3D86]">
                 SELECTED BUILDS · 鍛
               </span>
             </div>
@@ -270,7 +270,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                       aspectClass="aspect-[16/10]"
                       direction={idx % 2 === 1 ? "right" : "left"}
                       delay={0.06}
-                      accentColor={PROJECT_ACCENTS[project.id] ?? "#C8322B"}
+                      accentColor={PROJECT_ACCENTS[project.id] ?? "#7654A8"}
                       onOpen={handleOpenProject}
                     />
                   </div>
@@ -283,10 +283,10 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                     }
                   >
                     <div className="flex items-baseline gap-3">
-                      <span className="font-display text-6xl leading-none text-[#C8322B] kage-tabular">
+                      <span className="font-display text-6xl leading-none text-[#7654A8] kage-tabular">
                         {project.number}
                       </span>
-                      <span className="font-jp text-2xl font-black text-[#171512]">
+                      <span className="font-jp text-2xl font-black text-[#211C26]">
                         {project.kanji}
                       </span>
                     </div>
@@ -300,21 +300,21 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
               ))}
             </div>
 
-            <div className="mt-16 flex flex-col items-start justify-between gap-6 border-[2px] border-[#171512] bg-[#171512] p-7 text-[#F2E8D5] sm:flex-row sm:items-center sm:p-9">
+            <div className="mt-16 flex flex-col items-start justify-between gap-6 border-[2px] border-[#211C26] bg-[#211C26] p-7 text-[#F7F0E8] sm:flex-row sm:items-center sm:p-9">
               <div>
-                <span className="type-meta text-[#B99A62]">
+                <span className="type-meta text-[#E8A0B5]">
                   END OF FORGE {"//"} 鍛
                 </span>
-                <p className="mt-2 font-display text-3xl uppercase leading-[0.95] text-[#F2E8D5] sm:text-4xl">
+                <p className="mt-2 font-display text-3xl uppercase leading-[0.95] text-[#F7F0E8] sm:text-4xl">
                   MORE BUILDS IN PROGRESS.
                 </p>
-                <p className="mt-2 font-body text-sm leading-relaxed text-[#E6DAC4]/85">
+                <p className="mt-2 font-body text-sm leading-relaxed text-[#EFE5DB]/85">
                   Explore all public repositories on{" "}
                   <a
                     href="https://github.com/tanishqkale91-cmd"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#B99A62] underline underline-offset-4 hover:text-[#F2E8D5]"
+                    className="text-[#E8A0B5] underline underline-offset-4 hover:text-[#F7F0E8]"
                   >
                     github.com/tanishqkale91-cmd
                   </a>
@@ -323,7 +323,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
               </div>
               <a
                 href="#activity"
-                className="group inline-flex shrink-0 items-center gap-2 type-button text-[#C8322B] transition-colors hover:text-[#F2E8D5]"
+                className="group inline-flex shrink-0 items-center gap-2 type-button text-[#7654A8] transition-colors hover:text-[#F7F0E8]"
               >
                 <span>CONTINUE TO ACTIVITY</span>
                 <ArrowRight

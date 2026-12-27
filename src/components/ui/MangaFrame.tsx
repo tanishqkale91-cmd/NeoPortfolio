@@ -20,21 +20,21 @@ export function MangaFrame({
   return (
     <div
       className={cn(
-        "relative border-[#171512] bg-[#E6DAC4]",
+        "relative border-[#211C26] bg-[#EFE5DB]",
         thick ? "border-[3px]" : "border-[2px]",
-        shadow === "ink" && "shadow-[8px_8px_0_#171512]",
+        shadow === "ink" && "shadow-[8px_8px_0_#211C26]",
         shadow === "gold" &&
-          "shadow-[10px_10px_0_#B99A62,10px_10px_0_2px_#171512]",
-        shadow === "vermilion" && "shadow-[8px_8px_0_#C8322B]",
+          "shadow-[10px_10px_0_#E8A0B5,10px_10px_0_2px_#211C26]",
+        shadow === "vermilion" && "shadow-[8px_8px_0_#7654A8]",
         className
       )}
     >
       {children}
       {(caption || kanjiStamp) && (
-        <div className="flex items-center justify-between border-t-[2px] border-[#171512] bg-[#F2E8D5] px-3 py-1.5 type-meta-micro text-[#171512]">
+        <div className="flex items-center justify-between border-t-[2px] border-[#211C26] bg-[#F7F0E8] px-3 py-1.5 type-meta-micro text-[#211C26]">
           <span>{caption ?? ""}</span>
           {kanjiStamp && (
-            <span className="font-jp text-xs font-black text-[#C8322B]">
+            <span className="font-jp text-xs font-black text-[#7654A8]">
               {kanjiStamp}
             </span>
           )}

@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F2E8D5",
+  themeColor: "#F7F0E8",
   width: "device-width",
   initialScale: 1,
 };
@@ -78,7 +78,7 @@ export default function RootLayout({
           [data-kage-loader]{position:fixed;inset:0;z-index:9999;overflow:hidden}
         `}</style>
       </head>
-      <body className="kage-paper-surface min-h-full flex flex-col bg-[#F2E8D5] text-[#171512] selection:bg-[#C8322B] selection:text-[#F2E8D5]">
+      <body className="kage-paper-surface min-h-full flex flex-col bg-[#F7F0E8] text-[#211C26] selection:bg-[#7654A8] selection:text-[#F7F0E8]">
         {children}
       </body>
     </html>

@@ -31,15 +31,15 @@ export function HeroTypography({ ready = true }: HeroTypographyProps) {
           initial={reduced ? { opacity: 1 } : { y: 8, opacity: 0 }}
           animate={active ? { y: 0, opacity: 1 } : { y: 8, opacity: 0 }}
           transition={{ duration: 0.4, delay: 0.08, ease: KAGE_EASE.framerEditorial }}
-          className="mb-4 flex items-center gap-2.5 type-meta-micro text-[#524B42] kage-tabular"
+          className="mb-4 flex items-center gap-2.5 type-meta-micro text-[#564959] kage-tabular"
         >
           <span
-            className="inline-block h-[2px] w-7 bg-[#C8322B]"
+            className="inline-block h-[2px] w-7 bg-[#7654A8]"
             aria-hidden="true"
           />
           <span>
             {PORTFOLIO.locationLabel}{" "}
-            <span className="mx-1.5 text-[#C8322B]">•</span> ISSUE{" "}
+            <span className="mx-1.5 text-[#7654A8]">•</span> ISSUE{" "}
             {PORTFOLIO.portfolioYear}
           </span>
         </motion.p>
@@ -54,17 +54,17 @@ export function HeroTypography({ ready = true }: HeroTypographyProps) {
               active ? { scale: 1, opacity: 0.18 } : { scale: 0.65, opacity: 0 }
             }
             transition={{ duration: 0.72, delay: 0.06, ease: KAGE_EASE.framerEditorial }}
-            className="pointer-events-none absolute -left-5 -top-5 -z-10 h-20 w-20 rounded-full bg-[#C8322B] sm:h-24 sm:w-24"
+            className="pointer-events-none absolute -left-5 -top-5 -z-10 h-20 w-20 rounded-full bg-[#7654A8] sm:h-24 sm:w-24"
           />
 
           {/* Subtle ink registration bracket top-left */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -left-2.5 -top-2 h-3.5 w-3.5 border-l-[2px] border-t-[2px] border-[#171512]/55"
+            className="pointer-events-none absolute -left-2.5 -top-2 h-3.5 w-3.5 border-l-[2px] border-t-[2px] border-[#211C26]/55"
           />
 
           <h1
-            className="type-hero relative flex select-none text-[#171512]"
+            className="type-hero relative flex select-none text-[#211C26]"
             aria-label={`${PORTFOLIO.brand} — ${PORTFOLIO.fullName}`}
           >
             {letters.map((char, idx) => (
@@ -110,11 +110,11 @@ export function HeroTypography({ ready = true }: HeroTypographyProps) {
               delay: 0.42,
               ease: KAGE_EASE.framerEditorial,
             }}
-            className="relative mb-2.5 inline-flex h-[48px] w-[48px] shrink-0 select-none items-center justify-center border-[2.5px] border-[#171512] bg-[#C8322B] font-jp text-[1.7rem] font-black leading-none text-[#F2E8D5] shadow-[3px_3px_0_#171512] sm:mb-3.5 sm:h-[58px] sm:w-[58px] sm:text-[2.1rem]"
+            className="relative mb-2.5 inline-flex h-[48px] w-[48px] shrink-0 select-none items-center justify-center border-[2.5px] border-[#211C26] bg-[#7654A8] font-jp text-[1.7rem] font-black leading-none text-[#F7F0E8] shadow-[3px_3px_0_#211C26] sm:mb-3.5 sm:h-[58px] sm:w-[58px] sm:text-[2.1rem]"
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-[3.5px] border border-[#F2E8D5]/55"
+              className="pointer-events-none absolute inset-[3.5px] border border-[#F7F0E8]/55"
             />
             <span className="translate-y-[-0.02em]">{PORTFOLIO.kanji}</span>
           </motion.span>
@@ -128,7 +128,7 @@ export function HeroTypography({ ready = true }: HeroTypographyProps) {
           >
             <motion.path
               d="M2 20 C26 6, 56 6, 80 14"
-              stroke="#C8322B"
+              stroke="#7654A8"
               strokeWidth="2.2"
               strokeLinecap="round"
               initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
@@ -137,7 +137,7 @@ export function HeroTypography({ ready = true }: HeroTypographyProps) {
             />
             <motion.path
               d="M71 7 L83 14 L72 22"
-              stroke="#171512"
+              stroke="#211C26"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -157,7 +157,7 @@ export function HeroTypography({ ready = true }: HeroTypographyProps) {
                 active ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }
               }
               transition={{ duration: 0.48, delay: 0.34, ease: KAGE_EASE.framerEditorial }}
-              className="type-hero-name text-[#171512]"
+              className="type-hero-name text-[#211C26]"
             >
               {PORTFOLIO.fullName}
             </motion.p>
@@ -171,7 +171,7 @@ export function HeroTypography({ ready = true }: HeroTypographyProps) {
           >
             <motion.path
               d="M2 10C78 4 176 13 276 6"
-              stroke="#C8322B"
+              stroke="#7654A8"
               strokeWidth="5"
               strokeLinecap="round"
               initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
@@ -180,7 +180,7 @@ export function HeroTypography({ ready = true }: HeroTypographyProps) {
             />
             <motion.path
               d="M28 14C108 11 198 14 260 11"
-              stroke="#171512"
+              stroke="#211C26"
               strokeWidth="1.4"
               strokeLinecap="round"
               initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
@@ -195,17 +195,17 @@ export function HeroTypography({ ready = true }: HeroTypographyProps) {
           initial={reduced ? { opacity: 1 } : { y: 12, opacity: 0 }}
           animate={active ? { y: 0, opacity: 1 } : { y: 12, opacity: 0 }}
           transition={{ duration: 0.44, delay: 0.48, ease: KAGE_EASE.framerEditorial }}
-          className="mt-4 w-full max-w-[465px] border-y border-[#171512]/28 py-2.5"
+          className="mt-4 w-full max-w-[465px] border-y border-[#211C26]/28 py-2.5"
         >
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center border border-[#171512] bg-[#B99A62] px-2 py-0.5 font-ui text-[10px] font-bold tracking-[0.14em] text-[#171512] kage-tabular">
+            <span className="inline-flex items-center border border-[#211C26] bg-[#E8A0B5] px-2 py-0.5 font-ui text-[10px] font-bold tracking-[0.14em] text-[#211C26] kage-tabular">
               CH.01
             </span>
-            <p className="type-hero-role text-[#171512]">
+            <p className="type-hero-role text-[#211C26]">
               {PORTFOLIO.roleTitle}
             </p>
           </div>
-          <p className="mt-1 pl-[1px] type-meta-micro text-[#8F2825]">
+          <p className="mt-1 pl-[1px] type-meta-micro text-[#5B3D86]">
             {PORTFOLIO.roleSubtitle}
           </p>
         </motion.div>
@@ -219,7 +219,7 @@ export function HeroTypography({ ready = true }: HeroTypographyProps) {
                 active ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }
               }
               transition={{ duration: 0.46, delay: 0.56, ease: KAGE_EASE.framerEditorial }}
-              className="text-[#171512]"
+              className="text-[#211C26]"
             >
               {PORTFOLIO.heroStatements[0]}
             </motion.p>
@@ -231,7 +231,7 @@ export function HeroTypography({ ready = true }: HeroTypographyProps) {
                 active ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }
               }
               transition={{ duration: 0.46, delay: 0.65, ease: KAGE_EASE.framerEditorial }}
-              className="text-[#524B42]"
+              className="text-[#564959]"
             >
               {PORTFOLIO.heroStatements[1]}
             </motion.p>
@@ -281,23 +281,23 @@ export function HeroTypography({ ready = true }: HeroTypographyProps) {
           initial={reduced ? { opacity: 1 } : { y: 14, opacity: 0 }}
           animate={active ? { y: 0, opacity: 1 } : { y: 14, opacity: 0 }}
           transition={{ duration: 0.44, delay: 0.84, ease: KAGE_EASE.framerEditorial }}
-          className="mt-6 grid w-full max-w-[465px] grid-cols-2 border-[2px] border-[#171512] bg-[#F2E8D5]/94 shadow-[4px_4px_0_#171512]"
+          className="mt-6 grid w-full max-w-[465px] grid-cols-2 border-[2px] border-[#211C26] bg-[#F7F0E8]/94 shadow-[4px_4px_0_#211C26]"
         >
           {EDITORIAL_PANEL_ITEMS.map((item, idx) => (
             <div
               key={item.label}
               className={[
                 "px-3.5 py-2.5",
-                idx % 2 === 0 ? "border-r border-[#171512]/18" : "",
-                idx < 2 ? "border-b border-[#171512]/18" : "",
+                idx % 2 === 0 ? "border-r border-[#211C26]/18" : "",
+                idx < 2 ? "border-b border-[#211C26]/18" : "",
               ]
                 .filter(Boolean)
                 .join(" ")}
             >
-              <dt className="font-ui text-[10px] font-bold uppercase tracking-[0.14em] text-[#8F2825]">
+              <dt className="font-ui text-[10px] font-bold uppercase tracking-[0.14em] text-[#5B3D86]">
                 {item.label}
               </dt>
-              <dd className="mt-0.5 font-ui text-[0.82rem] font-semibold leading-snug text-[#171512] kage-tabular">
+              <dd className="mt-0.5 font-ui text-[0.82rem] font-semibold leading-snug text-[#211C26] kage-tabular">
                 {item.value}
               </dd>
             </div>
@@ -314,12 +314,12 @@ export function HeroTypography({ ready = true }: HeroTypographyProps) {
       >
         <div
           aria-hidden="true"
-          className="kage-hero-hline mb-3.5 h-[1.5px] w-full origin-left bg-[#171512]/28"
+          className="kage-hero-hline mb-3.5 h-[1.5px] w-full origin-left bg-[#211C26]/28"
         />
         <div className="flex flex-wrap items-end justify-between gap-4">
           <a
             href="#about"
-            className="group inline-flex items-center gap-3 type-meta-micro text-[#171512]"
+            className="group inline-flex items-center gap-3 type-meta-micro text-[#211C26]"
           >
             <svg
               viewBox="0 0 24 38"
@@ -329,13 +329,13 @@ export function HeroTypography({ ready = true }: HeroTypographyProps) {
             >
               <path
                 d="M14 2C6 12 6 22 12 34"
-                stroke="#C8322B"
+                stroke="#7654A8"
                 strokeWidth="2"
                 strokeLinecap="round"
               />
               <path
                 d="M6 27L12 35L18 27"
-                stroke="#171512"
+                stroke="#211C26"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -348,7 +348,7 @@ export function HeroTypography({ ready = true }: HeroTypographyProps) {
             </span>
           </a>
 
-          <p className="type-meta-micro text-[#524B42]">
+          <p className="type-meta-micro text-[#564959]">
             {PORTFOLIO.heroStackTags.join("  •  ")}
           </p>
         </div>

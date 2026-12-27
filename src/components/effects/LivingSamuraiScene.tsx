@@ -109,7 +109,7 @@ export function LivingSamuraiScene({
             className="kage-sun-pulse pointer-events-none absolute left-[49%] top-[24.5%] h-[42%] w-[54%] -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
               background:
-                "radial-gradient(circle, rgba(200,50,43,0.28) 0%, rgba(185,154,98,0.12) 48%, transparent 74%)",
+                "radial-gradient(circle, rgba(118,84,168,0.28) 0%, rgba(232,160,181,0.12) 48%, transparent 74%)",
             }}
           />
 
@@ -183,7 +183,7 @@ export function LivingSamuraiScene({
               className="kage-blade-glint block h-[2px] w-full"
               style={{
                 background:
-                  "linear-gradient(90deg, transparent 0%, rgba(242,232,213,0.88) 50%, transparent 100%)",
+                  "linear-gradient(90deg, transparent 0%, rgba(247,240,232,0.88) 50%, transparent 100%)",
               }}
             />
           </div>
@@ -194,7 +194,7 @@ export function LivingSamuraiScene({
             className="kage-canopy-dapple pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(118deg, transparent 22%, rgba(242,232,213,0.18) 44%, transparent 66%)",
+                "linear-gradient(118deg, transparent 22%, rgba(247,240,232,0.18) 44%, transparent 66%)",
             }}
           />
 
@@ -203,7 +203,7 @@ export function LivingSamuraiScene({
             <span
               key={`${mote.left}-${mote.top}`}
               aria-hidden="true"
-              className="kage-scene-mote pointer-events-none absolute h-1.5 w-1.5 rounded-full bg-[#F2E8D5]/75"
+              className="kage-scene-mote pointer-events-none absolute h-1.5 w-1.5 rounded-full bg-[#F7F0E8]/75"
               style={{
                 left: mote.left,
                 top: mote.top,
@@ -234,7 +234,7 @@ export function LivingSamuraiScene({
                 alt=""
                 width={180}
                 height={173}
-                className="h-auto w-full select-none drop-shadow-[1px_2px_0_rgba(23,21,18,0.28)]"
+                className="h-auto w-full select-none drop-shadow-[1px_2px_0_rgba(33,28,38,0.28)]"
               />
             </div>
           ))}
@@ -248,7 +248,7 @@ export function LivingSamuraiScene({
             className="kage-sun-pulse pointer-events-none absolute left-[86.5%] top-[42.5%] h-[22%] w-[16%] -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
               background:
-                "radial-gradient(circle, rgba(200,50,43,0.52) 0%, rgba(200,50,43,0.16) 46%, transparent 74%)",
+                "radial-gradient(circle, rgba(118,84,168,0.52) 0%, rgba(118,84,168,0.16) 46%, transparent 74%)",
             }}
           />
           <div
@@ -326,7 +326,7 @@ export function LivingSamuraiScene({
             className="kage-canopy-dapple pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(125deg, transparent 10%, rgba(242,232,213,0.24) 32%, transparent 56%)",
+                "linear-gradient(125deg, transparent 10%, rgba(247,240,232,0.24) 32%, transparent 56%)",
             }}
           />
 

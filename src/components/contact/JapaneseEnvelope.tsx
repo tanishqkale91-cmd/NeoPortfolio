@@ -34,7 +34,7 @@ export function JapaneseEnvelope({
               transition: { duration: 0.34, ease: KAGE_EASE.framerEditorial },
             }
       }
-      className="relative overflow-hidden border-[2.5px] border-[#171512] bg-[#E6DAC4] shadow-[10px_10px_0_#171512]"
+      className="relative overflow-hidden border-[2.5px] border-[#211C26] bg-[#EFE5DB] shadow-[10px_10px_0_#211C26]"
     >
       {/* Organic washi grain & ink corner washes */}
       <div
@@ -65,11 +65,11 @@ export function JapaneseEnvelope({
       />
 
       {/* Envelope Top Header Band */}
-      <div className="relative z-10 flex items-center justify-between gap-3 border-b-[2px] border-[#171512] bg-[#171512] px-5 py-3.5 text-[#F2E8D5] sm:px-7">
-        <span className="truncate type-meta text-[#B99A62]">
+      <div className="relative z-10 flex items-center justify-between gap-3 border-b-[2px] border-[#211C26] bg-[#211C26] px-5 py-3.5 text-[#F7F0E8] sm:px-7">
+        <span className="truncate type-meta text-[#E8A0B5]">
           SEALED CORRESPONDENCE {"//"} LETTER 07
         </span>
-        <span className="shrink-0 font-jp text-base font-black text-[#C8322B]">
+        <span className="shrink-0 font-jp text-base font-black text-[#7654A8]">
           封
         </span>
       </div>
@@ -91,15 +91,15 @@ export function JapaneseEnvelope({
         >
           <path
             d="M0 0 L800 0 L400 186 Z"
-            fill="#F2E8D5"
+            fill="#F7F0E8"
             fillOpacity="0.92"
-            stroke="#171512"
+            stroke="#211C26"
             strokeWidth="2.5"
           />
           <path
             d="M12 6 L400 176 L788 6"
             fill="none"
-            stroke="#B99A62"
+            stroke="#E8A0B5"
             strokeWidth="1.5"
             strokeDasharray="6 6"
             opacity="0.72"
@@ -116,7 +116,7 @@ export function JapaneseEnvelope({
           <path
             d="M0 220 L400 72 L800 220"
             fill="none"
-            stroke="#171512"
+            stroke="#211C26"
             strokeWidth="1.5"
           />
         </svg>
@@ -124,13 +124,13 @@ export function JapaneseEnvelope({
         {/* Vertical Japanese recipient slip on left margin */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-5 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-2 border border-[#171512]/32 bg-[#F2E8D5]/90 px-2.5 py-3.5 sm:flex"
+          className="pointer-events-none absolute left-5 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-2 border border-[#211C26]/32 bg-[#F7F0E8]/90 px-2.5 py-3.5 sm:flex"
         >
-          <span className="kage-vertical-text type-kanji-annotation text-[#171512]">
+          <span className="kage-vertical-text type-kanji-annotation text-[#211C26]">
             谷敷・影宛
           </span>
-          <span className="h-[1px] w-3.5 bg-[#C8322B]" />
-          <span className="type-meta-micro text-[#524B42] kage-tabular">
+          <span className="h-[1px] w-3.5 bg-[#7654A8]" />
+          <span className="type-meta-micro text-[#564959] kage-tabular">
             07
           </span>
         </div>
@@ -142,7 +142,7 @@ export function JapaneseEnvelope({
           width={180}
           height={173}
           aria-hidden="true"
-          className="kage-float-slow pointer-events-none absolute bottom-6 right-6 hidden h-auto w-12 rotate-[22deg] opacity-72 sm:block"
+          className="kage-float-slow kage-sakura-wash pointer-events-none absolute bottom-6 right-6 hidden h-auto w-12 rotate-[22deg] opacity-72 sm:block"
         />
 
         {/* Clickable Vermilion Wax / Hanko Seal */}
@@ -163,20 +163,20 @@ export function JapaneseEnvelope({
                   : { scale: 1, opacity: 1 }
               }
               transition={{ duration: opening ? 0.38 : 0.24 }}
-              className="relative flex h-28 w-28 items-center justify-center border-[4px] border-[#171512] bg-[#C8322B] font-jp text-6xl font-black text-[#F2E8D5] shadow-[6px_6px_0_#171512] transition-colors group-hover:bg-[#8F2825] sm:h-32 sm:w-32 sm:text-7xl"
+              className="relative flex h-28 w-28 items-center justify-center border-[4px] border-[#211C26] bg-[#7654A8] font-jp text-6xl font-black text-[#F7F0E8] shadow-[6px_6px_0_#211C26] transition-colors group-hover:bg-[#5B3D86] sm:h-32 sm:w-32 sm:text-7xl"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-[6px] border-[1.5px] border-[#F2E8D5]/65"
+                className="pointer-events-none absolute inset-[6px] border-[1.5px] border-[#F7F0E8]/65"
               />
               文
             </motion.span>
 
             <div className="space-y-1.5">
-              <p className="font-display text-[clamp(1.95rem,3.4vw,2.65rem)] uppercase leading-none tracking-[0.04em] text-[#171512]">
+              <p className="font-display text-[clamp(1.95rem,3.4vw,2.65rem)] uppercase leading-none tracking-[0.04em] text-[#211C26]">
                 {opening ? "UNSEALING LETTER..." : "CLICK SEAL TO OPEN"}
               </p>
-              <p className="type-meta-micro text-[#8F2825]">
+              <p className="type-meta-micro text-[#5B3D86]">
                 TANISHQ KALE {"//"} EMAIL · GITHUB · LINKEDIN
               </p>
             </div>
@@ -185,9 +185,9 @@ export function JapaneseEnvelope({
       </div>
 
       {/* Bottom Hairline Accent */}
-      <div className="relative z-10 flex items-center justify-between border-t border-[#171512]/25 bg-[#F2E8D5]/80 px-5 py-2.5 type-meta-micro text-[#524B42] sm:px-7">
+      <div className="relative z-10 flex items-center justify-between border-t border-[#211C26]/25 bg-[#F7F0E8]/80 px-5 py-2.5 type-meta-micro text-[#564959] sm:px-7">
         <span>WARM WASHI EDITION</span>
-        <span className="type-kanji-annotation text-[#8F2825]">
+        <span className="type-kanji-annotation text-[#5B3D86]">
           手紙を開く
         </span>
       </div>

@@ -66,7 +66,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#171512]/75"
+            className="absolute inset-0 bg-[#211C26]/75"
             aria-hidden="true"
           />
 
@@ -76,16 +76,16 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
             animate={{ x: "0%" }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.42, ease: KAGE_EASE.framerEditorial }}
-            className="relative z-10 flex h-full w-full max-w-[680px] flex-col overflow-y-auto border-l-[3px] border-[#171512] bg-[#F2E8D5] shadow-[-12px_0_0_rgba(23,22,19,0.28)]"
+            className="relative z-10 flex h-full w-full max-w-[680px] flex-col overflow-y-auto border-l-[3px] border-[#211C26] bg-[#F7F0E8] shadow-[-12px_0_0_rgba(23,22,19,0.28)]"
           >
             {/* Sticky Sheet Header */}
-            <div className="sticky top-0 z-20 flex items-center justify-between border-b-[2.5px] border-[#171512] bg-[#171512] px-5 py-4 text-[#F2E8D5] sm:px-7">
+            <div className="sticky top-0 z-20 flex items-center justify-between border-b-[2.5px] border-[#211C26] bg-[#211C26] px-5 py-4 text-[#F7F0E8] sm:px-7">
               <div className="flex items-center gap-3">
-                <span className="type-meta text-[#B99A62] kage-tabular">
+                <span className="type-meta text-[#E8A0B5] kage-tabular">
                   {project.plateCode}
                 </span>
-                <span className="text-[#E6DAC4]/40">/</span>
-                <span className="font-jp text-base font-black text-[#C8322B]">
+                <span className="text-[#EFE5DB]/40">/</span>
+                <span className="font-jp text-base font-black text-[#7654A8]">
                   {project.kanji}
                 </span>
               </div>
@@ -94,14 +94,14 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close project dossier"
-                className="inline-flex h-10 w-10 items-center justify-center border-[2px] border-[#F2E8D5] bg-[#C8322B] text-[#F2E8D5] transition-colors hover:bg-[#8F2825]"
+                className="inline-flex h-10 w-10 items-center justify-center border-[2px] border-[#F7F0E8] bg-[#7654A8] text-[#F7F0E8] transition-colors hover:bg-[#5B3D86]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             {/* Artwork */}
-            <div className="relative aspect-[16/10] w-full shrink-0 border-b-[2.5px] border-[#171512] bg-[#171512]">
+            <div className="relative aspect-[16/10] w-full shrink-0 border-b-[2.5px] border-[#211C26] bg-[#211C26]">
               <Image
                 src={project.image}
                 alt={project.imageAlt}
@@ -115,7 +115,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
             <div className="flex flex-col gap-7 p-6 sm:p-8">
               <div>
                 <div className="flex items-center justify-between gap-4">
-                  <span className="type-meta text-[#8F2825]">
+                  <span className="type-meta text-[#5B3D86]">
                     {project.category}
                   </span>
                   <JapaneseSeal
@@ -126,38 +126,38 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                 </div>
                 <h3
                   id="project-dossier-title"
-                  className="mt-3 font-display text-[clamp(2.3rem,5.5vw,3.5rem)] uppercase leading-[0.9] tracking-[-0.015em] text-[#171512]"
+                  className="mt-3 font-display text-[clamp(2.3rem,5.5vw,3.5rem)] uppercase leading-[0.9] tracking-[-0.015em] text-[#211C26]"
                 >
                   {project.name}
                 </h3>
-                <p className="mt-2 font-editorial text-lg font-medium text-[#524B42]">
+                <p className="mt-2 font-editorial text-lg font-medium text-[#564959]">
                   {project.subtitle}
                 </p>
               </div>
 
-              <div className="border-t border-[#171512]/25 pt-5">
-                <h4 className="type-meta text-[#524B42]">OVERVIEW</h4>
-                <p className="mt-2 type-body text-[#171512]">
+              <div className="border-t border-[#211C26]/25 pt-5">
+                <h4 className="type-meta text-[#564959]">OVERVIEW</h4>
+                <p className="mt-2 type-body text-[#211C26]">
                   {project.description}
                 </p>
               </div>
 
-              <div className="border-[2px] border-[#171512] bg-[#E6DAC4] p-5">
-                <h4 className="type-meta text-[#171512]">CONTRIBUTION</h4>
-                <p className="mt-2 font-body text-sm leading-relaxed text-[#524B42]">
+              <div className="border-[2px] border-[#211C26] bg-[#EFE5DB] p-5">
+                <h4 className="type-meta text-[#211C26]">CONTRIBUTION</h4>
+                <p className="mt-2 font-body text-sm leading-relaxed text-[#564959]">
                   {project.contribution}
                 </p>
               </div>
 
               <div>
-                <h4 className="type-meta text-[#524B42]">KEY FOCUS AREAS</h4>
-                <ul className="mt-3 divide-y divide-[#171512]/20 border-y-[1.5px] border-[#171512]">
+                <h4 className="type-meta text-[#564959]">KEY FOCUS AREAS</h4>
+                <ul className="mt-3 divide-y divide-[#211C26]/20 border-y-[1.5px] border-[#211C26]">
                   {project.highlights.map((item, idx) => (
                     <li
                       key={item}
-                      className="flex items-baseline gap-3 py-3 text-sm text-[#171512]"
+                      className="flex items-baseline gap-3 py-3 text-sm text-[#211C26]"
                     >
-                      <span className="type-meta-micro text-[#C8322B] kage-tabular">
+                      <span className="type-meta-micro text-[#7654A8] kage-tabular">
                         0{idx + 1}
                       </span>
                       <span>{item}</span>
@@ -167,12 +167,12 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
               </div>
 
               <div>
-                <h4 className="type-meta text-[#524B42]">STACK</h4>
+                <h4 className="type-meta text-[#564959]">STACK</h4>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="border-[1.5px] border-[#171512] bg-[#F2E8D5] px-3 py-1.5 type-project-meta text-[#171512]"
+                      className="border-[1.5px] border-[#211C26] bg-[#F7F0E8] px-3 py-1.5 type-project-meta text-[#211C26]"
                     >
                       {tech}
                     </span>
@@ -182,7 +182,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
 
               {/* Verified Repository Metadata & Links */}
               {(project.repoName || project.primaryLanguage || project.updatedAt) && (
-                <div className="flex flex-wrap items-center gap-4 border-t border-[#171512]/18 pt-4 type-meta-micro text-[#524B42] kage-tabular">
+                <div className="flex flex-wrap items-center gap-4 border-t border-[#211C26]/18 pt-4 type-meta-micro text-[#564959] kage-tabular">
                   {project.repoName && <span>REPO · {project.repoName}</span>}
                   {project.primaryLanguage && (
                     <span>LANG · {project.primaryLanguage}</span>
@@ -191,7 +191,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center gap-3 border-t-[2px] border-[#171512] pt-6">
+              <div className="flex flex-wrap items-center gap-3 border-t-[2px] border-[#211C26] pt-6">
                 {project.githubUrl ? (
                   <a
                     href={project.githubUrl}
@@ -203,7 +203,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                     <span>SOURCE CODE</span>
                   </a>
                 ) : (
-                  <span className="inline-flex h-12 items-center gap-2 border-[1.5px] border-dashed border-[#171512]/45 bg-[#E6DAC4]/60 px-4 type-meta-micro text-[#524B42]">
+                  <span className="inline-flex h-12 items-center gap-2 border-[1.5px] border-dashed border-[#211C26]/45 bg-[#EFE5DB]/60 px-4 type-meta-micro text-[#564959]">
                     <GitHubMark className="h-4 w-4" />
                     PRIVATE / NOT PUBLIC ON GITHUB
                   </span>
@@ -220,7 +220,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 ) : (
-                  <span className="inline-flex h-12 items-center gap-2 border-[1.5px] border-dashed border-[#8F2825]/45 px-4 type-meta-micro text-[#8F2825]">
+                  <span className="inline-flex h-12 items-center gap-2 border-[1.5px] border-dashed border-[#5B3D86]/45 px-4 type-meta-micro text-[#5B3D86]">
                     NO PUBLIC LIVE URL
                   </span>
                 )}

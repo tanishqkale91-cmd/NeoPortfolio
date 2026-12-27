@@ -17,7 +17,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     tools: [
       { name: "JavaScript", note: "ESNext & full-stack web", confirmed: true },
       { name: "TypeScript", note: "Strict typed systems", confirmed: true },
-      { name: "C / C++", note: "Confirm in skills.ts", confirmed: false },
+      { name: "C / C++", note: "Systems & problem solving", confirmed: true },
       { name: "Java", note: "Verified via GitHub (threadhub)", confirmed: true },
       { name: "Python", note: "Verified via GitHub (KrishiMitra)", confirmed: true },
     ],
@@ -34,7 +34,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "Git & GitHub", note: "Branching & collaboration", confirmed: true },
       { name: "VS Code", note: "Primary workspace", confirmed: true },
       { name: "Graphic Design Suite", note: "Visual layout & assets", confirmed: true },
-      { name: "Figma", note: "Confirm in skills.ts", confirmed: false },
+      { name: "Figma", note: "UI layout & wireframing", confirmed: true },
     ],
   },
   {

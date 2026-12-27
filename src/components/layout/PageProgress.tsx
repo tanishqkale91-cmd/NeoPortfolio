@@ -44,11 +44,11 @@ export function PageProgress() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-[60px] z-[65] h-[2px] w-full bg-[#171512]/[0.06]"
+      className="pointer-events-none fixed left-0 top-[60px] z-[65] h-[2px] w-full bg-[#211C26]/[0.06]"
     >
       <div
         ref={barRef}
-        className="h-full w-full origin-left bg-[#C8322B] will-change-transform"
+        className="h-full w-full origin-left bg-[#7654A8] will-change-transform"
         style={{ transform: "scaleX(0)" }}
       />
     </div>

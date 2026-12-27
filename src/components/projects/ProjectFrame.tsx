@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { ProjectItem } from "@/types/portfolio";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -35,11 +35,20 @@ export function ProjectFrame({
   onOpen,
   priority = false,
   delay = 0,
-  accentColor = "#C8322B",
+  accentColor = "#7654A8",
   className,
 }: ProjectFrameProps) {
+  const wrapRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLButtonElement>(null);
   const reduced = useReducedMotion();
+
+  // Passive layered image parallax responding to scroll forward & backward
+  const { scrollYProgress } = useScroll({
+    target: wrapRef,
+    offset: ["start end", "end start"],
+  });
+  const imageY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  const stampY = useTransform(scrollYProgress, [0, 1], [10, -10]);
 
   // Silky spring-based 3D tilt + reactive offset brutalist shadow
   const px = useMotionValue(0);
@@ -62,7 +71,7 @@ export function ProjectFrame({
   );
   const boxShadow = useTransform(
     [shadowX, shadowY],
-    ([sx, sy]) => `${sx}px ${sy}px 0 #171512`
+    ([sx, sy]) => `${sx}px ${sy}px 0 #211C26`
   );
 
   const handleMove = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -78,25 +87,25 @@ export function ProjectFrame({
   };
 
   return (
-    <motion.div
-      initial={
-        reduced || direction === "none"
-          ? { opacity: 1 }
-          : { clipPath: CLIP_FROM[direction], opacity: 0.45, y: 18 }
-      }
-      whileInView={{
-        clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
-        opacity: 1,
-        y: 0,
-      }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{
-        duration: 0.78,
-        delay,
-        ease: KAGE_EASE.framerEditorial,
-      }}
-      className={cn("relative", className)}
-    >
+    <div ref={wrapRef} className={cn("relative", className)}>
+      <motion.div
+        initial={
+          reduced || direction === "none"
+            ? { opacity: 1 }
+            : { clipPath: CLIP_FROM[direction], opacity: 0.72, y: 16 }
+        }
+        whileInView={{
+          clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
+          opacity: 1,
+          y: 0,
+        }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{
+          duration: 0.72,
+          delay,
+          ease: KAGE_EASE.framerEditorial,
+        }}
+      >
       <motion.button
         ref={frameRef}
         type="button"
@@ -116,18 +125,23 @@ export function ProjectFrame({
                 transformStyle: "preserve-3d",
               }
         }
-        className="group relative block w-full border-[3px] border-[#171512] bg-[#E6DAC4] text-left shadow-[10px_10px_0_#171512] transition-colors duration-200 hover:border-[#C8322B] focus-visible:outline-offset-4"
+        className="group relative block w-full border-[3px] border-[#211C26] bg-[#EFE5DB] text-left shadow-[10px_10px_0_#211C26] transition-colors duration-200 hover:border-[#7654A8] focus-visible:outline-offset-4"
       >
-        <div className={cn("relative w-full overflow-hidden bg-[#E6DAC4]", aspectClass)}>
-          <Image
-            src={project.image}
-            alt={project.imageAlt}
-            fill
-            priority={priority}
-            loading={priority ? "eager" : "lazy"}
-            sizes="(max-width: 1024px) 100vw, 58vw"
-            className="scale-[1.03] object-cover transition-transform duration-500 ease-out group-hover:scale-[1.09]"
-          />
+        <div className={cn("relative w-full overflow-hidden bg-[#EFE5DB]", aspectClass)}>
+          <motion.div
+            style={reduced ? undefined : { y: imageY }}
+            className="absolute -inset-y-[6%] inset-x-0"
+          >
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              fill
+              priority={priority}
+              loading={priority ? "eager" : "lazy"}
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="scale-[1.04] object-cover transition-transform duration-500 ease-out group-hover:scale-[1.1]"
+            />
+          </motion.div>
 
           {/* Dynamic ink-spread wash expanding on hover */}
           <span
@@ -148,19 +162,19 @@ export function ProjectFrame({
             className="pointer-events-none absolute left-3 top-3 h-10 w-[2.5px] origin-top scale-y-0 transition-transform duration-300 delay-75 group-hover:scale-y-100"
           />
 
-          {/* Floating kanji stamp at raised depth plane */}
-          <span
+          {/* Floating kanji stamp at raised depth plane with passive scroll drift */}
+          <motion.span
             aria-hidden="true"
-            style={reduced ? undefined : { transform: "translateZ(26px)" }}
-            className="pointer-events-none absolute right-3.5 top-3.5 flex h-10 w-10 items-center justify-center border-[2px] border-[#171512] bg-[#F2E8D5]/94 font-jp text-lg font-black text-[#C8322B] shadow-[3px_3px_0_#171512] transition-[transform,background-color,color] duration-250 group-hover:bg-[#C8322B] group-hover:text-[#F2E8D5]"
+            style={reduced ? undefined : { transform: "translateZ(26px)", y: stampY }}
+            className="pointer-events-none absolute right-3.5 top-3.5 flex h-10 w-10 items-center justify-center border-[2px] border-[#211C26] bg-[#F7F0E8]/94 font-jp text-lg font-black text-[#7654A8] shadow-[3px_3px_0_#211C26] transition-[background-color,color] duration-250 group-hover:bg-[#7654A8] group-hover:text-[#F7F0E8]"
           >
             {project.kanji}
-          </span>
+          </motion.span>
 
           {/* Sliding dossier inspection ribbon */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-between border-t-[2px] border-[#171512] bg-[#171512]/95 px-4 py-3 text-[#F2E8D5] transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0">
-            <span className="type-meta-micro text-[#E6DAC4]">{project.category}</span>
-            <span className="inline-flex items-center gap-1.5 type-button text-[0.74rem] text-[#B99A62]">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-between border-t-[2px] border-[#211C26] bg-[#211C26]/95 px-4 py-3 text-[#F7F0E8] transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0">
+            <span className="type-meta-micro text-[#EFE5DB]">{project.category}</span>
+            <span className="inline-flex items-center gap-1.5 type-button text-[0.74rem] text-[#E8A0B5]">
               OPEN DOSSIER
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </span>
@@ -168,18 +182,19 @@ export function ProjectFrame({
         </div>
 
         {/* Plate index footer bar */}
-        <div className="flex items-center justify-between border-t-[2px] border-[#171512] bg-[#F2E8D5] px-4 py-2.5 type-meta-micro text-[#171512] transition-colors group-hover:bg-[#171512] group-hover:text-[#F2E8D5]">
+        <div className="flex items-center justify-between border-t-[2px] border-[#211C26] bg-[#F7F0E8] px-4 py-2.5 type-meta-micro text-[#211C26] transition-colors group-hover:bg-[#211C26] group-hover:text-[#F7F0E8]">
           <span className="kage-tabular">{project.plateCode}</span>
           <span className="flex items-center gap-2.5">
-            <span className="hidden text-[#524B42] transition-colors group-hover:text-[#B99A62] sm:inline">
+            <span className="hidden text-[#564959] transition-colors group-hover:text-[#E8A0B5] sm:inline">
               {project.year}
             </span>
-            <span className="font-jp text-sm font-black text-[#C8322B] transition-colors group-hover:text-[#F2E8D5]">
+            <span className="font-jp text-sm font-black text-[#7654A8] transition-colors group-hover:text-[#F7F0E8]">
               {project.kanji}
             </span>
           </span>
         </div>
       </motion.button>
-    </motion.div>
+      </motion.div>
+    </div>
   );
 }

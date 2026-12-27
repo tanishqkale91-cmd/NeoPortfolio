@@ -18,17 +18,11 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { PaperTexture } from "@/components/effects/PaperTexture";
 import { GlobalLeafSystem } from "@/components/effects/GlobalLeafSystem";
-import { FloatingPetals } from "@/components/effects/FloatingPetals";
 import { MangaTransition } from "@/components/effects/MangaTransition";
 
 export function PortfolioApp() {
   const [heroReady, setHeroReady] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
   const journey = useAutoJourney();
-
-  const handleVideoReady = useCallback(() => {
-    setVideoReady(true);
-  }, []);
 
   const handleRevealStart = useCallback(() => {
     setHeroReady(true);
@@ -41,14 +35,13 @@ export function PortfolioApp() {
   return (
     <PageTransitions>
       {/* Authoritative single curtain loader — rendered first at z-[9999] with
-          solid inline crimson backing so frame 0 is always concealed. */}
+          solid inline deep-violet backing so frame 0 is always concealed. */}
       <KageLoader
-        videoReady={videoReady}
         onRevealStart={handleRevealStart}
         onComplete={handleLoaderComplete}
       />
 
-      {/* Concealed SSR-safe shell: stays mounted so fonts & hero poster/video
+      {/* Concealed SSR-safe shell: stays mounted so fonts & hero artwork
           initialize immediately behind the curtain with zero flash or focus leak. */}
       <div
         data-kage-shell
@@ -67,7 +60,7 @@ export function PortfolioApp() {
       >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:border-[2px] focus:border-[#171512] focus:bg-[#C8322B] focus:px-4 focus:py-2 focus:type-meta focus:text-[#F2E8D5]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:border-[2px] focus:border-[#211C26] focus:bg-[#7654A8] focus:px-4 focus:py-2 focus:type-meta focus:text-[#F7F0E8]"
         >
           Skip to main content
         </a>
@@ -75,9 +68,8 @@ export function PortfolioApp() {
         {/* Global base washi paper surface & ambient sumi-e corner depth */}
         <PaperTexture />
 
-        {/* Persistent multi-depth falling autumn maple leaf & sakura petal environment */}
+        {/* Persistent 3-layer Sakura Falling Particle System across entire portfolio */}
         <GlobalLeafSystem active={heroReady} />
-        <FloatingPetals />
 
         <CustomCursor />
         <Navbar visible={heroReady} journey={journey} />
@@ -85,7 +77,7 @@ export function PortfolioApp() {
         <PageProgress />
 
         <main id="main-content" className="relative z-10 flex-1 w-full">
-          <HeroSection ready={heroReady} onVideoReady={handleVideoReady} />
+          <HeroSection ready={heroReady} />
           <MangaTransition
             label="CHAPTER 02 // THE PHILOSOPHY"
             kanji="志"

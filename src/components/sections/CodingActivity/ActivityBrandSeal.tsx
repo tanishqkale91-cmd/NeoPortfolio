@@ -30,10 +30,10 @@ export function ActivityBrandSeal({
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.46, ease: KAGE_EASE.framerEditorial }}
       className={cn(
-        "relative inline-flex h-12 w-12 shrink-0 items-center justify-center border-[2.5px] border-[#171512] shadow-[3px_3px_0_#171512]",
+        "relative inline-flex h-12 w-12 shrink-0 items-center justify-center border-[2.5px] border-[#211C26] shadow-[3px_3px_0_#211C26]",
         isGitHub
-          ? "bg-[#171512] text-[#F1E7D3] shadow-[3px_3px_0_#B8322A]"
-          : "bg-[#B8322A] text-[#F1E7D3] shadow-[3px_3px_0_#171512]",
+          ? "bg-[#211C26] text-[#F7F0E8] shadow-[3px_3px_0_#7654A8]"
+          : "bg-[#7654A8] text-[#F7F0E8] shadow-[3px_3px_0_#211C26]",
         className
       )}
       aria-hidden="true"
@@ -41,7 +41,7 @@ export function ActivityBrandSeal({
       <span
         className={cn(
           "pointer-events-none absolute inset-[3px] border opacity-55",
-          isGitHub ? "border-[#B99A60]" : "border-[#F1E7D3]"
+          isGitHub ? "border-[#E8A0B5]" : "border-[#F7F0E8]"
         )}
       />
       {isGitHub ? (

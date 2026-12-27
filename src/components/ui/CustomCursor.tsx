@@ -101,16 +101,16 @@ export function CustomCursor() {
         className={cn(
           "fixed left-0 top-0 rounded-none border-[1.5px] transition-[width,height,background-color,border-color] duration-200 will-change-transform",
           hovered
-            ? "h-11 w-11 border-[#C8322B] bg-[#C8322B]/12"
-            : "h-7 w-7 border-[#171512]/68 bg-transparent",
-          pressed && "h-5 w-5 border-[#C8322B] bg-[#C8322B]/24"
+            ? "h-11 w-11 border-[#7654A8] bg-[#7654A8]/12"
+            : "h-7 w-7 border-[#211C26]/68 bg-transparent",
+          pressed && "h-5 w-5 border-[#7654A8] bg-[#7654A8]/24"
         )}
       />
       <div
         ref={dotRef}
         className={cn(
-          "fixed left-0 top-0 h-2 w-2 rounded-none bg-[#C8322B] transition-colors duration-100 will-change-transform",
-          hovered && "bg-[#171512]"
+          "fixed left-0 top-0 h-2 w-2 rounded-none bg-[#7654A8] transition-colors duration-100 will-change-transform",
+          hovered && "bg-[#211C26]"
         )}
       />
     </div>

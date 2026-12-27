@@ -33,57 +33,57 @@ export function AboutSection() {
           <ParallaxLayer speed={16} className="hidden shrink-0 pb-2 lg:block">
             <span
               aria-hidden="true"
-              className="select-none font-display text-[7rem] leading-[0.8] tracking-[-0.02em] text-[#A89B87]/32 kage-tabular"
+              className="select-none font-display text-[7rem] leading-[0.8] tracking-[-0.02em] text-[#9B8DA3]/32 kage-tabular"
             >
               02
             </span>
           </ParallaxLayer>
         </div>
 
-        <BrushStroke variant="divider" color="#C8322B" className="my-10 md:my-12" />
+        <BrushStroke variant="divider" color="#7654A8" className="my-10 md:my-12" />
 
         {/* Asymmetric Editorial Biography & Education Spread */}
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left column: Highlighted Intro, Biography & Guiding Principles */}
           <div className="flex flex-col justify-between gap-10 lg:col-span-7">
             <TextReveal>
-              <blockquote className="relative border-l-[3px] border-[#C8322B] pl-6 md:pl-8">
-                <p className="type-editorial-quote text-[#171512]">
+              <blockquote className="relative border-l-[3px] border-[#7654A8] pl-6 md:pl-8">
+                <p className="type-editorial-quote text-[#211C26]">
                   “{about.leadQuote}”
                 </p>
               </blockquote>
             </TextReveal>
 
             <div className="space-y-5">
-              <div className="flex items-center gap-3 type-meta text-[#8F2825]">
-                <span className="inline-block h-[1.5px] w-5 bg-[#C8322B]" aria-hidden="true" />
+              <div className="flex items-center gap-3 type-meta text-[#5B3D86]">
+                <span className="inline-block h-[1.5px] w-5 bg-[#7654A8]" aria-hidden="true" />
                 <span>BIOGRAPHY {"//"} ORIGIN</span>
               </div>
               {about.paragraphs.map((paragraph, index) => (
                 <TextReveal key={paragraph.slice(0, 24)} delay={index * 0.06}>
-                  <p className="type-body text-[#524B42]">{paragraph}</p>
+                  <p className="type-body text-[#564959]">{paragraph}</p>
                 </TextReveal>
               ))}
             </div>
 
             {/* Guiding principles open editorial ledger */}
-            <div className="border-t-[2px] border-[#171512]">
+            <div className="border-t-[2px] border-[#211C26]">
               {about.principles.map((principle, idx) => (
                 <TextReveal key={principle.code} delay={idx * 0.06}>
-                  <div className="group grid grid-cols-1 gap-3 border-b border-[#171512]/25 px-2 py-6 transition-colors hover:bg-[#E6DAC4]/55 sm:grid-cols-[72px_1fr] sm:items-start">
+                  <div className="group grid grid-cols-1 gap-3 border-b border-[#211C26]/25 px-2 py-6 transition-colors hover:bg-[#EFE5DB]/55 sm:grid-cols-[72px_1fr] sm:items-start">
                     <div className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-1">
-                      <span className="type-meta-micro text-[#524B42] kage-tabular">
+                      <span className="type-meta-micro text-[#564959] kage-tabular">
                         {principle.code} {"//"}
                       </span>
-                      <span className="font-jp text-2xl font-black leading-none text-[#C8322B] transition-transform duration-200 group-hover:translate-x-1">
+                      <span className="font-jp text-2xl font-black leading-none text-[#7654A8] transition-transform duration-200 group-hover:translate-x-1">
                         {principle.kanji}
                       </span>
                     </div>
                     <div>
-                      <h3 className="type-subheading text-[#171512]">
+                      <h3 className="type-subheading text-[#211C26]">
                         {principle.title}
                       </h3>
-                      <p className="mt-1.5 max-w-[58ch] font-body text-sm leading-relaxed text-[#524B42] md:text-[0.95rem]">
+                      <p className="mt-1.5 max-w-[58ch] font-body text-sm leading-relaxed text-[#564959] md:text-[0.95rem]">
                         {principle.description}
                       </p>
                     </div>
@@ -100,12 +100,12 @@ export function AboutSection() {
               shadow="gold"
               caption="PLATE 02 // THE ARCHITECT'S STUDY"
               kanjiStamp="構想"
-              className="bg-[#E6DAC4]"
+              className="bg-[#EFE5DB]"
             >
               <ImageReveal
                 direction="diagonal"
                 parallax={5}
-                className="aspect-[4/3] w-full bg-[#E6DAC4]"
+                className="aspect-[4/3] w-full bg-[#EFE5DB]"
               >
                 <div className="h-full w-full scale-[1.04]">
                   <LivingSamuraiScene
@@ -120,17 +120,17 @@ export function AboutSection() {
 
             {/* Clearly separated Education & Practice Timeline */}
             <TextReveal delay={0.1}>
-              <div className="border-[2px] border-[#171512] bg-[#F2E8D5]/88 p-5 shadow-[6px_6px_0_#171512] sm:p-6">
-                <div className="flex items-center justify-between border-b-[2px] border-[#171512] pb-3">
-                  <span className="type-meta text-[#171512]">
+              <div className="border-[2px] border-[#211C26] bg-[#F7F0E8]/88 p-5 shadow-[6px_6px_0_#211C26] sm:p-6">
+                <div className="flex items-center justify-between border-b-[2px] border-[#211C26] pb-3">
+                  <span className="type-meta text-[#211C26]">
                     EDUCATION &amp; PRACTICE
                   </span>
-                  <span className="font-jp text-base font-black text-[#C8322B]">
+                  <span className="font-jp text-base font-black text-[#7654A8]">
                     学・歴
                   </span>
                 </div>
 
-                <ol className="relative mt-5 space-y-6 before:absolute before:bottom-2 before:left-[15px] before:top-2 before:w-[1.5px] before:bg-[#171512]/22">
+                <ol className="relative mt-5 space-y-6 before:absolute before:bottom-2 before:left-[15px] before:top-2 before:w-[1.5px] before:bg-[#211C26]/22">
                   {about.education.map((entry) => (
                     <li
                       key={entry.stage}
@@ -141,30 +141,30 @@ export function AboutSection() {
                         className={cn(
                           "relative z-10 flex h-8 w-8 items-center justify-center border-[1.5px] font-jp text-sm font-black leading-none",
                           entry.editable
-                            ? "border-[#8F2825]/50 bg-[#E6DAC4] text-[#8F2825]"
-                            : "border-[#171512] bg-[#C8322B] text-[#F2E8D5]"
+                            ? "border-[#5B3D86]/50 bg-[#EFE5DB] text-[#5B3D86]"
+                            : "border-[#211C26] bg-[#7654A8] text-[#F7F0E8]"
                         )}
                       >
                         {entry.kanji}
                       </span>
                       <div>
-                        <p className="type-meta-micro text-[#524B42]">
+                        <p className="type-meta-micro text-[#564959]">
                           {entry.stage}
                         </p>
                         <h3
                           className={cn(
                             "mt-1 font-ui text-[1rem] font-bold uppercase leading-snug tracking-[0.03em]",
                             entry.editable
-                              ? "text-[#8F2825]"
-                              : "text-[#171512]"
+                              ? "text-[#5B3D86]"
+                              : "text-[#211C26]"
                           )}
                         >
                           {entry.title}
                         </h3>
-                        <p className="mt-0.5 type-data-inline text-[0.8rem] text-[#524B42]">
+                        <p className="mt-0.5 type-data-inline text-[0.8rem] text-[#564959]">
                           {entry.institution}
                         </p>
-                        <p className="mt-1.5 font-body text-xs leading-relaxed text-[#524B42]">
+                        <p className="mt-1.5 font-body text-xs leading-relaxed text-[#564959]">
                           {entry.detail}
                         </p>
                       </div>
@@ -176,16 +176,16 @@ export function AboutSection() {
 
             {/* Quick Identity Reference Strip */}
             <TextReveal delay={0.14}>
-              <dl className="divide-y divide-[#171512]/18 border-y border-[#171512]/40">
+              <dl className="divide-y divide-[#211C26]/18 border-y border-[#211C26]/40">
                 {about.dossier.slice(0, 4).map((item) => (
                   <div
                     key={item.label}
                     className="grid grid-cols-[120px_1fr] gap-3 py-2.5 text-sm sm:grid-cols-[136px_1fr]"
                   >
-                    <dt className="self-center type-meta-micro text-[#524B42]">
+                    <dt className="self-center type-meta-micro text-[#564959]">
                       {item.label}
                     </dt>
-                    <dd className="font-body text-[0.9rem] font-medium text-[#171512]">
+                    <dd className="font-body text-[0.9rem] font-medium text-[#211C26]">
                       {item.value}
                     </dd>
                   </div>

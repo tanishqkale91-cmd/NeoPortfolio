@@ -19,9 +19,9 @@ interface SakuraPetal {
 }
 
 const PETAL_TINTS = [
-  "rgba(200, 50, 41, 0.24)",   // soft vermilion wash petal
-  "rgba(229, 178, 172, 0.42)", // pale sakura blush
-  "rgba(243, 235, 221, 0.55)", // ivory washi petal
+  "rgba(232, 160, 181, 0.56)", // cherry blossom pink
+  "rgba(200, 181, 226, 0.48)", // soft lavender
+  "rgba(247, 240, 232, 0.65)", // sakura ivory highlight
 ];
 
 function createPetal(width: number, height: number, scatter: boolean): SakuraPetal {
