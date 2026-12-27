@@ -110,9 +110,9 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
         )
         .fromTo(
           ".kage-tc-sub",
-          { y: 8, opacity: 0 },
+          { y: 6, opacity: 1 },
           { y: 0, opacity: 1, duration: 0.36, ease: "power2.out" },
-          0.3
+          0.26
         );
     }, rootRef);
 
