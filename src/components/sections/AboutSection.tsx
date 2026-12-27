@@ -33,7 +33,7 @@ export function AboutSection() {
           <ParallaxLayer speed={16} className="hidden shrink-0 pb-2 lg:block">
             <span
               aria-hidden="true"
-              className="select-none font-display text-[7rem] font-bold leading-[0.8] tracking-[-0.03em] text-[#A89B87]/28 kage-tabular"
+              className="select-none font-display text-[7rem] leading-[0.8] tracking-[-0.02em] text-[#A89B87]/32 kage-tabular"
             >
               02
             </span>
@@ -152,7 +152,7 @@ export function AboutSection() {
                         </p>
                         <h3
                           className={cn(
-                            "mt-1 font-display text-[1.16rem] font-semibold uppercase leading-tight tracking-[0.02em]",
+                            "mt-1 font-condensed text-[1.24rem] uppercase leading-tight tracking-[0.04em]",
                             entry.editable
                               ? "text-[#8F2825]"
                               : "text-[#171512]"
@@ -160,7 +160,7 @@ export function AboutSection() {
                         >
                           {entry.title}
                         </h3>
-                        <p className="mt-0.5 font-mono text-[11px] font-medium text-[#524B42]">
+                        <p className="mt-0.5 type-data-inline text-[0.8rem] text-[#524B42]">
                           {entry.institution}
                         </p>
                         <p className="mt-1.5 font-body text-xs leading-relaxed text-[#524B42]">

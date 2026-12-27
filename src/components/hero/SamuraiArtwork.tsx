@@ -5,58 +5,122 @@ import { PORTFOLIO } from "@/data/portfolio";
 
 export function SamuraiArtwork() {
   return (
-    <div className="relative flex flex-col justify-center py-6 lg:py-10">
-      {/* Layer 1: Prominent circular vermilion Japanese sun-disc behind artwork */}
+    <div className="relative flex flex-col justify-center py-4 lg:py-8">
+      {/* Layer 1: Dominant vermilion Japanese sun-disc breaking well beyond artwork frame */}
       <div
         aria-hidden="true"
-        data-hero-parallax="-14"
-        className="kage-hero-sun pointer-events-none absolute -right-4 top-2 z-0 h-[190px] w-[190px] rounded-full bg-[#C8322B] sm:-right-6 sm:top-0 sm:h-[260px] sm:w-[260px] lg:-right-8 lg:top-2 lg:h-[300px] lg:w-[300px]"
+        data-hero-parallax="-16"
+        className="kage-hero-sun pointer-events-none absolute -right-6 -top-4 z-0 h-[230px] w-[230px] rounded-full bg-[#C8322B] sm:-right-8 sm:-top-6 sm:h-[310px] sm:w-[310px] lg:-right-10 lg:-top-8 lg:h-[370px] lg:w-[370px]"
       >
-        <span className="absolute -inset-3 rounded-full border border-[#171512]/28" />
-        <span className="absolute -inset-6 hidden rounded-full border border-dashed border-[#8F2825]/28 sm:block" />
+        <span className="absolute -inset-3 rounded-full border border-[#171512]/30" />
+        <span className="absolute -inset-7 hidden rounded-full border border-dashed border-[#8F2825]/32 sm:block" />
+        {/* Subtle inner woodblock highlight arc */}
+        <span className="absolute inset-5 rounded-full border border-[#F2E8D5]/18" />
       </div>
 
-      {/* Layer 2: Halftone manga comic print backing offset behind lower-right */}
+      {/* Layer 2: Japanese architectural torii & mountain ridge line-art illustration */}
+      <svg
+        viewBox="0 0 680 220"
+        fill="none"
+        aria-hidden="true"
+        data-hero-parallax="-10"
+        className="kage-hero-arch pointer-events-none absolute -left-8 -top-12 z-0 hidden h-[180px] w-[78%] opacity-[0.2] lg:block"
+      >
+        {/* Distant ridge lines */}
+        <path
+          d="M0 198 L95 142 L180 176 L290 112 L410 166 L525 128 L660 192"
+          stroke="#171512"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        {/* Minimalist traditional torii roofline accent */}
+        <path
+          d="M110 74 Q220 58 330 74"
+          stroke="#171512"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M132 94 H308"
+          stroke="#8F2825"
+          strokeWidth="2.8"
+          strokeLinecap="square"
+        />
+        <path
+          d="M162 74 V168 M278 74 V168"
+          stroke="#171512"
+          strokeWidth="3.2"
+        />
+        {/* Faint sun ray markers */}
+        <line
+          x1="460"
+          y1="38"
+          x2="510"
+          y2="38"
+          stroke="#8F2825"
+          strokeWidth="1.2"
+          strokeDasharray="4 4"
+        />
+      </svg>
+
+      {/* Layer 3: Halftone manga comic print backing offset behind lower-left */}
       <div
         aria-hidden="true"
         data-hero-parallax="-8"
-        className="kage-hero-halftone pointer-events-none absolute bottom-10 -left-4 z-0 hidden h-[58%] w-[52%] opacity-[0.22] sm:block"
+        className="kage-hero-halftone pointer-events-none absolute bottom-12 -left-6 z-0 hidden h-[60%] w-[54%] opacity-[0.24] sm:block"
         style={{
           backgroundImage: "url('/images/textures/halftone.webp')",
-          backgroundSize: "14px 14px",
+          backgroundSize: "13px 13px",
         }}
       />
 
-      {/* Layer 3: Sweeping Japanese ink-brush stroke crossing behind plate */}
+      {/* Layer 4: Sweeping Japanese ink-brush strokes extending past both frame edges */}
       <svg
-        viewBox="0 0 640 160"
+        viewBox="0 0 760 180"
         fill="none"
         aria-hidden="true"
-        className="kage-hero-arc pointer-events-none absolute -left-16 bottom-12 z-0 hidden h-32 w-[118%] overflow-visible opacity-80 lg:block"
+        className="kage-hero-arc pointer-events-none absolute -left-20 bottom-10 z-0 hidden h-36 w-[124%] overflow-visible opacity-85 lg:block"
       >
         <path
-          d="M12 128 C160 54, 410 18, 628 74"
+          d="M8 148 C185 60, 465 18, 748 82"
           stroke="#171512"
-          strokeWidth="12"
+          strokeWidth="14"
           strokeLinecap="round"
           pathLength="100"
           className="kage-hero-arc-path"
         />
         <path
-          d="M36 142 C210 72, 430 42, 608 92"
+          d="M42 162 C230 82, 480 46, 720 102"
           stroke="#C8322B"
-          strokeWidth="3.5"
+          strokeWidth="4"
           strokeLinecap="round"
           pathLength="100"
           className="kage-hero-arc-path"
         />
       </svg>
 
-      {/* Layer 4: Subtle authentic vermilion ink splash upper-right edge */}
+      {/* Upper-right expressive ink splash breaking outside sun edge */}
+      <svg
+        viewBox="0 0 260 90"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-4 top-24 z-20 hidden h-16 w-48 overflow-visible opacity-85 xl:block"
+      >
+        <path
+          d="M12 68 C78 24, 156 14, 248 28"
+          stroke="#171512"
+          strokeWidth="5"
+          strokeLinecap="round"
+          pathLength="100"
+          className="kage-hero-arc-path"
+        />
+      </svg>
+
+      {/* Layer 5: Authentic vermilion ink wash corner stain */}
       <div
         aria-hidden="true"
-        data-hero-parallax="-10"
-        className="pointer-events-none absolute -right-8 -top-8 z-0 h-[260px] w-[260px] opacity-[0.34] sm:h-[340px] sm:w-[340px]"
+        data-hero-parallax="-12"
+        className="pointer-events-none absolute -right-10 -top-10 z-0 h-[280px] w-[280px] opacity-[0.36] sm:h-[360px] sm:w-[360px]"
         style={{
           backgroundImage: "url('/images/textures/vermilion-corner-wash.webp')",
           backgroundSize: "contain",
@@ -66,68 +130,101 @@ export function SamuraiArtwork() {
       />
 
       {/* Top plate editorial indexing & architectural hairlines */}
-      <div className="kage-hero-meta relative z-10 mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#171512]/25 pb-2 type-meta-micro text-[#524B42]">
-        <span className="kage-tabular">
-          {PORTFOLIO.coordinatesLabel} · <span className="text-[#8F2825]">FIG. 01</span>
+      <div className="kage-hero-meta relative z-20 mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#171512]/28 pb-2 type-meta-micro text-[#524B42]">
+        <span className="bg-[#F2E8D5]/94 px-2 py-0.5 kage-tabular">
+          {PORTFOLIO.coordinatesLabel} ·{" "}
+          <span className="text-[#8F2825]">FIG. 01</span>
         </span>
-        <span>
-          PLATE 01 {"//"} THE WANDERING ARCHITECT{" "}
-          <span className="ml-1 font-jp text-xs font-black text-[#C8322B]">
+        <span className="bg-[#F2E8D5]/94 px-2 py-0.5">
+          COVER 01 {"//"} THE WANDERING SAMURAI{" "}
+          <span className="ml-1.5 font-jp text-sm font-black text-[#C8322B]">
             武士
           </span>
         </span>
       </div>
 
-      {/* Main layered samurai cover plate */}
-      <div className="kage-frame-float relative z-10 flex items-stretch gap-3">
-        <div className="relative flex-1">
-          {/* Fine outer architectural registration border */}
+      {/* Main dominant layered samurai cover plate with subtle editorial perspective */}
+      <div className="kage-frame-float relative z-10 flex items-stretch gap-3.5">
+        <div
+          className="relative flex-1 transition-transform duration-500 ease-out hover:[transform:perspective(1400px)_rotateY(0deg)_rotateX(0deg)]"
+          style={{
+            transform: "perspective(1400px) rotateY(-1.6deg) rotateX(0.7deg)",
+            transformStyle: "preserve-3d",
+          }}
+        >
+          {/* Outer fine architectural registration border */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-2.5 hidden border border-[#171512]/22 sm:block"
+            className="pointer-events-none absolute -inset-2.5 hidden border border-[#171512]/24 sm:block"
           />
 
-          {/* Offset antique-gold neo-brutalist plate shadow */}
+          {/* Offset antique-gold neo-brutalist plate backing */}
           <div
             aria-hidden="true"
-            data-hero-parallax="-6"
-            className="kage-hero-shadow pointer-events-none absolute -bottom-3 -right-3 h-full w-full border-[2px] border-[#171512] bg-[#B99A62] md:-bottom-4 md:-right-4"
+            data-hero-parallax="-7"
+            className="kage-hero-shadow pointer-events-none absolute -bottom-3.5 -right-3.5 h-full w-full border-[2.5px] border-[#171512] bg-[#B99A62] md:-bottom-4 md:-right-4"
           />
 
           {/* Samurai Illustration Frame */}
-          <div className="kage-hero-art kage-deckle-shadow relative aspect-[1400/1010] w-full overflow-hidden border-[3px] border-[#171512] bg-[#E6DAC4]">
+          <div className="kage-hero-art kage-deckle-shadow relative aspect-[1400/980] w-full overflow-hidden border-[3px] border-[#171512] bg-[#E6DAC4]">
             <Image
               src="/images/hero/samurai-hero.webp"
               alt="Japanese neo-samurai ink illustration standing on a weathered bridge under crimson autumn maple trees overlooking a turquoise river and red sun"
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 56vw"
-              className="kage-hero-art-img object-cover object-left scale-[1.03]"
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              className="kage-hero-art-img object-cover object-[22%_center] scale-[1.04]"
             />
+
+            {/* Subtle woodblock ink texture glaze */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-repeat opacity-[0.09] mix-blend-multiply"
+              style={{
+                backgroundImage: "url('/images/textures/ink-texture.webp')",
+                backgroundSize: "320px 320px",
+              }}
+            />
+
+            {/* Subtle bottom vignette band for editorial plate caption (clear of corner leaves & stamp) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#171512]/55 to-transparent"
+            />
+            <div className="pointer-events-none absolute bottom-3 left-24 right-4 hidden items-center justify-end gap-3 text-[#F2E8D5] sm:left-32 sm:flex md:right-20">
+              <span className="type-meta-micro tracking-[0.18em] text-[#F2E8D5]/95">
+                CH. 01 · AUTUMN CROSSING
+              </span>
+              <span aria-hidden="true" className="h-3 w-px bg-[#F2E8D5]/55" />
+              <span className="font-jp text-xs font-bold tracking-[0.22em] text-[#F2E8D5]/95">
+                影の始まり
+              </span>
+            </div>
+
             {/* Corner manga crop marks */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l-[2px] border-t-[2px] border-[#F2E8D5]/88"
+              className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l-[2px] border-t-[2px] border-[#F2E8D5]/90"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r-[2px] border-t-[2px] border-[#F2E8D5]/88"
+              className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r-[2px] border-t-[2px] border-[#F2E8D5]/90"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b-[2px] border-l-[2px] border-[#F2E8D5]/88"
+              className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b-[2px] border-l-[2px] border-[#F2E8D5]/90"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b-[2px] border-r-[2px] border-[#F2E8D5]/88"
+              className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b-[2px] border-r-[2px] border-[#F2E8D5]/90"
             />
           </div>
 
-          {/* Slowly rotating Japanese editorial mon / hanko seal at upper-left corner */}
+          {/* Prominent rotating Japanese hanko mon seal overlapping upper-left */}
           <div
             aria-hidden="true"
-            data-hero-parallax="12"
-            className="kage-hero-meta pointer-events-none absolute -left-5 -top-5 z-20 hidden h-16 w-16 items-center justify-center rounded-full border-[2px] border-[#171512] bg-[#F2E8D5] shadow-[3px_3px_0_#C8322B] sm:flex lg:-left-7 lg:-top-7 lg:h-[74px] lg:w-[74px]"
+            data-hero-parallax="14"
+            className="kage-hero-meta pointer-events-none absolute -left-5 -top-5 z-20 hidden h-16 w-16 items-center justify-center rounded-full border-[2.5px] border-[#171512] bg-[#F2E8D5] shadow-[4px_4px_0_#C8322B] sm:flex lg:-left-7 lg:-top-7 lg:h-[78px] lg:w-[78px]"
           >
             <svg
               viewBox="0 0 80 80"
@@ -143,15 +240,24 @@ export function SamuraiArtwork() {
                 strokeDasharray="4 4"
               />
             </svg>
-            <span className="font-jp text-lg font-black text-[#C8322B] lg:text-xl">
+            <span className="font-jp text-xl font-black text-[#C8322B] lg:text-2xl">
               影
             </span>
           </div>
 
-          {/* Foreground maple foliage bursting past lower-left edge */}
+          {/* Secondary square vermilion hanko stamp tucked lower-right of frame */}
           <div
-            data-hero-parallax="20"
-            className="kage-hero-leaves pointer-events-none absolute -bottom-6 -left-7 z-20 w-[104px] sm:-bottom-8 sm:-left-10 sm:w-[138px] lg:-left-12 lg:w-[156px]"
+            aria-hidden="true"
+            data-hero-parallax="10"
+            className="kage-hero-meta pointer-events-none absolute -bottom-3 right-6 z-20 hidden h-11 w-11 items-center justify-center border-[2px] border-[#171512] bg-[#C8322B] font-jp text-lg font-black text-[#F2E8D5] shadow-[3px_3px_0_#171512] md:flex"
+          >
+            印
+          </div>
+
+          {/* Independent Foreground Maple Leaf Cluster — lower-left */}
+          <div
+            data-hero-parallax="22"
+            className="kage-hero-leaves kage-hero-leaves-scroll pointer-events-none absolute -bottom-7 -left-8 z-20 w-[112px] sm:-bottom-9 sm:-left-11 sm:w-[148px] lg:-left-14 lg:w-[172px]"
           >
             <Image
               src="/images/hero/maple-leaves.webp"
@@ -159,14 +265,14 @@ export function SamuraiArtwork() {
               width={556}
               height={612}
               aria-hidden="true"
-              className="kage-float-slow h-auto w-full select-none drop-shadow-[3px_5px_0_rgba(23,21,18,0.28)]"
+              className="kage-leaf-breeze h-auto w-full select-none drop-shadow-[3px_5px_0_rgba(23,21,18,0.28)]"
             />
           </div>
 
-          {/* Drifting foreground maple leaf echoing upper-right */}
+          {/* Independent Drifting Maple Leaf — upper-right */}
           <div
-            data-hero-parallax="26"
-            className="pointer-events-none absolute -right-4 top-8 z-20 hidden w-9 md:block lg:w-11"
+            data-hero-parallax="28"
+            className="kage-hero-leaves pointer-events-none absolute -right-5 top-8 z-20 hidden w-10 md:block lg:w-12"
           >
             <Image
               src="/images/hero/maple-leaf-single.webp"
@@ -174,7 +280,22 @@ export function SamuraiArtwork() {
               width={180}
               height={173}
               aria-hidden="true"
-              className="kage-float-slow h-auto w-full rotate-[18deg] opacity-90 drop-shadow-[2px_3px_0_rgba(23,21,18,0.22)]"
+              className="kage-leaf-breeze-alt h-auto w-full rotate-[18deg] opacity-95 drop-shadow-[2px_3px_0_rgba(23,21,18,0.24)]"
+            />
+          </div>
+
+          {/* Independent Small Maple Leaf — upper-center frame break */}
+          <div
+            data-hero-parallax="18"
+            className="kage-hero-leaves pointer-events-none absolute -top-5 right-[26%] z-20 hidden w-8 lg:block"
+          >
+            <Image
+              src="/images/hero/maple-leaf-single.webp"
+              alt=""
+              width={180}
+              height={173}
+              aria-hidden="true"
+              className="kage-float-slow h-auto w-full -rotate-[32deg] opacity-85 drop-shadow-[2px_3px_0_rgba(23,21,18,0.2)]"
             />
           </div>
         </div>
@@ -182,25 +303,25 @@ export function SamuraiArtwork() {
         {/* Right vertical Japanese editorial annotation strip */}
         <div
           aria-hidden="true"
-          className="hidden w-7 shrink-0 flex-col items-center justify-between py-2 sm:flex"
+          className="hidden w-8 shrink-0 flex-col items-center justify-between py-2 sm:flex"
         >
           <div className="flex flex-col items-center gap-3">
-            <span className="kage-vertical-text inline-flex h-16 w-6 items-center justify-center border-[1.5px] border-[#C8322B] bg-[#F2E8D5] font-jp text-[11px] font-black tracking-[0.2em] text-[#C8322B]">
+            <span className="kage-vertical-text inline-flex h-[74px] w-7 items-center justify-center border-[1.5px] border-[#C8322B] bg-[#F2E8D5] type-kanji-annotation text-[#C8322B]">
               影の道
             </span>
-            <span className="kage-vertical-text font-jp text-[10px] font-bold tracking-[0.24em] text-[#524B42]">
+            <span className="kage-vertical-text type-kanji-annotation text-[#524B42]">
               秋風と刃
             </span>
           </div>
-          <span className="kage-vertical-text type-meta-micro text-[#524B42]">
+          <span className="kage-vertical-text type-meta-micro text-[#524B42] kage-tabular">
             ED. {PORTFOLIO.portfolioYear}
           </span>
         </div>
       </div>
 
       {/* Bottom coordinate & archive index line */}
-      <div className="kage-hero-meta relative z-10 mt-7 flex items-center justify-between border-t border-[#171512]/22 pt-2.5 type-meta-micro text-[#524B42]">
-        <span>INK, WASH &amp; VERMILION ARCHIVE</span>
+      <div className="kage-hero-meta relative z-10 mt-6 flex items-center justify-between border-t border-[#171512]/24 pt-2.5 type-meta-micro text-[#524B42]">
+        <span>INK, WASH &amp; VERMILION ARCHIVE · VOL. 01</span>
         <span className="text-[#8F2825] kage-tabular">
           影 / {PORTFOLIO.portfolioYear}
         </span>

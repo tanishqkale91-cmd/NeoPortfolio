@@ -126,7 +126,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                 </div>
                 <h3
                   id="project-dossier-title"
-                  className="mt-3 font-display text-[clamp(2.3rem,5.5vw,3.5rem)] font-bold uppercase leading-[0.9] tracking-[-0.015em] text-[#171512]"
+                  className="mt-3 font-display text-[clamp(2.3rem,5.5vw,3.5rem)] uppercase leading-[0.9] tracking-[-0.015em] text-[#171512]"
                 >
                   {project.name}
                 </h3>
@@ -157,7 +157,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                       key={item}
                       className="flex items-baseline gap-3 py-3 text-sm text-[#171512]"
                     >
-                      <span className="font-mono text-[11px] font-semibold text-[#C8322B] kage-tabular">
+                      <span className="type-meta-micro text-[#C8322B] kage-tabular">
                         0{idx + 1}
                       </span>
                       <span>{item}</span>
@@ -172,7 +172,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="border-[1.5px] border-[#171512] bg-[#F2E8D5] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#171512]"
+                      className="border-[1.5px] border-[#171512] bg-[#F2E8D5] px-3 py-1.5 type-project-meta text-[#171512]"
                     >
                       {tech}
                     </span>
@@ -182,7 +182,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
 
               {/* Verified Repository Metadata & Links */}
               {(project.repoName || project.primaryLanguage || project.updatedAt) && (
-                <div className="flex flex-wrap items-center gap-4 border-t border-[#171512]/18 pt-4 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#524B42] kage-tabular">
+                <div className="flex flex-wrap items-center gap-4 border-t border-[#171512]/18 pt-4 type-meta-micro text-[#524B42] kage-tabular">
                   {project.repoName && <span>REPO · {project.repoName}</span>}
                   {project.primaryLanguage && (
                     <span>LANG · {project.primaryLanguage}</span>

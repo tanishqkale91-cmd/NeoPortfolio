@@ -33,7 +33,7 @@ export function ContactLinks({ compact = false, stagger = true }: ContactLinksPr
               stagger
                 ? {
                     duration: 0.42,
-                    delay: 0.16 + idx * 0.08,
+                    delay: 0.14 + idx * 0.08,
                     ease: KAGE_EASE.framerEditorial,
                   }
                 : undefined
@@ -43,18 +43,18 @@ export function ContactLinks({ compact = false, stagger = true }: ContactLinksPr
               href={href}
               target={isEmail ? undefined : "_blank"}
               rel={isEmail ? undefined : "noopener noreferrer"}
-              className="group flex items-center justify-between gap-4 px-3 py-4 transition-colors duration-200 hover:bg-[#171512] hover:text-[#F2E8D5]"
+              className="group flex items-center justify-between gap-4 px-3.5 py-4 transition-colors duration-200 hover:bg-[#171512] hover:text-[#F2E8D5]"
             >
               <div className="flex min-w-0 items-center gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center border-[1.5px] border-[#171512]/30 bg-[#E6DAC4]/80 text-[#C8322B] transition-colors group-hover:border-[#C8322B] group-hover:bg-[#C8322B] group-hover:text-[#F2E8D5]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center border-[1.5px] border-[#171512]/35 bg-[#E6DAC4]/82 text-[#C8322B] transition-colors group-hover:border-[#C8322B] group-hover:bg-[#C8322B] group-hover:text-[#F2E8D5]">
                   <Icon className="h-4.5 w-4.5" />
                 </span>
                 <div className="min-w-0">
-                  <p className="font-display text-2xl leading-none tracking-[0.05em]">
+                  <p className="font-condensed text-[1.45rem] uppercase leading-none tracking-[0.06em]">
                     {item.label}
                   </p>
                   {!compact && (
-                    <p className="mt-1 truncate font-mono text-[10px] font-bold tracking-[0.06em] text-[#524B42] transition-colors group-hover:text-[#E6DAC4]">
+                    <p className="mt-1 truncate type-data-inline text-[#524B42] transition-colors group-hover:text-[#E6DAC4]">
                       {item.handle}
                     </p>
                   )}

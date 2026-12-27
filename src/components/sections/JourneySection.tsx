@@ -171,7 +171,7 @@ export function JourneySection() {
   return (
     <SectionWrapper
       id="experience"
-      ariaLabel="Chapter 04 — The Journey"
+      ariaLabel="Chapter 05 — The Journey"
       inkVariant="experience"
       className="bg-[#E6DAC4]/65 py-20 md:py-28 lg:py-32"
     >
@@ -194,17 +194,17 @@ export function JourneySection() {
         {/* Swaying traditional banner anchoring chapter right edge */}
         <FabricSway
           kanji="修練・道"
-          sublabel="CH.04"
+          sublabel="CH.05"
           tone="ink"
           className="absolute right-8 top-0 z-10"
         />
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          {/* Strong Editorial Header with Number 04 & Japanese Subtitle */}
+          {/* Strong Editorial Header with Number 05 & Japanese Subtitle */}
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <EditorialHeading
-                chapterIndex="04"
+                chapterIndex="05"
                 chapterName="THE JOURNEY · 修練の道"
                 kanji="道"
                 lines={["THE JOURNEY", "FORGED THROUGH DISCIPLINE."]}
@@ -215,9 +215,9 @@ export function JourneySection() {
             <ParallaxLayer speed={14} className="hidden shrink-0 pb-2 lg:block">
               <span
                 aria-hidden="true"
-                className="select-none font-display text-[8rem] leading-[0.8] tracking-[-0.02em] text-[#A89B87]/38 kage-tabular"
+                className="select-none font-display text-[7.6rem] leading-[0.78] tracking-[-0.02em] text-[#A89B87]/38 kage-tabular"
               >
-                04
+                05
               </span>
             </ParallaxLayer>
           </div>

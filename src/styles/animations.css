@@ -190,6 +190,96 @@
   }
 }
 
+/* Smooth horizontal marquee strip for the Arsenal core technologies */
+@keyframes kage-armory-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Subtle diagonal ink sweep for Contact submission feedback */
+@keyframes kage-ink-sweep-once {
+  0% {
+    transform: translateX(-110%) skewX(-18deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(140%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+/* Gentle swaying foreground maple cluster */
+@keyframes kage-leaf-breeze {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(4px, -6px, 0) rotate(2.8deg);
+  }
+}
+
+.kage-armory-marquee {
+  display: flex;
+  width: max-content;
+  animation: kage-armory-marquee 34s linear infinite;
+}
+
+.kage-armory-marquee:hover {
+  animation-play-state: paused;
+}
+
+.kage-ink-sweep-active::after {
+  content: "";
+  position: absolute;
+  inset: -4px auto -4px 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 50, 43, 0.28),
+    rgba(23, 21, 18, 0.16),
+    transparent
+  );
+  pointer-events: none;
+  animation: kage-ink-sweep-once 0.75s var(--kage-ease-blade) forwards;
+}
+
+.kage-leaf-breeze {
+  animation: kage-leaf-breeze 7.4s ease-in-out infinite;
+}
+
+.kage-leaf-breeze-alt {
+  animation: kage-leaf-breeze 6.2s ease-in-out infinite reverse;
+}
+
+/* Focus ink underline animation for correspondence form fields */
+.kage-field-wrap {
+  position: relative;
+}
+
+.kage-field-wrap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background-color: var(--kage-red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.36s var(--kage-ease-ink);
+  pointer-events: none;
+}
+
+.kage-field-wrap:focus-within::after {
+  transform: scaleX(1);
+}
+
 .kage-fabric-sway {
   transform-origin: top center;
   animation: kage-fabric-sway 7.5s ease-in-out infinite;
@@ -245,12 +335,16 @@
   .kage-float-slow,
   .kage-wash-drift,
   .kage-pulse-dot,
-  .kage-ink-spread {
+  .kage-ink-spread,
+  .kage-armory-marquee,
+  .kage-leaf-breeze,
+  .kage-leaf-breeze-alt {
     animation: none !important;
   }
 
   .kage-btn,
-  .kage-ink-underline::after {
+  .kage-ink-underline::after,
+  .kage-field-wrap::after {
     transition: none !important;
   }
 }

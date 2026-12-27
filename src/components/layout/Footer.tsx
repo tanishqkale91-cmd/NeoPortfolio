@@ -42,7 +42,7 @@ export function Footer() {
                 FINAL CHAPTER {"//"} THE AFTERWORD • 終
               </span>
             </div>
-            <p className="mt-6 font-display text-[clamp(2.6rem,6.4vw,5.2rem)] font-bold uppercase leading-[0.88] tracking-[-0.02em]">
+            <p className="mt-6 font-display text-[clamp(2.6rem,6.4vw,5.2rem)] uppercase leading-[0.88] tracking-[-0.02em]">
               {brand} <span className="text-[#C8322B]">/</span>{" "}
               {fullName.toUpperCase()}
             </p>

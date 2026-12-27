@@ -42,7 +42,7 @@ export function FabricSway({
           {kanji}
         </span>
         {sublabel && (
-          <span className="kage-vertical-text font-mono text-[8px] font-bold uppercase tracking-[0.2em] opacity-80">
+          <span className="kage-vertical-text type-meta-micro text-[0.72rem] tracking-[0.16em] opacity-88">
             {sublabel}
           </span>
         )}

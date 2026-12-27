@@ -270,21 +270,46 @@ export function GlobalLeafSystem({ active = true }: { active?: boolean }) {
         const ctx = p.layer === "front" ? frontCtx : backCtx;
         drawLeaf(ctx, p, t);
       }
-      // Subtle atmospheric ink dust drift in back canvas during active motion
+      // Subtle atmospheric ink dust & floating warm-washi paper fragments
       if (windForce >= -99 && !reduced) {
         backCtx.save();
         backCtx.fillStyle = "#171512";
-        for (let i = 0; i < (isMobile ? 4 : 8); i++) {
-          const mx = ((i * 197.3 + t * (4 + (i % 3) * 2)) % (width + 60)) - 30;
+        const speckCount = isMobile ? 4 : 9;
+        for (let i = 0; i < speckCount; i++) {
+          const mx = ((i * 197.3 + t * (4 + (i % 3) * 2) + windForce * 0.6) % (width + 60) + (width + 60)) % (width + 60) - 30;
           const my =
             ((i * 131.7 + Math.sin(t * 0.35 + i) * 32 - t * 3) % (height + 40) +
               (height + 40)) %
               (height + 40) -
             20;
-          backCtx.globalAlpha = 0.08 + (i % 3) * 0.03;
+          backCtx.globalAlpha = 0.09 + (i % 3) * 0.03;
           backCtx.beginPath();
-          backCtx.arc(mx, my, i % 2 === 0 ? 1.5 : 1.1, 0, Math.PI * 2);
+          backCtx.arc(mx, my, i % 2 === 0 ? 1.6 : 1.1, 0, Math.PI * 2);
           backCtx.fill();
+        }
+
+        // Sparse floating ivory washi paper flecks (lightweight rotated rects)
+        const fleckCount = isMobile ? 2 : 5;
+        for (let i = 0; i < fleckCount; i++) {
+          const fx =
+            ((i * 273.1 + t * (9 + (i % 2) * 4) + windForce * 1.1) % (width + 80) + (width + 80)) %
+              (width + 80) -
+            40;
+          const fy =
+            ((i * 189.4 + t * (12 + (i % 3) * 3) + Math.sin(t * 0.55 + i) * 18) % (height + 60) +
+              (height + 60)) %
+              (height + 60) -
+            30;
+          backCtx.save();
+          backCtx.translate(fx, fy);
+          backCtx.rotate(t * (0.35 + (i % 3) * 0.14) + i);
+          backCtx.globalAlpha = 0.22;
+          backCtx.fillStyle = i % 2 === 0 ? "#E6DAC4" : "#B99A62";
+          backCtx.strokeStyle = "rgba(23,21,18,0.22)";
+          backCtx.lineWidth = 0.6;
+          backCtx.fillRect(-3.5, -2, 7, 4);
+          backCtx.strokeRect(-3.5, -2, 7, 4);
+          backCtx.restore();
         }
         backCtx.restore();
       }

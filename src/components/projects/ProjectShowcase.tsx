@@ -108,7 +108,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                 speed={20}
                 className="pointer-events-none absolute -top-12 right-2 z-0 hidden select-none lg:block"
               >
-                <span className="font-display text-[10rem] font-bold leading-none text-[#A89B87]/22 kage-tabular">
+                <span className="font-display text-[10rem] leading-none text-[#A89B87]/26 kage-tabular">
                   {wideFeature.number}
                 </span>
               </ParallaxLayer>
@@ -125,7 +125,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
 
             <TextReveal className="mt-8 grid grid-cols-1 gap-8 border-b border-[#171512]/25 pb-12 lg:grid-cols-[110px_1fr] lg:items-start">
               <div className="flex items-center gap-3 lg:flex-col lg:items-start lg:gap-1">
-                <span className="font-display text-5xl font-bold leading-none text-[#C8322B] kage-tabular">
+                <span className="font-display text-5xl leading-none text-[#C8322B] kage-tabular">
                   {wideFeature.number}
                 </span>
                 <span className="font-jp text-2xl font-black text-[#171512]">
@@ -142,7 +142,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
             <div className="relative lg:col-span-7">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -left-4 -top-10 z-0 hidden select-none font-display text-[7rem] font-bold leading-none text-[#B99A62]/34 sm:block kage-tabular"
+                className="pointer-events-none absolute -left-4 -top-10 z-0 hidden select-none font-display text-[7rem] leading-none text-[#B99A62]/36 sm:block kage-tabular"
               >
                 {splitLeft.number}
               </span>
@@ -173,7 +173,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
             <div className="relative order-1 lg:order-2 lg:col-span-7">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-4 -top-10 z-0 hidden select-none font-display text-[7rem] font-bold leading-none text-[#C8322B]/18 sm:block kage-tabular"
+                className="pointer-events-none absolute -right-4 -top-10 z-0 hidden select-none font-display text-[7rem] leading-none text-[#C8322B]/22 sm:block kage-tabular"
               >
                 {splitRight.number}
               </span>
@@ -222,7 +222,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                 />
                 <div className="flex flex-col gap-5">
                   <div className="flex items-baseline gap-3">
-                    <span className="font-display text-6xl font-bold leading-none text-[#C8322B] kage-tabular">
+                    <span className="font-display text-6xl leading-none text-[#C8322B] kage-tabular">
                       {project.number}
                     </span>
                     <span className="font-jp text-2xl font-black text-[#171512]">
@@ -243,7 +243,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                 END OF FORGE {"//"} 鍛
               </span>
               <div>
-                <p className="font-display text-4xl font-bold uppercase leading-[0.95] text-[#F2E8D5]">
+                <p className="font-display text-4xl uppercase leading-[0.95] text-[#F2E8D5]">
                   MORE BUILDS IN PROGRESS.
                 </p>
                 <p className="mt-4 font-body text-sm leading-relaxed text-[#E6DAC4]/85">
@@ -261,7 +261,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
               </div>
               <a
                 href="#experience"
-                className="inline-flex items-center gap-2 font-display text-lg font-semibold uppercase tracking-[0.06em] text-[#C8322B] transition-colors hover:text-[#F2E8D5]"
+                className="inline-flex items-center gap-2 font-condensed text-[1.18rem] uppercase tracking-[0.07em] text-[#C8322B] transition-colors hover:text-[#F2E8D5]"
               >
                 <span>CONTINUE TO THE JOURNEY</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -130,7 +130,7 @@ export function SectionTransition({
 
       {(kanji || label) && (
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-2.5 sm:px-8 lg:px-12">
-          <div className="kage-transition-accent flex items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#524B42]">
+          <div className="kage-transition-accent flex items-center gap-3 type-meta-micro text-[#524B42]">
             <span className="inline-block h-[2px] w-7 bg-[#C8322B]" />
             {label && <span>{label}</span>}
           </div>

@@ -22,7 +22,6 @@
   --font-condensed: var(--font-bebas-neue), "Bebas Neue", sans-serif;
   --font-body: var(--font-noto-serif), "Noto Serif", Georgia, serif;
   --font-editorial: var(--font-noto-serif), "Noto Serif", Georgia, serif;
-  --font-mono: var(--font-bebas-neue), "Bebas Neue", sans-serif;
   --font-jp: var(--font-noto-serif-jp), "Noto Serif JP", serif;
 }
 
@@ -75,16 +74,20 @@ body {
   background-color: var(--kage-bg);
 }
 
-/* Hero display wordmark with antique gold offset + halftone sheen */
+/* Hero display wordmark with layered antique gold + subtle ink offset */
 .kage-wordmark {
   position: relative;
   color: var(--kage-ink);
-  text-shadow: 7px 7px 0 var(--kage-gold);
+  text-shadow:
+    6px 6px 0 var(--kage-gold),
+    10px 10px 0 rgba(200, 50, 43, 0.28);
 }
 
 @media (max-width: 768px) {
   .kage-wordmark {
-    text-shadow: 4px 4px 0 var(--kage-gold);
+    text-shadow:
+      4px 4px 0 var(--kage-gold),
+      6px 6px 0 rgba(200, 50, 43, 0.24);
   }
 }
 
@@ -187,7 +190,8 @@ body {
   }
 
   .kage-btn-ink:hover:not(:disabled) {
-    background-color: var(--kage-secondary);
-    box-shadow: 6px 6px 0 var(--kage-red);
+    background-color: var(--kage-crimson);
+    color: var(--kage-bg);
+    box-shadow: 6px 6px 0 var(--kage-ink);
   }
 }

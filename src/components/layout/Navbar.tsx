@@ -25,8 +25,8 @@ export function Navbar({ visible = true }: { visible?: boolean }) {
       initial={{ y: -20, opacity: 0 }}
       animate={visible ? { y: 0, opacity: 1 } : { y: -20, opacity: 0 }}
       transition={{
-        duration: 0.55,
-        delay: visible ? 0.35 : 0,
+        duration: 0.45,
+        delay: visible ? 0.14 : 0,
         ease: KAGE_EASE.framerEditorial,
       }}
       className={cn(
@@ -171,7 +171,7 @@ export function Navbar({ visible = true }: { visible?: boolean }) {
                 <span>OPEN LETTER</span>
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </a>
-              <p className="text-center font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#524B42]">
+              <p className="text-center type-meta-micro text-[#524B42]">
                 KAGE (影) · TANISHQ KALE
               </p>
             </div>

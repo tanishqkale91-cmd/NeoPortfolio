@@ -25,7 +25,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Unfolded Japanese correspondence sheet containing direct clickable links
- * (Email, GitHub, LinkedIn) plus a validated dispatch form.
+ * (Email, GitHub, LinkedIn) plus a validated dispatch form preserving the
+ * existing /api/contact integration.
  */
 export function ContactLetter({ onFold, reduced }: ContactLetterProps) {
   const [name, setName] = useState("");
@@ -33,6 +34,7 @@ export function ContactLetter({ onFold, reduced }: ContactLetterProps) {
   const [message, setMessage] = useState("");
   const [company, setCompany] = useState("");
   const [status, setStatus] = useState<FormStatus>({ kind: "idle" });
+  const [sweepKey, setSweepKey] = useState(0);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -47,12 +49,13 @@ export function ContactLetter({ onFold, reduced }: ContactLetterProps) {
     if (Object.keys(fieldErrors).length > 0) {
       setStatus({
         kind: "error",
-        message: "Please review the fields marked below.",
+        message: "Please review the highlighted fields above.",
         fieldErrors,
       });
       return;
     }
 
+    setSweepKey((k) => k + 1);
     setStatus({ kind: "submitting" });
 
     try {
@@ -111,7 +114,7 @@ export function ContactLetter({ onFold, reduced }: ContactLetterProps) {
       initial={
         reduced
           ? { opacity: 1 }
-          : { clipPath: "inset(0 0 100% 0)", opacity: 0.7, scaleY: 0.94 }
+          : { clipPath: "inset(0 0 100% 0)", opacity: 0.72, scaleY: 0.94 }
       }
       animate={{ clipPath: "inset(0 0 0% 0)", opacity: 1, scaleY: 1 }}
       exit={
@@ -124,25 +127,35 @@ export function ContactLetter({ onFold, reduced }: ContactLetterProps) {
               transition: { duration: 0.28, ease: KAGE_EASE.framerEditorial },
             }
       }
-      transition={{ duration: reduced ? 0.16 : 0.52, ease: KAGE_EASE.framerEditorial }}
-      className="origin-top border-[2.5px] border-[#171512] bg-[#F2E8D5] shadow-[10px_10px_0_#171512]"
+      transition={{ duration: reduced ? 0.16 : 0.54, ease: KAGE_EASE.framerEditorial }}
+      className="relative origin-top overflow-hidden border-[2.5px] border-[#171512] bg-[#F2E8D5] shadow-[10px_10px_0_#171512]"
     >
+      {/* Subtle washi paper surface glaze */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-repeat opacity-[0.2]"
+        style={{
+          backgroundImage: "url('/images/textures/paper-grain.webp')",
+          backgroundSize: "240px 240px",
+        }}
+      />
+
       {/* Letter Header Bar with Fold Control */}
-      <div className="flex items-center justify-between gap-3 border-b-[2px] border-[#171512] bg-[#171512] px-5 py-3.5 text-[#F2E8D5] sm:px-7">
+      <div className="relative z-10 flex items-center justify-between gap-3 border-b-[2px] border-[#171512] bg-[#171512] px-5 py-3.5 text-[#F2E8D5] sm:px-7">
         <span className="truncate type-meta text-[#B99A62]">
           CORRESPONDENCE {"//"} UNSEALED
         </span>
         <button
           type="button"
           onClick={onFold}
-          className="shrink-0 whitespace-nowrap border border-[#F2E8D5]/45 px-3 py-1 type-meta-micro text-[#F2E8D5] transition-colors hover:border-[#C8322B] hover:bg-[#C8322B]"
+          className="shrink-0 whitespace-nowrap border border-[#F2E8D5]/45 px-3 py-1.5 type-meta-micro text-[#F2E8D5] transition-colors hover:border-[#C8322B] hover:bg-[#C8322B]"
         >
           FOLD LETTER
         </button>
       </div>
 
-      <div className="p-6 sm:p-8 lg:p-10">
-        {/* Recipient Header & Stamped Seal */}
+      <div className="relative z-10 p-6 sm:p-8 lg:p-10">
+        {/* Recipient Header & Animated Stamped Seal */}
         <motion.div
           initial={reduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -150,17 +163,23 @@ export function ContactLetter({ onFold, reduced }: ContactLetterProps) {
           className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-[#171512]/22 pb-5"
         >
           <div>
-            <p className="type-meta-micro text-[#524B42]">
+            <p className="type-meta-micro text-[#8F2825]">
               TO {"//"} {PORTFOLIO.fullName.toUpperCase()} (KAGE)
             </p>
-            <p className="mt-1 font-body text-base font-medium text-[#171512]">
+            <p className="mt-1.5 type-editorial-quote text-[#171512]">
               Direct contact channels are now open below.
             </p>
           </div>
-          <JapaneseSeal kanji="影" size="md" variant="vermilion" />
+          <motion.div
+            initial={reduced ? undefined : { scale: 1.45, rotate: -10, opacity: 0 }}
+            animate={{ scale: 1, rotate: 0, opacity: 1 }}
+            transition={{ duration: 0.45, delay: 0.16, ease: KAGE_EASE.framerEditorial }}
+          >
+            <JapaneseSeal kanji="影" size="md" variant="vermilion" />
+          </motion.div>
         </motion.div>
 
-        {/* Functional Staggered Email / GitHub / LinkedIn Links */}
+        {/* Staggered Email / GitHub / LinkedIn Links */}
         <div className="mb-8">
           <p className="mb-3 type-meta text-[#8F2825]">
             DIRECT CHANNELS {"//"} CLICK TO CONNECT
@@ -168,19 +187,28 @@ export function ContactLetter({ onFold, reduced }: ContactLetterProps) {
           <ContactLinks stagger={!reduced} />
         </div>
 
-        {/* Optional Quick Dispatch Form */}
+        {/* Dispatch Form */}
         <motion.form
+          key={`form-sweep-${sweepKey}`}
           onSubmit={handleSubmit}
           noValidate
           initial={reduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.28, ease: KAGE_EASE.framerEditorial }}
-          className="space-y-5 border-t border-[#171512]/20 pt-7"
+          transition={{ duration: 0.45, delay: 0.24, ease: KAGE_EASE.framerEditorial }}
+          className={cn(
+            "relative space-y-6 overflow-hidden border-t border-[#171512]/22 pt-7",
+            sweepKey > 0 && !reduced && "kage-ink-sweep-active"
+          )}
         >
-          <p className="type-meta text-[#524B42]">
-            OR WRITE A MESSAGE DIRECTLY
+          <p className="flex items-center gap-2 type-meta text-[#524B42]">
+            <span
+              aria-hidden="true"
+              className="inline-block h-[1.5px] w-5 bg-[#C8322B]"
+            />
+            <span>OR WRITE A MESSAGE DIRECTLY</span>
           </p>
 
+          {/* Honeypot */}
           <div className="hidden" aria-hidden="true">
             <label htmlFor="contact-company">Company</label>
             <input
@@ -193,32 +221,32 @@ export function ContactLetter({ onFold, reduced }: ContactLetterProps) {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="contact-name"
-                className="block type-meta text-[#171512]"
+                className="block type-form-label text-[#171512]"
               >
                 NAME *
               </label>
-              <input
-                id="contact-name"
-                name="name"
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your name"
-                aria-invalid={Boolean(fieldErrors?.name)}
-                className={cn(
-                  "mt-2 w-full border-b-[2px] bg-transparent px-1 py-2.5 font-body text-sm text-[#171512] placeholder:text-[#524B42]/65 transition-colors focus:outline-none",
-                  fieldErrors?.name
-                    ? "border-[#C8322B]"
-                    : "border-[#171512] focus:border-[#C8322B]"
-                )}
-              />
+              <div className="kage-field-wrap mt-2">
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  aria-invalid={Boolean(fieldErrors?.name)}
+                  className={cn(
+                    "w-full border-b-[2px] bg-[#E6DAC4]/32 px-2.5 py-2.5 type-input text-[#171512] placeholder:text-[#524B42]/65 transition-colors focus:bg-[#E6DAC4]/55 focus:outline-none",
+                    fieldErrors?.name ? "border-[#C8322B]" : "border-[#171512]"
+                  )}
+                />
+              </div>
               {fieldErrors?.name && (
-                <p className="mt-1.5 font-mono text-[10px] font-bold text-[#8F2825]">
+                <p className="mt-1.5 type-data-inline font-semibold text-[#8F2825]">
                   {fieldErrors.name}
                 </p>
               )}
@@ -227,28 +255,28 @@ export function ContactLetter({ onFold, reduced }: ContactLetterProps) {
             <div>
               <label
                 htmlFor="contact-email"
-                className="block type-meta text-[#171512]"
+                className="block type-form-label text-[#171512]"
               >
                 EMAIL *
               </label>
-              <input
-                id="contact-email"
-                name="email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@domain.com"
-                aria-invalid={Boolean(fieldErrors?.email)}
-                className={cn(
-                  "mt-2 w-full border-b-[2px] bg-transparent px-1 py-2.5 font-body text-sm text-[#171512] placeholder:text-[#524B42]/65 transition-colors focus:outline-none",
-                  fieldErrors?.email
-                    ? "border-[#C8322B]"
-                    : "border-[#171512] focus:border-[#C8322B]"
-                )}
-              />
+              <div className="kage-field-wrap mt-2">
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@domain.com"
+                  aria-invalid={Boolean(fieldErrors?.email)}
+                  className={cn(
+                    "w-full border-b-[2px] bg-[#E6DAC4]/32 px-2.5 py-2.5 type-input text-[#171512] placeholder:text-[#524B42]/65 transition-colors focus:bg-[#E6DAC4]/55 focus:outline-none",
+                    fieldErrors?.email ? "border-[#C8322B]" : "border-[#171512]"
+                  )}
+                />
+              </div>
               {fieldErrors?.email && (
-                <p className="mt-1.5 font-mono text-[10px] font-bold text-[#8F2825]">
+                <p className="mt-1.5 type-data-inline font-semibold text-[#8F2825]">
                   {fieldErrors.email}
                 </p>
               )}
@@ -258,28 +286,28 @@ export function ContactLetter({ onFold, reduced }: ContactLetterProps) {
           <div>
             <label
               htmlFor="contact-message"
-              className="block type-meta text-[#171512]"
+              className="block type-form-label text-[#171512]"
             >
               MESSAGE *
             </label>
-            <textarea
-              id="contact-message"
-              name="message"
-              required
-              rows={3}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Tell me about the project, opportunity, or idea..."
-              aria-invalid={Boolean(fieldErrors?.message)}
-              className={cn(
-                "mt-2 w-full resize-y border-b-[2px] bg-transparent px-1 py-2.5 font-body text-sm leading-relaxed text-[#171512] placeholder:text-[#524B42]/65 transition-colors focus:outline-none",
-                fieldErrors?.message
-                  ? "border-[#C8322B]"
-                  : "border-[#171512] focus:border-[#C8322B]"
-              )}
-            />
+            <div className="kage-field-wrap mt-2">
+              <textarea
+                id="contact-message"
+                name="message"
+                required
+                rows={4}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Tell me about the project, opportunity, or idea..."
+                aria-invalid={Boolean(fieldErrors?.message)}
+                className={cn(
+                  "w-full resize-y border-b-[2px] bg-[#E6DAC4]/32 px-2.5 py-2.5 type-input leading-relaxed text-[#171512] placeholder:text-[#524B42]/65 transition-colors focus:bg-[#E6DAC4]/55 focus:outline-none",
+                  fieldErrors?.message ? "border-[#C8322B]" : "border-[#171512]"
+                )}
+              />
+            </div>
             {fieldErrors?.message && (
-              <p className="mt-1.5 font-mono text-[10px] font-bold text-[#8F2825]">
+              <p className="mt-1.5 type-data-inline font-semibold text-[#8F2825]">
                 {fieldErrors.message}
               </p>
             )}
@@ -292,13 +320,16 @@ export function ContactLetter({ onFold, reduced }: ContactLetterProps) {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="flex items-start gap-3 border-l-[3px] border-[#171512] bg-[#B99A62]/25 p-4 text-sm text-[#171512]"
+                className="flex items-start gap-3 border-[2px] border-[#171512] bg-[#B99A62]/28 p-4 text-[#171512] shadow-[4px_4px_0_#171512]"
                 role="status"
               >
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                <CheckCircle2
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[#8F2825]"
+                  aria-hidden="true"
+                />
                 <div>
                   <p className="type-meta">SEALED &amp; DISPATCHED</p>
-                  <p className="mt-1 text-sm text-[#524B42]">
+                  <p className="mt-1 type-data-inline text-[#171512]/88">
                     Thank you for writing. I will respond soon.
                   </p>
                 </div>
@@ -311,15 +342,18 @@ export function ContactLetter({ onFold, reduced }: ContactLetterProps) {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="flex items-start gap-3 border-l-[3px] border-[#B99A62] bg-[#E6DAC4]/85 p-4 text-sm text-[#171512]"
+                className="flex items-start gap-3 border-l-[3px] border-[#B99A62] bg-[#E6DAC4]/85 p-4 text-[#171512]"
                 role="status"
               >
-                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#8F2825]" aria-hidden="true" />
-                <p className="text-xs leading-relaxed text-[#524B42]">
+                <AlertCircle
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[#8F2825]"
+                  aria-hidden="true"
+                />
+                <p className="type-data-inline text-[#524B42]">
                   {status.message} You can also email{" "}
                   <a
                     href="mailto:tanishqkale91@gmail.com"
-                    className="font-bold text-[#8F2825] underline"
+                    className="font-semibold text-[#8F2825] underline underline-offset-2"
                   >
                     tanishqkale91@gmail.com
                   </a>{" "}
@@ -334,23 +368,26 @@ export function ContactLetter({ onFold, reduced }: ContactLetterProps) {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="flex items-start gap-3 border-l-[3px] border-[#C8322B] bg-[#C8322B]/10 p-4 text-sm text-[#8F2825]"
+                className="flex items-start gap-3 border-l-[3px] border-[#C8322B] bg-[#C8322B]/10 p-4 text-[#8F2825]"
                 role="alert"
               >
-                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#C8322B]" aria-hidden="true" />
-                <p className="font-mono text-[11px] font-bold">{status.message}</p>
+                <AlertCircle
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[#C8322B]"
+                  aria-hidden="true"
+                />
+                <p className="type-data-inline font-semibold">{status.message}</p>
               </motion.div>
             )}
           </AnimatePresence>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <span className="type-meta-micro text-[#524B42]">
-              EMAIL · tanishqkale91@gmail.com
+            <span className="type-data-inline text-[#524B42]">
+              tanishqkale91@gmail.com
             </span>
             <button
               type="submit"
               disabled={status.kind === "submitting"}
-              className="kage-btn kage-btn-primary h-[48px] px-7 type-button text-[1.16rem]"
+              className="kage-btn kage-btn-primary h-[48px] px-7 type-button"
             >
               <span>
                 {status.kind === "submitting" ? "DISPATCHING..." : "SEND MESSAGE"}

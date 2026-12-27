@@ -71,7 +71,7 @@ export function ProjectFrame({
         />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-between border-t-[2px] border-[#171512] bg-[#171512]/95 px-4 py-2.5 text-[#F2E8D5] transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0">
           <span className="type-meta-micro">{project.category}</span>
-          <span className="inline-flex items-center gap-1 font-display text-sm font-semibold tracking-[0.08em] text-[#B99A62]">
+          <span className="inline-flex items-center gap-1 font-condensed text-[1rem] tracking-[0.09em] text-[#B99A62]">
             OPEN DOSSIER
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </span>

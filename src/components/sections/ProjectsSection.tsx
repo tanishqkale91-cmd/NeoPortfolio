@@ -27,7 +27,7 @@ export function ProjectsSection() {
           <ParallaxLayer speed={14} className="hidden shrink-0 pb-2 lg:block">
             <span
               aria-hidden="true"
-              className="select-none font-display text-[7rem] font-bold leading-[0.8] tracking-[-0.03em] text-[#A89B87]/28 kage-tabular"
+              className="select-none font-display text-[7rem] leading-[0.8] tracking-[-0.02em] text-[#A89B87]/32 kage-tabular"
             >
               04
             </span>

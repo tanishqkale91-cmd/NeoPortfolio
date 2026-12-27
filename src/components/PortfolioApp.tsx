@@ -50,7 +50,7 @@ export function PortfolioApp() {
       <SmoothScroll>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:border-[2px] focus:border-[#171512] focus:bg-[#C8322B] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:uppercase focus:text-[#F2E8D5]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:border-[2px] focus:border-[#171512] focus:bg-[#C8322B] focus:px-4 focus:py-2 focus:type-meta focus:text-[#F2E8D5]"
         >
           Skip to main content
         </a>

@@ -58,7 +58,7 @@ export function EditorialHeading({
       {subtitle && (
         <p
           className={cn(
-            "mt-5 type-body",
+            "mt-5 type-section-subtitle",
             align === "center" && "mx-auto",
             isDark ? "text-[#E6DAC4]/88" : "text-[#524B42]"
           )}

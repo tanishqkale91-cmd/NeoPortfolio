@@ -48,7 +48,7 @@ export function ProjectCard({
           className={cn(
             "mt-3 text-[#171512]",
             compact
-              ? "font-display font-bold uppercase leading-[0.94] tracking-[-0.015em] text-[clamp(1.75rem,3vw,2.65rem)] text-balance"
+              ? "font-display uppercase leading-[0.94] tracking-[-0.015em] text-[clamp(1.75rem,3vw,2.65rem)] text-balance"
               : "type-project-title"
           )}
         >
@@ -76,13 +76,13 @@ export function ProjectCard({
           {project.stack.map((tech) => (
             <span
               key={`${project.id}-${tech}`}
-              className="border border-[#171512]/55 bg-[#E6DAC4]/85 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.09em] text-[#171512]"
+              className="border border-[#171512]/55 bg-[#E6DAC4]/85 px-2.5 py-1 type-project-meta text-[#171512]"
             >
               {tech}
             </span>
           ))}
           {project.repoName && project.updatedAt && (
-            <span className="border border-[#B99A62]/70 bg-[#F2E8D5] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.09em] text-[#524B42] kage-tabular">
+            <span className="border border-[#B99A62]/70 bg-[#F2E8D5] px-2.5 py-1 type-project-meta text-[#524B42] kage-tabular">
               GITHUB · {project.updatedAt}
             </span>
           )}
