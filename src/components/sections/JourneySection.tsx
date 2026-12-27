@@ -81,18 +81,18 @@ export function JourneySection() {
         }
       );
 
-      // Progressive ink-brush timeline spine draw
+      // Passive ink-brush timeline spine reveal (no scroll scrubbing)
       gsap.fromTo(
         spine,
         { scaleY: 0 },
         {
           scaleY: 1,
-          ease: "none",
+          duration: 1.05,
+          ease: KAGE_EASE.bladeOut,
           scrollTrigger: {
             trigger: timeline,
-            start: "top 74%",
-            end: "bottom 78%",
-            scrub: 0.55,
+            start: "top 82%",
+            once: true,
           },
         }
       );

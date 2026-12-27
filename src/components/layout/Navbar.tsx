@@ -11,10 +11,9 @@ import { KAGE_EASE } from "@/lib/motion-config";
 import { cn } from "@/lib/utils";
 
 export function Navbar({ visible = true }: { visible?: boolean }) {
-  const { activeChapter, scrollY } = useScrollProgress();
+  const { activeChapter, scrolled } = useScrollProgress();
   const reduced = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
-  const scrolled = scrollY > 36;
 
   // Lock body scroll when mobile curtain drawer is open
   useEffect(() => {

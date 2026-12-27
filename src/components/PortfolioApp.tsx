@@ -1,9 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { ScrollTrigger, registerGsapPlugins } from "@/lib/animations";
+import { useCallback, useState } from "react";
 import { PageTransitions } from "@/components/motion/PageTransitions";
-import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Navbar } from "@/components/layout/Navbar";
 import { PageProgress } from "@/components/layout/PageProgress";
 import { Footer } from "@/components/layout/Footer";
@@ -32,83 +30,67 @@ export function PortfolioApp() {
     setHeroReady(true);
   }, []);
 
-  useEffect(() => {
-    registerGsapPlugins();
-    const refresh = () => ScrollTrigger.refresh();
-
-    if (heroReady) {
-      const t = window.setTimeout(refresh, 240);
-      return () => window.clearTimeout(t);
-    }
-
-    if ("fonts" in document) {
-      void document.fonts.ready.then(refresh);
-    }
-  }, [heroReady]);
-
   return (
     <PageTransitions>
-      <SmoothScroll>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:border-[2px] focus:border-[#171512] focus:bg-[#C8322B] focus:px-4 focus:py-2 focus:type-meta focus:text-[#F2E8D5]"
-        >
-          Skip to main content
-        </a>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:border-[2px] focus:border-[#171512] focus:bg-[#C8322B] focus:px-4 focus:py-2 focus:type-meta focus:text-[#F2E8D5]"
+      >
+        Skip to main content
+      </a>
 
-        {/* Global base washi paper surface & ambient sumi-e corner depth */}
-        <PaperTexture />
+      {/* Global base washi paper surface & ambient sumi-e corner depth */}
+      <PaperTexture />
 
-        {/* Persistent multi-depth falling autumn maple leaf & sakura petal environment */}
-        <GlobalLeafSystem active={heroReady} />
-        <FloatingPetals />
+      {/* Persistent multi-depth falling autumn maple leaf & sakura petal environment */}
+      <GlobalLeafSystem active={heroReady} />
+      <FloatingPetals />
 
-        <CustomCursor />
-        <KageLoader
-          onRevealStart={handleRevealStart}
-          onComplete={handleLoaderComplete}
+      <CustomCursor />
+      <KageLoader
+        onRevealStart={handleRevealStart}
+        onComplete={handleLoaderComplete}
+      />
+      <Navbar visible={heroReady} />
+      <PageProgress />
+
+      <main id="main-content" className="relative z-10 flex-1 w-full">
+        <HeroSection ready={heroReady} />
+        <MangaTransition
+          label="CHAPTER 02 // THE PHILOSOPHY"
+          kanji="志"
+          showAccumulatedLeaves
+          leafSide="right"
         />
-        <Navbar visible={heroReady} />
-        <PageProgress />
+        <AboutSection />
+        <MangaTransition
+          label="CHAPTER 03 // THE ARSENAL"
+          kanji="具"
+          showAccumulatedLeaves
+          leafSide="left"
+        />
+        <ArsenalSection />
+        <MangaTransition label="CHAPTER 04 // THE FORGE" kanji="鍛" />
+        <ProjectsSection />
+        <MangaTransition
+          label="CHAPTER 05 // KEIKO · 稽古"
+          kanji="稽"
+          showAccumulatedLeaves
+          leafSide="left"
+        />
+        <CodingActivity />
+        <MangaTransition
+          label="CHAPTER 06 // THE JOURNEY"
+          kanji="道"
+          showAccumulatedLeaves
+          leafSide="right"
+        />
+        <JourneySection />
+        <MangaTransition label="CHAPTER 07 // THE FINAL LETTER" kanji="文" />
+        <ContactSection />
+      </main>
 
-        <main id="main-content" className="relative z-10 flex-1 w-full">
-          <HeroSection ready={heroReady} />
-          <MangaTransition
-            label="CHAPTER 02 // THE PHILOSOPHY"
-            kanji="志"
-            showAccumulatedLeaves
-            leafSide="right"
-          />
-          <AboutSection />
-          <MangaTransition
-            label="CHAPTER 03 // THE ARSENAL"
-            kanji="具"
-            showAccumulatedLeaves
-            leafSide="left"
-          />
-          <ArsenalSection />
-          <MangaTransition label="CHAPTER 04 // THE FORGE" kanji="鍛" />
-          <ProjectsSection />
-          <MangaTransition
-            label="CHAPTER 05 // KEIKO · 稽古"
-            kanji="稽"
-            showAccumulatedLeaves
-            leafSide="left"
-          />
-          <CodingActivity />
-          <MangaTransition
-            label="CHAPTER 06 // THE JOURNEY"
-            kanji="道"
-            showAccumulatedLeaves
-            leafSide="right"
-          />
-          <JourneySection />
-          <MangaTransition label="CHAPTER 07 // THE FINAL LETTER" kanji="文" />
-          <ContactSection />
-        </main>
-
-        <Footer />
-      </SmoothScroll>
+      <Footer />
     </PageTransitions>
   );
 }

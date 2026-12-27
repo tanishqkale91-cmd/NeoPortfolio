@@ -49,6 +49,7 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
   const completeFiredRef = useRef(false);
 
   const [introSettled, setIntroSettled] = useState(skipped);
+  const [opening, setOpening] = useState(false);
   const [done, setDone] = useState(skipped);
 
   // Immediately release app if loader already completed on this document load
@@ -64,9 +65,9 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
     }
   }, [skipped, onRevealStart, onComplete]);
 
-  // Lock body scroll only while curtains are mounted & closed
+  // Lock body scroll only while curtains are mounted & closed (release immediately when opening starts)
   useEffect(() => {
-    if (done) {
+    if (done || opening) {
       document.body.style.overflow = "";
       return;
     }
@@ -74,7 +75,7 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [done]);
+  }, [done, opening]);
 
   // Scene 1 -> Scene 2 entrance timeline (runs once, Strict-Mode safe via ctx.revert)
   useEffect(() => {
@@ -124,6 +125,7 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
     if (skipped || done || !assetsReady || !introSettled) return;
     if (openStartedRef.current || !rootRef.current) return;
     openStartedRef.current = true;
+    const rafOpening = window.requestAnimationFrame(() => setOpening(true));
 
     const triggerReveal = () => {
       if (revealFiredRef.current) return;
@@ -149,7 +151,10 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
           onComplete: finish,
         });
       }, rootRef);
-      return () => ctx.revert();
+      return () => {
+        window.cancelAnimationFrame(rafOpening);
+        ctx.revert();
+      };
     }
 
     const ctx = gsap.context(() => {
@@ -219,7 +224,10 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
         );
     }, rootRef);
 
-    return () => ctx.revert();
+    return () => {
+      window.cancelAnimationFrame(rafOpening);
+      ctx.revert();
+    };
   }, [skipped, done, assetsReady, introSettled, reduced, onRevealStart, onComplete]);
 
   if (done) return null;
@@ -230,7 +238,11 @@ export function KageLoader({ onRevealStart, onComplete }: KageLoaderProps) {
       role="status"
       aria-live="polite"
       aria-label="Opening KAGE Japanese theatre curtains"
-      className="fixed inset-0 z-[200] overflow-hidden bg-transparent"
+      className={
+        opening
+          ? "pointer-events-none fixed inset-0 z-[200] overflow-hidden bg-transparent"
+          : "fixed inset-0 z-[200] overflow-hidden bg-transparent"
+      }
     >
       {/* Subtle warm ivory light emerging behind the parting curtain seam */}
       <div

@@ -3,10 +3,9 @@
 import { useEffect, useState } from "react";
 import type { ChapterId } from "@/types/portfolio";
 
-export interface ScrollProgressState {
-  progress: number;
+export interface ActiveNavigationState {
   activeChapter: ChapterId | null;
-  scrollY: number;
+  scrolled: boolean;
 }
 
 const CHAPTER_ORDER: ChapterId[] = [
@@ -18,66 +17,75 @@ const CHAPTER_ORDER: ChapterId[] = [
   "contact",
 ];
 
-export function useScrollProgress(): ScrollProgressState {
-  const [state, setState] = useState<ScrollProgressState>({
-    progress: 0,
-    activeChapter: null,
-    scrollY: 0,
-  });
+/**
+ * Tracks active chapter using IntersectionObserver (no pixel-by-pixel scroll
+ * state updates) and a single boolean threshold for compact sticky header state.
+ */
+export function useScrollProgress(): ActiveNavigationState {
+  const [activeChapter, setActiveChapter] = useState<ChapterId | null>(null);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    let rafId = 0;
+    const visibleRatios = new Map<ChapterId, number>();
 
-    const measure = () => {
-      rafId = 0;
-      const scrollY = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+    const updateActive = () => {
+      if (window.scrollY < 160) {
+        setActiveChapter(null);
+        return;
+      }
 
-      const viewportMid = window.innerHeight * 0.38;
-      let activeChapter: ChapterId | null = null;
+      let bestId: ChapterId | null = null;
+      let bestRatio = 0;
 
       for (const id of CHAPTER_ORDER) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= viewportMid && rect.bottom > viewportMid * 0.4) {
-          activeChapter = id;
+        const ratio = visibleRatios.get(id) ?? 0;
+        if (ratio > bestRatio) {
+          bestRatio = ratio;
+          bestId = id;
         }
       }
 
-      if (scrollY < 180) {
-        activeChapter = null;
+      if (bestId !== null) {
+        setActiveChapter(bestId);
       }
+    };
 
-      setState((prev) => {
-        if (
-          Math.abs(prev.progress - progress) < 0.002 &&
-          prev.activeChapter === activeChapter &&
-          Math.abs(prev.scrollY - scrollY) < 4
-        ) {
-          return prev;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = entry.target.id as ChapterId;
+          if (!CHAPTER_ORDER.includes(id)) continue;
+          visibleRatios.set(id, entry.isIntersecting ? entry.intersectionRatio : 0);
         }
-        return { progress, activeChapter, scrollY };
-      });
-    };
+        updateActive();
+      },
+      {
+        rootMargin: "-22% 0px -38% 0px",
+        threshold: [0, 0.1, 0.25, 0.5, 0.75],
+      }
+    );
 
-    const schedule = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(measure);
+    for (const id of CHAPTER_ORDER) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+
+    const onScroll = () => {
+      const nextScrolled = window.scrollY > 36;
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+      if (window.scrollY < 160) {
+        setActiveChapter((prev) => (prev === null ? prev : null));
       }
     };
 
-    measure();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
-  return state;
+  return { activeChapter, scrolled };
 }

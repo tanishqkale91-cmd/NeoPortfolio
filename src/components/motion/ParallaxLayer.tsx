@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { gsap, registerGsapPlugins } from "@/lib/animations";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { KAGE_EASE } from "@/lib/motion-config";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 interface ParallaxLayerProps {
@@ -11,42 +11,29 @@ interface ParallaxLayerProps {
   className?: string;
 }
 
+/**
+ * Lightweight passive entrance wrapper (no scroll-scrub hijacking).
+ * Preserves existing prop signature for clean section composition.
+ */
 export function ParallaxLayer({
   children,
-  speed = 24,
   className,
 }: ParallaxLayerProps) {
-  const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || reduced) return;
-    registerGsapPlugins();
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { y: -speed },
-        {
-          y: speed,
-          ease: "none",
-          scrollTrigger: {
-            trigger: el,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.6,
-          },
-        }
-      );
-    }, el);
-
-    return () => ctx.revert();
-  }, [speed, reduced]);
+  if (reduced) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
-    <div ref={ref} className={cn("will-change-transform", className)}>
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.6, ease: KAGE_EASE.framerEditorial }}
+      className={cn(className)}
+    >
       {children}
-    </div>
+    </motion.div>
   );
 }

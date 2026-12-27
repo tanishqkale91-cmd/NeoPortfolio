@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { gsap, registerGsapPlugins } from "@/lib/animations";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { KAGE_EASE } from "@/lib/motion-config";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -21,43 +20,29 @@ export function TextReveal({
   y = 18,
   as = "div",
 }: TextRevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || reduced) return;
-    registerGsapPlugins();
+  if (reduced) {
+    const StaticTag = as;
+    return <StaticTag className={className}>{children}</StaticTag>;
+  }
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { y, opacity: 0.12 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.56,
-          delay,
-          ease: KAGE_EASE.bladeOut,
-          scrollTrigger: {
-            trigger: el,
-            start: "top 96%",
-            once: true,
-          },
-        }
-      );
-    }, el);
+  const MotionTag =
+    as === "span" ? motion.span : as === "p" ? motion.p : motion.div;
 
-    return () => ctx.revert();
-  }, [delay, y, reduced]);
-
-  const Component = as;
   return (
-    <Component
-      ref={ref as never}
-      className={cn("will-change-transform", className)}
+    <MotionTag
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{
+        duration: 0.56,
+        delay,
+        ease: KAGE_EASE.framerEditorial,
+      }}
+      className={cn(className)}
     >
       {children}
-    </Component>
+    </MotionTag>
   );
 }

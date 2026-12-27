@@ -91,43 +91,6 @@ export function HeroSection({ ready }: HeroSectionProps) {
           { scaleX: 1, duration: 0.68, ease: "power3.out" },
           0.64
         );
-
-      // Scroll-triggered connected exit into Chapter 02
-      gsap.to(".kage-hero-art-img", {
-        yPercent: 7,
-        scale: 1.09,
-        ease: "none",
-        scrollTrigger: {
-          trigger: hero,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.65,
-        },
-      });
-
-      gsap.to(".kage-hero-sun", {
-        yPercent: -12,
-        scale: 1.06,
-        ease: "none",
-        scrollTrigger: {
-          trigger: hero,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.75,
-        },
-      });
-
-      gsap.to(".kage-hero-leaves-scroll", {
-        y: -28,
-        rotate: 6,
-        ease: "none",
-        scrollTrigger: {
-          trigger: hero,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.6,
-        },
-      });
     }, hero);
 
     return () => ctx.revert();

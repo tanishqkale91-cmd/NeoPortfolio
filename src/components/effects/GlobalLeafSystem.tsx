@@ -325,8 +325,6 @@ export function GlobalLeafSystem({ active = true }: { active?: boolean }) {
     let rafId = 0;
     let lastTime = performance.now();
     let elapsed = 0;
-    let lastScrollY = window.scrollY;
-    let scrollVelocity = 0;
 
     const tick = (now: number) => {
       rafId = window.requestAnimationFrame(tick);
@@ -339,12 +337,6 @@ export function GlobalLeafSystem({ active = true }: { active?: boolean }) {
       lastTime = now;
       elapsed += dt;
 
-      // Gentle scroll-velocity coupling so leaves react to scrolling without restarting
-      const currentScrollY = window.scrollY;
-      const scrollDelta = currentScrollY - lastScrollY;
-      lastScrollY = currentScrollY;
-      scrollVelocity += (scrollDelta * 0.35 - scrollVelocity) * 0.1;
-
       // Periodic smooth wind gust wave (calm breezes with occasional autumn gusts)
       const gustWave = Math.max(0, Math.sin(elapsed * 0.24) - 0.52) * 2.1;
       const globalWind = Math.sin(elapsed * 0.17) * 9 + gustWave * 28;
@@ -356,7 +348,7 @@ export function GlobalLeafSystem({ active = true }: { active?: boolean }) {
         const gustBoost = p.pattern === "gust" ? gustWave * 36 : gustWave * 10;
 
         p.x += (p.vx + (globalWind + gustBoost) * 0.55 + swayX * 0.45) * dt * depthFactor;
-        p.y += p.vy * dt - scrollVelocity * (p.layer === "front" ? 0.24 : 0.09);
+        p.y += p.vy * dt;
         p.rotation += (p.vRot + gustWave * 0.35) * dt;
         p.flipPhase += p.flipSpeed * dt;
 

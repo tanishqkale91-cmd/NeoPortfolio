@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import type { ProjectItem } from "@/types/portfolio";
 import { fetchGitHubRepos, matchCuratedRepo } from "@/lib/github-api";
-import { gsap, registerGsapPlugins } from "@/lib/animations";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { ProjectFrame } from "@/components/projects/ProjectFrame";
 import { ProjectDetails } from "@/components/projects/ProjectDetails";
 import { ProjectCard } from "@/components/ui/ProjectCard";
@@ -20,9 +18,6 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
   const [enrichedProjects, setEnrichedProjects] =
     useState<ProjectItem[]>(projects);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
-  const railSectionRef = useRef<HTMLDivElement>(null);
-  const railTrackRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
 
   // Enrich curated works once per mount via cached GitHub API helper (static fallback if unavailable)
   useEffect(() => {
@@ -54,39 +49,9 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
   const wideFeature = enrichedProjects.find((p) => p.layout === "feature-wide");
   const splitLeft = enrichedProjects.find((p) => p.layout === "split-left");
   const splitRight = enrichedProjects.find((p) => p.layout === "split-right");
-  const horizontalProjects = enrichedProjects.filter(
+  const archiveProjects = enrichedProjects.filter(
     (p) => p.layout === "editorial-horizontal"
   );
-
-  useEffect(() => {
-    const wrapper = railSectionRef.current;
-    const track = railTrackRef.current;
-    if (!wrapper || !track || reduced || horizontalProjects.length < 2) return;
-    registerGsapPlugins();
-
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px)", () => {
-      const getScrollAmount = () =>
-        Math.max(0, track.scrollWidth - wrapper.clientWidth);
-
-      gsap.to(track, {
-        x: () => -getScrollAmount(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: wrapper,
-          start: "top top+=64",
-          end: () => `+=${Math.max(640, getScrollAmount())}`,
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.65,
-          invalidateOnRefresh: true,
-          anticipatePin: 1,
-        },
-      });
-    });
-
-    return () => mm.revert();
-  }, [reduced, horizontalProjects.length]);
 
   return (
     <div className="relative z-10 w-full">
@@ -190,64 +155,74 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
         )}
       </div>
 
-      {/* Full-bleed Horizontal Archive Rail for Plates 04 & 05 */}
-      {horizontalProjects.length > 0 && (
-        <div
-          ref={railSectionRef}
-          className="relative z-10 w-full overflow-hidden border-y-[2px] border-[#171512] bg-[#E6DAC4]/88 py-12 lg:py-16"
-        >
-          <div className="mx-auto mb-8 flex max-w-[1440px] flex-wrap items-center justify-between gap-4 border-b border-[#171512]/22 px-5 pb-4 sm:px-8 lg:px-12">
-            <span className="type-meta text-[#171512]">
-              ARCHIVE RAIL {"//"} PLATES 04 — 05
-            </span>
-            <span className="hidden type-meta-micro text-[#8F2825] lg:inline">
-              SCROLL VERTICALLY TO GLIDE →
-            </span>
-          </div>
-
-          <div
-            ref={railTrackRef}
-            className="flex flex-col gap-14 px-5 sm:px-8 lg:w-max lg:flex-row lg:items-stretch lg:gap-14 lg:px-12 xl:pl-[max(3rem,calc((100vw-1440px)/2+3rem))] xl:pr-16"
-          >
-            {horizontalProjects.map((project) => (
-              <article
-                key={project.id}
-                className="grid w-full grid-cols-1 gap-8 lg:w-[min(78vw,1060px)] lg:shrink-0 lg:grid-cols-[1.18fr_1fr] lg:items-center lg:gap-12"
-              >
-                <ProjectFrame
-                  project={project}
-                  aspectClass="aspect-[16/10]"
-                  direction="none"
-                  onOpen={setActiveProject}
-                />
-                <div className="flex flex-col gap-5">
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-display text-6xl leading-none text-[#C8322B] kage-tabular">
-                      {project.number}
-                    </span>
-                    <span className="font-jp text-2xl font-black text-[#171512]">
-                      {project.kanji}
-                    </span>
-                  </div>
-                  <ProjectCard
-                    project={project}
-                    onOpen={setActiveProject}
-                    compact
-                  />
-                </div>
-              </article>
-            ))}
-
-            <div className="hidden w-[340px] shrink-0 flex-col justify-between border-[2px] border-[#171512] bg-[#171512] p-8 text-[#F2E8D5] lg:flex">
-              <span className="type-meta text-[#B99A62]">
-                END OF FORGE {"//"} 鍛
+      {/* Natural Vertical Exhibition Band for Plates 04 & 05 (no scroll pinning/hijacking) */}
+      {archiveProjects.length > 0 && (
+        <div className="relative z-10 w-full border-y-[2px] border-[#171512] bg-[#E6DAC4]/88 py-14 lg:py-20">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+            <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#171512]/22 pb-4">
+              <span className="type-meta text-[#171512]">
+                ARCHIVE PLATES {"//"} 04 — 05
               </span>
+              <span className="type-meta-micro text-[#8F2825]">
+                SELECTED BUILDS · 鍛
+              </span>
+            </div>
+
+            <div className="space-y-16 lg:space-y-20">
+              {archiveProjects.map((project, idx) => (
+                <article
+                  key={project.id}
+                  className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
+                >
+                  <div
+                    className={
+                      idx % 2 === 1
+                        ? "lg:order-2 lg:col-span-7"
+                        : "lg:col-span-7"
+                    }
+                  >
+                    <ProjectFrame
+                      project={project}
+                      aspectClass="aspect-[16/10]"
+                      direction={idx % 2 === 1 ? "right" : "left"}
+                      onOpen={setActiveProject}
+                    />
+                  </div>
+                  <TextReveal
+                    className={
+                      idx % 2 === 1
+                        ? "flex flex-col gap-5 lg:order-1 lg:col-span-5"
+                        : "flex flex-col gap-5 lg:col-span-5"
+                    }
+                  >
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-display text-6xl leading-none text-[#C8322B] kage-tabular">
+                        {project.number}
+                      </span>
+                      <span className="font-jp text-2xl font-black text-[#171512]">
+                        {project.kanji}
+                      </span>
+                    </div>
+                    <ProjectCard
+                      project={project}
+                      onOpen={setActiveProject}
+                      compact
+                    />
+                  </TextReveal>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-16 flex flex-col items-start justify-between gap-6 border-[2px] border-[#171512] bg-[#171512] p-7 text-[#F2E8D5] sm:flex-row sm:items-center sm:p-9">
               <div>
-                <p className="font-display text-4xl uppercase leading-[0.95] text-[#F2E8D5]">
+                <span className="type-meta text-[#B99A62]">
+                  END OF FORGE {"//"} 鍛
+                </span>
+                <p className="mt-2 font-display text-3xl uppercase leading-[0.95] text-[#F2E8D5] sm:text-4xl">
                   MORE BUILDS IN PROGRESS.
                 </p>
-                <p className="mt-4 font-body text-sm leading-relaxed text-[#E6DAC4]/85">
-                  Explore all 23 public repositories on{" "}
+                <p className="mt-2 font-body text-sm leading-relaxed text-[#E6DAC4]/85">
+                  Explore all public repositories on{" "}
                   <a
                     href="https://github.com/tanishqkale91-cmd"
                     target="_blank"
@@ -260,10 +235,10 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                 </p>
               </div>
               <a
-                href="#experience"
-                className="inline-flex items-center gap-2 type-button text-[#C8322B] transition-colors hover:text-[#F2E8D5]"
+                href="#activity"
+                className="inline-flex shrink-0 items-center gap-2 type-button text-[#C8322B] transition-colors hover:text-[#F2E8D5]"
               >
-                <span>CONTINUE TO THE JOURNEY</span>
+                <span>CONTINUE TO ACTIVITY</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
